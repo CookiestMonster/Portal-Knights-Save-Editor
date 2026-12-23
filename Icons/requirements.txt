@@ -1,0 +1,4 @@
+zstandard
+pillow
+# optional, faster save decompression (can be hard to install on Windows):
+# python-snappy
