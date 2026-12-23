@@ -2,9 +2,11 @@
 """
 pk_icons.py - optional icon support for pk_save_editor.py.
 
-Put this file next to pk_save_editor.py, with an `icons` folder beside it:
+Keep this file in the Icons/ folder next to pk_save_editor.py, together with the
+downloaded pictures:
 
-    icons/
+    Icons/
+      pk_icons.py  setup_icons.py  icon_urls.csv  icon_manifest_extra.csv
       Items/             9.png  848.png  1841.png ...      named by item_id
       Elemental/         fire.png water.png nature.png electro.png dark.png light.png
       Talents/
@@ -20,6 +22,7 @@ ignored, so "Bow Specialization", "bow-specialization" and "bow_specialization"
 all find bow_specialization.png.
 
 Override the location with the environment variable PK_ICON_DIR.
+(The editor puts the Icons/ folder on its import path at startup; see apply_icon_patch.py.)
 
 Usage inside the editor (after the Tk root exists):
     store = IconStore()
@@ -61,7 +64,7 @@ def default_root():
     env = os.environ.get("PK_ICON_DIR")
     if env:
         return env
-    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
+    return os.path.dirname(os.path.abspath(__file__))        # the Icons/ folder itself
 
 
 class IconStore:

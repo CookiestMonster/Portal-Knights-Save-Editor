@@ -12,9 +12,12 @@ Two small edits, with a backup (pk_save_editor.py.bak-icons):
      pk_icons.py, an icons/ folder with icons in it, and Pillow are all present;
      otherwise it calls the old plain picker, so nothing changes without them.
 
-  2. Startup. main() gains a few lines that call setup_icons.start(app), which
-     (first run only) offers to download the icons in the background. Wrapped in
-     try/except: if setup_icons.py is missing the editor starts normally.
+  2. Startup. main() gains a few lines that put the Icons/ folder (next to
+     pk_save_editor.py) on the import path and call setup_icons.start(app), which
+     offers to download the icons in the background when they are missing. Wrapped
+     in try/except: if the Icons/ folder or setup_icons.py is missing, the editor
+     starts normally. All icon files (scripts, csv files, downloaded images) live
+     inside that one Icons/ folder; nothing icon-related goes in the repo root.
 
 Safe to run again. If you applied an earlier version of this patch, running it
 again upgrades it. To undo: copy the .bak-icons file back over pk_save_editor.py.
@@ -26,11 +29,26 @@ import sys
 
 PICKER_ANCHOR = "    def _item_picker(self, title, categories, on_pick, bind_crc=None):\n"
 MAIN_OLD = "def main():\n    app = App()\n    app.mainloop()\n"
-MAIN_NEW = '''def main():
+MAIN_V2 = '''def main():
     app = App()
     try:                                  # first-run icon download (optional module)
         import setup_icons
         setup_icons.start(app)
+    except Exception:
+        pass
+    app.mainloop()
+'''
+
+MAIN_NEW = '''def main():
+    app = App()
+    try:            # icon support lives in the Icons/ folder next to this file (optional)
+        here = os.path.dirname(os.path.abspath(__file__))
+        icons = next((os.path.join(here, d) for d in os.listdir(here)
+                      if d.lower() == "icons" and os.path.isdir(os.path.join(here, d))), None)
+        if icons:
+            sys.path.insert(0, icons)
+            import setup_icons
+            setup_icons.start(app)
     except Exception:
         pass
     app.mainloop()
@@ -208,16 +226,17 @@ def main():
         notes.append("added the icon item picker")
 
     # ---- edit 2: startup hook ----
-    if "setup_icons" in out:
+    if MAIN_NEW in out:
         notes.append("startup hook: already present")
+    elif MAIN_V2 in out:
+        out = out.replace(MAIN_V2, MAIN_NEW)
+        notes.append("upgraded the startup hook to use the Icons/ folder")
     elif out.count(MAIN_OLD) == 1:
         out = out.replace(MAIN_OLD, MAIN_NEW)
         notes.append("added the first-run icon download hook to main()")
     else:
-        notes.append("WARNING: main() looks different from what I expected, so the first-run "
-                     "download hook was NOT added. Add these lines before app.mainloop():\n"
-                     "    try:\n        import setup_icons\n        setup_icons.start(app)\n"
-                     "    except Exception:\n        pass")
+        notes.append("WARNING: main() looks different from what I expected, so the startup "
+                     "hook was NOT added. Replace it with the version in MAIN_NEW of this file.")
 
     if out == src:
         print("nothing to change.\n  " + "\n  ".join(notes))

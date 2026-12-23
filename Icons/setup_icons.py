@@ -3,10 +3,13 @@
 setup_icons.py - downloads the item icons the first time the editor runs.
 
 All of the logic:
+  0. This file lives in the Icons/ folder next to pk_save_editor.py, together with
+     pk_icons.py, the two csv files and the downloaded Items/ Elemental/ Talents/.
   1. icon_urls.csv says where every item icon comes from (item id -> picture url).
      icon_manifest_extra.csv does the same for other folders (columns: folder,key,url).
-  2. An icon is "missing" if icons/<folder>/<key>.png does not exist. That is the
-     only state there is: no marker files, nothing to reset.
+  2. An icon is "missing" if <this folder>/<folder>/<key>.png does not exist, e.g.
+     Icons/Items/9.png. That is the only state there is: no marker files, nothing
+     to reset. Everything icon-related stays inside this one folder.
   3. When the editor starts, if many icons are missing it asks the user whether to
      download them. If only a few are missing (e.g. dead links from last time) it
      quietly tries them again.
@@ -35,7 +38,7 @@ except Exception:
     Image = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ICON_DIR = os.environ.get("PK_ICON_DIR") or os.path.join(HERE, "icons")
+ICON_DIR = os.environ.get("PK_ICON_DIR") or HERE      # images go into Items/, Elemental/, Talents/ right here
 FOLDERS = ["Items", "Elemental"] + ["Talents/" + c for c in
                                     ("Ranger", "Warrior", "Mage", "Druid", "Rogue")]
 WIKI_IMAGES = "https://portalknights.wiki.gg/images/"

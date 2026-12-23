@@ -1,0 +1,10 @@
+# This file lives in Icons/ and only affects this folder.
+# Downloaded game artwork - created on each user's machine by setup_icons.py,
+# never uploaded (the images belong to Keen Games).
+/Items/
+/Elemental/
+/Talents/
+
+# Python
+__pycache__/
+*.pyc
