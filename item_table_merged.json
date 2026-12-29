@@ -21636,7 +21636,7 @@
     "flag2": 1,
     "name": "War Criers",
     "category": "Books",
-    "description": "",
+    "description": "Book not to be confused with the spell",
     "item_id": 3053,
     "max_stack": 10,
     "stackable": true
