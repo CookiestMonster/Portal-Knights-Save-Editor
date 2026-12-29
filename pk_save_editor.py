@@ -1976,6 +1976,69 @@ def icons_need_update(remote_meta, log_fn=None):
     return True
 
 
+
+def cleanup_unneeded_icons(log_fn=None):
+    """Delete recipe/NPC duplicate PNGs and the cached icons.zip.
+
+    Recipes all use Items/23.png; NPCs all use Items/1.png. Any other id
+    in SHARED_RECIPE_ITEM_IDS / SHARED_NPC_ITEM_IDS is removed from disk.
+    The full icons.zip (~110 MB) is also deleted after a successful extract
+    so it does not sit next to the script forever.
+    """
+    def _log(msg):
+        if log_fn:
+            try:
+                log_fn(msg)
+            except Exception:
+                pass
+
+    items = icons_items_dir()
+    removed = 0
+    freed = 0
+    if os.path.isdir(items):
+        victims = set()
+        for iid in SHARED_RECIPE_ITEM_IDS:
+            if iid != SHARED_RECIPE_ICON_ID:
+                victims.add(iid)
+        for iid in SHARED_NPC_ITEM_IDS:
+            if iid != SHARED_NPC_ICON_ID:
+                victims.add(iid)
+        for iid in victims:
+            path = os.path.join(items, "%d.png" % iid)
+            if not os.path.isfile(path):
+                continue
+            try:
+                freed += os.path.getsize(path)
+                os.remove(path)
+                removed += 1
+            except OSError:
+                pass
+    zip_path = _here("icons.zip")
+    zip_removed = False
+    if os.path.isfile(zip_path):
+        try:
+            freed += os.path.getsize(zip_path)
+            os.remove(zip_path)
+            zip_removed = True
+        except OSError:
+            pass
+    # also drop a leftover .download temp
+    tmp = zip_path + ".download"
+    if os.path.isfile(tmp):
+        try:
+            freed += os.path.getsize(tmp)
+            os.remove(tmp)
+        except OSError:
+            pass
+    if removed or zip_removed:
+        _log("Cleaned unneeded icons: removed %d shared recipe/NPC PNG(s)%s "
+             "(~%.1f MB freed)"
+             % (removed,
+                ", deleted icons.zip" if zip_removed else "",
+                freed / (1024.0 * 1024.0)))
+    return removed, freed
+
+
 def fetch_icons_zip(force=False, log_fn=None, progress_fn=None):
     """Download icons.zip from the latest GitHub release and extract.
 
@@ -2002,6 +2065,7 @@ def fetch_icons_zip(force=False, log_fn=None, progress_fn=None):
             _log("Item icons up to date (%s, tag=%s): %s"
                  % (remote.get("updated_at") or "local",
                     remote.get("tag"), items))
+            cleanup_unneeded_icons(log_fn=log_fn)
             return root, "up_to_date"
         _log("Newer icons release available (tag=%s, updated=%s) — updating…"
              % (remote.get("tag"), remote.get("updated_at")))
@@ -2055,23 +2119,40 @@ def fetch_icons_zip(force=False, log_fn=None, progress_fn=None):
         # under the top-level paths used by the release.
         os.makedirs(root, exist_ok=True)
         with zipfile.ZipFile(zip_path, "r") as zf:
-            # Normalize: release puts files as Items/N.png and Elemental/*.png
-            # Recipes share 23.png; NPCs share 1.png. Skip every other id in
-            # SHARED_RECIPE_ITEM_IDS / SHARED_NPC_ITEM_IDS so we never write
-            # duplicate copies of the same art to disk.
+            # Support both zip layouts:
+            #   legacy:  Items/N.png, Elemental/*.png, Talents/...
+            #   current: icons/N.png, icons/Elemental/*.png, icons/Talents/...
+            # On disk we always normalize to icons/Items|Elemental|Talents.
+            # Recipes share 23.png; NPCs share 1.png — skip other shared ids.
             skipped_shared = 0
             for info in zf.infolist():
                 name = info.filename.replace("\\", "/")
                 if name.endswith("/") or ".." in name.split("/"):
                     continue
-                parts = name.split("/")
-                if "Items" in parts:
-                    idx = parts.index("Items")
+                parts = [p for p in name.split("/") if p]
+                if not parts:
+                    continue
+                base = parts[-1]
+                rel = None
+
+                # Elemental (any depth)
+                if "Elemental" in parts:
+                    idx = parts.index("Elemental")
                     rel = "/".join(parts[idx:])
-                    base = parts[-1]
-                    if base.endswith(".png"):
+                # Talents (any depth)
+                elif "Talents" in parts:
+                    idx = parts.index("Talents")
+                    rel = "/".join(parts[idx:])
+                # Explicit Items/ folder (legacy zip)
+                elif "Items" in parts:
+                    idx = parts.index("Items")
+                    rest = parts[idx + 1:]
+                    if not rest:
+                        continue
+                    leaf = rest[-1]
+                    if leaf.endswith(".png"):
                         try:
-                            iid = int(base[:-4])
+                            iid = int(leaf[:-4])
                         except ValueError:
                             iid = None
                         if iid is not None:
@@ -2083,25 +2164,42 @@ def fetch_icons_zip(force=False, log_fn=None, progress_fn=None):
                                     and iid != SHARED_NPC_ICON_ID):
                                 skipped_shared += 1
                                 continue
-                elif "Elemental" in parts:
-                    idx = parts.index("Elemental")
-                    rel = "/".join(parts[idx:])
-                elif "Talents" in parts:
-                    idx = parts.index("Talents")
-                    rel = "/".join(parts[idx:])
-                else:
+                    rel = "Items/" + "/".join(rest)
+                # Current release: icons/<id>.png (flat under icons/)
+                elif base.endswith(".png"):
+                    try:
+                        iid = int(base[:-4])
+                    except ValueError:
+                        iid = None
+                    if iid is not None:
+                        if (iid in SHARED_RECIPE_ITEM_IDS
+                                and iid != SHARED_RECIPE_ICON_ID):
+                            skipped_shared += 1
+                            continue
+                        if (iid in SHARED_NPC_ITEM_IDS
+                                and iid != SHARED_NPC_ICON_ID):
+                            skipped_shared += 1
+                            continue
+                        rel = "Items/%d.png" % iid
+
+                if not rel:
                     continue
                 dest = os.path.join(root, rel)
                 os.makedirs(os.path.dirname(dest), exist_ok=True)
                 with zf.open(info) as src, open(dest, "wb") as dst:
                     shutil.copyfileobj(src, dst)
         invalidate_icons_cache()
+        # Drop shared recipe/NPC duplicates left from older extracts, and
+        # delete the ~110 MB icons.zip cache — lookup only needs 23.png /
+        # 1.png for those groups.
+        cleanup_unneeded_icons(log_fn=log_fn)
+        invalidate_icons_cache()
         n_items = 0
         if os.path.isdir(items):
             n_items = sum(1 for f in os.listdir(items) if f.endswith(".png"))
         _log("Extracted icons: %d item PNGs under %s "
-             "(skipped %d shared recipe/NPC duplicates — "
-             "recipes use 23.png, NPCs use 1.png)"
+             "(skipped %d shared recipe/NPC duplicates during extract — "
+             "recipes use 23.png, NPCs use 1.png; icons.zip removed)"
              % (n_items, items, skipped_shared))
         save_icons_meta({
             "tag": remote.get("tag"),
@@ -2113,8 +2211,6 @@ def fetch_icons_zip(force=False, log_fn=None, progress_fn=None):
             "source": remote.get("source"),
             "item_pngs": n_items,
         })
-        # Keep icons.zip as a cache so force re-extract works offline;
-        # user can delete it manually to save disk.
         return root, "downloaded"
     except Exception as ex:
         _log("Icons extract failed: %s" % ex)
