@@ -488,6 +488,49 @@ def portal_activation_partner(crc):
     return None
 
 
+def portal_map_color(crc):
+    """Distinct map colour for a portal TemplateCRC (stable per hash).
+
+    Activated vs not-activated share a hue family so pairs read as related,
+    but every unique CRC still gets its own shade.
+    """
+    if crc is None:
+        return "#1abc9c"
+    crc = int(crc) & 0xFFFFFFFF
+    # Golden-angle hue walk so nearby hashes still look different
+    h = ((crc * 0.6180339887) % 1.0)
+    state = portal_activation_state(crc)
+    # Activated portals: brighter / more saturated; inactive: darker
+    if state == "activated":
+        s, v = 0.85, 0.95
+    elif state == "not_activated":
+        s, v = 0.55, 0.70
+    else:
+        s, v = 0.70, 0.85
+    # HSV -> RGB
+    import colorsys
+    r, g, b = colorsys.hsv_to_rgb(h, s, v)
+    return "#%02x%02x%02x" % (int(r * 255), int(g * 255), int(b * 255))
+
+
+def is_portal_template(crc, label=""):
+    """True if this TemplateCRC / label is a world portal pad."""
+    if crc is not None:
+        c = int(crc) & 0xFFFFFFFF
+        if c in PORTAL_ACTIVATION_CRCS:
+            return True
+        # Broader: any template we named with "portal" (activated or not)
+        try:
+            nm = (template_label(c) or "").lower()
+            if "portal" in nm and "torch" not in nm:
+                return True
+        except Exception:
+            pass
+    if label and "portal" in label.lower() and "torch" not in label.lower():
+        return True
+    return False
+
+
 # TemplateCRC → map color for block-like props (drawn as terrain-colored tiles)
 BLOCK_PROP_COLORS = {
     0x0E8731F4: "#FFFF2F",  # sunstone
@@ -1173,9 +1216,28 @@ BAG_ARRAYS = {"IBP": "Backpack", "IAB": "Action bar", "ITP": "ITP",
 # load. Character level cap is 30 - corroborated two ways: the community
 # has documented a hard cap of 30 since launch, and this save's own
 # talentLineSelection array stops at level 30 (2,5,10,15,20,25,30).
-# Limits disabled by request — write whatever the BSON type can encode.
+# Soft / hard limits for stats the game actually rejects.
+# WIS and mana values above ~10000 hide the character UI and can crash;
+# other numeric fields tolerate up to ~2^32.
+# Experience past level 30 is allowed but causes on-load level-up spam.
 FIELD_LIMITS = {}
 FIELD_ADVISORIES = {}
+
+# Labels (Character Editor) that must stay at or below this soft cap.
+# Hard-refuse above this so the in-game UI does not vanish.
+SAFE_STAT_CAP = 10000.0
+SAFE_STAT_LABELS = {
+    "WIS", "PlayerIncreasedWisdom",
+    "mana", "Mana", "mana.max", "mana.max.base",
+    "Mana.max", "Mana.max.base", "max", "max.base",
+}
+# Everything else: BSON / uint32-ish ceiling that still works in-game.
+GENERAL_STAT_MAX = 4294967296.0
+# Experience warning when already level 30
+EXP_SPAM_WARN_AT = 100.0
+
+PLAYTIME_SENTINEL = 0xFFFFFFFF
+PLAYTIME_MAX_SEC = 0xFFFFFFFE  # FFFFFFFF is "never set"; usable max is one less
 
 
 def field_limit(node):
@@ -1190,10 +1252,51 @@ def field_advisory(node, value):
         return None
     lo, hi, why = adv
     try:
-        v = int(value)
+        v = float(value)
     except (TypeError, ValueError):
         return None
     return None if lo <= v <= hi else why
+
+
+def stat_edit_guard(label, value, level_hint=None):
+    """Return (ok, message) before writing a Character Editor numeric field.
+
+    ok=False → refuse the write. ok=True with message → warn but allow.
+    """
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return True, None
+    lab = (label or "").strip()
+    low = lab.lower()
+    # Mana sub-fields and WIS must stay <= 10000
+    if lab in SAFE_STAT_LABELS or low in ("wis", "mana") or low.startswith("mana"):
+        if v > SAFE_STAT_CAP:
+            return False, (
+                "%s cannot exceed %.0f.\n\n"
+                "Values above that hide the in-game character UI and can "
+                "crash the game." % (lab, SAFE_STAT_CAP)
+            )
+    # Experience spam warning at level 30
+    if "experience" in low or lab == "Experience":
+        if level_hint is not None:
+            try:
+                lv = int(level_hint)
+            except (TypeError, ValueError):
+                lv = None
+            if lv is not None and lv >= 30 and v > EXP_SPAM_WARN_AT:
+                return True, (
+                    "Character is already level 30. Experience above ~%.0f "
+                    "makes the game spam level-up popups on load. The value "
+                    "will still be written if you continue." % EXP_SPAM_WARN_AT
+                )
+    # General ceiling advisory (game still accepts these)
+    if v > GENERAL_STAT_MAX:
+        return False, (
+            "%s is above %.0f, which is past what the game can store "
+            "reliably." % (lab, GENERAL_STAT_MAX)
+        )
+    return True, None
 
 
 def slot_label(array_key, slot_index):
@@ -1308,6 +1411,721 @@ def ensure_remote_data(force=False, log_fn=None):
             name, force=force, log_fn=log_fn)
         results[name] = status
     return results
+
+
+# ----------------------------------------------------------------------
+# Item / elemental / talent icons
+#
+# icons.zip from:
+#   https://github.com/CookiestMonster/Portal-Knights-Save-Editor/releases/tag/icons
+# Layout after extract next to this script:
+#   icons/Items/<item_id>.png     — item art (item_id field in item table)
+#   icons/Elemental/Poison.png    — Type Earth / Earth Damage
+#   icons/Elemental/Water.png
+#   icons/Elemental/Fire.png
+#   icons/Elemental/Light.png
+#   icons/Elemental/Electro.png
+#   icons/Elemental/Dark.png
+#   icons/Talents/<Class>/<name>.png
+#       e.g. icons/Talents/Ranger/bow_specialization.png
+#       Name matching is loose (spaces/dashes/case ignored).
+# ~2587 item PNGs; ~579 table rows still have no picture.
+# Talent icons: not in icons.zip yet. ensure_talent_icons() builds them
+# by downloading wiki ClassLevelN.png strips and slicing one tile per
+# talent (Ranger/Warrior/Mage/Rogue). Druid has no wiki strips yet.
+
+ICONS_REPO = "CookiestMonster/Portal-Knights-Save-Editor"
+ICONS_RELEASE_TAG = "icons"  # preferred tag when present
+ICONS_ASSET_NAME = "icons.zip"
+ICONS_ZIP_URL = (  # fallback if GitHub API is unreachable
+    "https://github.com/%s/releases/download/%s/%s"
+    % (ICONS_REPO, ICONS_RELEASE_TAG, ICONS_ASSET_NAME)
+)
+ICONS_RELEASES_API = (
+    "https://api.github.com/repos/%s/releases" % ICONS_REPO
+)
+ICONS_META_FILE = "icons_release.json"  # under icons/
+ICONS_DIR_NAME = "icons"
+ICONS_ITEMS_SUBDIR = "Items"
+ICONS_ELEMENTAL_SUBDIR = "Elemental"
+ICONS_TALENTS_SUBDIR = "Talents"
+TALENT_ICON_CLASSES = ("Ranger", "Warrior", "Mage", "Rogue", "Druid")
+# Wiki composite strips exist for these four (Druid/Shapeshifter missing).
+TALENT_WIKI_CLASSES = ("Ranger", "Warrior", "Mage", "Rogue")
+
+# description text → elemental icon basename (no path)
+# Earth maps to Poison.png per release assets / in-game element colouring.
+ELEMENT_FROM_DESCRIPTION = (
+    # (substring match, case-insensitive), icon file under Elemental/
+    ("type earth", "Poison.png"),
+    ("earth damage", "Poison.png"),
+    ("type water", "Water.png"),
+    ("water damage", "Water.png"),
+    ("type fire", "Fire.png"),
+    ("fire damage", "Fire.png"),
+    ("type light", "Light.png"),
+    ("light damage", "Light.png"),
+    ("type electro", "Electro.png"),
+    ("electro damage", "Electro.png"),
+    ("type dark", "Dark.png"),
+    ("dark damage", "Dark.png"),
+)
+
+_ICON_PHOTO_CACHE = {}  # (path, size) -> PhotoImage
+_ICONS_READY = None     # None = not checked, True/False after probe
+
+
+def icons_root():
+    return _here(ICONS_DIR_NAME)
+
+
+def icons_items_dir():
+    return os.path.join(icons_root(), ICONS_ITEMS_SUBDIR)
+
+
+def icons_elemental_dir():
+    return os.path.join(icons_root(), ICONS_ELEMENTAL_SUBDIR)
+
+
+def icons_available():
+    """True if at least a few item icons are on disk."""
+    global _ICONS_READY
+    if _ICONS_READY is not None:
+        return _ICONS_READY
+    d = icons_items_dir()
+    if not os.path.isdir(d):
+        _ICONS_READY = False
+        return False
+    # cheap probe: look for a known low id rather than listing 2.5k files
+    for probe in ("1.png", "0.png", "100.png"):
+        if os.path.isfile(os.path.join(d, probe)):
+            _ICONS_READY = True
+            return True
+    try:
+        _ICONS_READY = any(name.endswith(".png") for name in os.listdir(d))
+    except OSError:
+        _ICONS_READY = False
+    return _ICONS_READY
+
+
+def invalidate_icons_cache():
+    global _ICON_PHOTO_CACHE, _ICONS_READY
+    _ICON_PHOTO_CACHE = {}
+    _ICONS_READY = None
+
+
+# Recipe / NPC rows share one art asset each — map every id in the set
+# onto a single canonical PNG so the picker does not chase missing files.
+SHARED_RECIPE_ITEM_IDS = frozenset([23, 57, 67, 81, 126, 137, 146, 152, 156, 168, 189, 197, 206, 212, 239, 258, 259, 261, 273, 296, 361, 379, 390, 420, 421, 422, 436, 437, 450, 506, 523, 524, 536, 590, 613, 621, 637, 640, 643, 730, 741, 756, 787, 790, 813, 817, 829, 832, 861, 868, 870, 897, 917, 951, 974, 984, 993, 1024, 1031, 1044, 1046, 1053, 1057, 1062, 1073, 1103, 1104, 1113, 1135, 1136, 1143, 1153, 1173, 1195, 1229, 1237, 1254, 1288, 1291, 1314, 1324, 1327, 1329, 1340, 1353, 1364, 1378, 1399, 1415, 1440, 1444, 1471, 1487, 1489, 1509, 1524, 1533, 1587, 1599, 1613, 1614, 1622, 1637, 1682, 1685, 1688, 1698, 1702, 1709, 1745, 1756, 1759, 1773, 1798, 1814, 1836, 1850, 1893, 1905, 1910, 1911, 1924, 1926, 1933, 1937, 1950, 1952, 1957, 1970, 1976, 1993, 2003, 2026, 2038, 2043, 2059, 2064, 2122, 2125, 2163, 2177, 2188, 2196, 2241, 2242, 2247, 2267, 2280, 2299, 2331, 2346, 2363, 2373, 2390, 2391, 2395, 2402, 2448, 2452, 2473, 2480, 2481, 2488, 2497, 2508, 2511, 2526, 2527, 2548, 2557, 2563, 2568, 2584, 2586, 2587, 2598, 2614, 2646, 2649, 2666, 2675, 2679, 2689, 2728, 2737, 2747, 2768, 2769, 2792, 2805, 2817, 2834, 2840, 2867, 2874, 2882, 2910, 2912, 2926, 2934, 2936, 2937, 2967, 2974, 3007, 3018, 3033, 3059, 3077, 3081, 3090, 3096, 3116, 3123, 3126, 3141])
+SHARED_NPC_ITEM_IDS = frozenset([1, 15, 50, 51, 71, 178, 336, 355, 410, 482, 560, 647, 671, 712, 752, 774, 873, 929, 981, 1045, 1049, 1157, 1185, 1339, 1424, 1430, 1577, 1660, 1753, 1807, 1946, 2007, 2046, 2195, 2366, 2435, 2647, 2722, 2726, 2844, 2976, 3097, 3160])
+SHARED_RECIPE_ICON_ID = 23   # Recipe for Cat Paws Flask (representative)
+SHARED_NPC_ICON_ID = 1      # first NPC id in the shared set
+
+
+def item_icon_path(item_id):
+    """Path to Items/<item_id>.png, or None if missing / invalid id.
+
+    Recipes and NPCs share one PNG each on disk:
+      - every id in SHARED_RECIPE_ITEM_IDS → only Items/23.png
+      - every id in SHARED_NPC_ITEM_IDS    → only Items/1.png
+    Lookup never opens any other recipe/NPC id file.
+    """
+    if item_id is None:
+        return None
+    try:
+        iid = int(item_id)
+    except (TypeError, ValueError):
+        return None
+    if iid in SHARED_RECIPE_ITEM_IDS:
+        iid = SHARED_RECIPE_ICON_ID
+    elif iid in SHARED_NPC_ITEM_IDS:
+        iid = SHARED_NPC_ICON_ID
+    path = os.path.join(icons_items_dir(), "%d.png" % iid)
+    return path if os.path.isfile(path) else None
+
+
+def elemental_type_from_description(description):
+    """Return elemental icon basename (e.g. 'Fire.png') or None."""
+    if not description:
+        return None
+    low = str(description).lower()
+    for needle, icon_name in ELEMENT_FROM_DESCRIPTION:
+        if needle in low:
+            return icon_name
+    return None
+
+
+def elemental_icon_path(description):
+    """Full path to Elemental/<Type>.png for a description, or None."""
+    name = elemental_type_from_description(description)
+    if not name:
+        return None
+    path = os.path.join(icons_elemental_dir(), name)
+    return path if os.path.isfile(path) else None
+
+
+def icons_talents_dir(cls=None):
+    """icons/Talents or icons/Talents/<Class>."""
+    root = os.path.join(icons_root(), ICONS_TALENTS_SUBDIR)
+    if cls:
+        return os.path.join(root, str(cls).strip().title())
+    return root
+
+
+def _norm_icon_key(text):
+    """'Bow Specialization' / 'bow-specialization' -> 'bow_specialization'."""
+    import re as _re
+    return _re.sub(r"[^a-z0-9]+", "_", str(text).lower()).strip("_")
+
+
+# In-game vs wiki/doc talent name variants (same icon).
+_TALENT_ICON_ALIASES = {
+    "bow_expert": ["bow_specialization", "bow_expert"],
+    "crossbow_expert": ["crossbow_specialization", "crossbow_expert"],
+    "sling_expert": ["sling_specialization", "sling_expert"],
+    "bow_specialization": ["bow_specialization", "bow_expert"],
+    "crossbow_specialization": ["crossbow_specialization", "crossbow_expert"],
+    "sling_specialization": ["sling_specialization", "sling_expert"],
+}
+
+
+def talent_icon_path(cls, talent_name):
+    """Path to Talents/<Class>/<norm_name>.png, or None if missing.
+
+    Matching is loose: spaces, dashes, case ignored. Also accepts the
+    Icons/ (capital I) layout used by the optional pk_icons.py module.
+    """
+    if not cls or not talent_name:
+        return None
+    cls_t = str(cls).strip().title()
+    key = _norm_icon_key(talent_name)
+    if not key:
+        return None
+    keys = list(dict.fromkeys(_TALENT_ICON_ALIASES.get(key, [key]) + [key]))
+    candidates = []
+    # Primary: icons/Talents/<Class>/
+    d = icons_talents_dir(cls_t)
+    if os.path.isdir(d):
+        candidates.append(d)
+    # Alternate capital-I Icons/ folder next to the script (pk_icons layout)
+    alt = os.path.join(_here("Icons"), "Talents", cls_t)
+    if os.path.isdir(alt) and alt not in candidates:
+        candidates.append(alt)
+    for folder in candidates:
+        for k in keys:
+            exact = os.path.join(folder, k + ".png")
+            if os.path.isfile(exact):
+                return exact
+        try:
+            for name in os.listdir(folder):
+                stem, ext = os.path.splitext(name)
+                if ext.lower() != ".png":
+                    continue
+                nkey = _norm_icon_key(stem)
+                if nkey in keys or nkey == key:
+                    return os.path.join(folder, name)
+        except OSError:
+            pass
+    return None
+
+
+def talent_icons_available(cls=None):
+    """True if at least one talent icon exists (optionally for one class)."""
+    if cls:
+        d = icons_talents_dir(cls)
+        try:
+            return os.path.isdir(d) and any(
+                n.lower().endswith(".png") for n in os.listdir(d))
+        except OSError:
+            return False
+    root = icons_talents_dir()
+    if not os.path.isdir(root):
+        return False
+    for c in TALENT_ICON_CLASSES:
+        if talent_icons_available(c):
+            return True
+    return False
+
+
+def ensure_talent_icons(force=False, log_fn=None, progress_fn=None):
+    """Build icons/Talents/<Class>/<talent>.png from wiki ClassLevelN strips.
+
+    Downloads portalknights.wiki.gg ClassLevel{2,5,10,15,20,25,30}.png for
+    Ranger/Warrior/Mage/Rogue and slices them left-to-right into one tile
+    per talent in TALENT_TREES. Druid has no wiki composites yet.
+    Returns (n_written, status) with status 'cached'|'downloaded'|'failed'.
+    """
+    def _log(msg):
+        if log_fn:
+            try:
+                log_fn(msg)
+            except Exception:
+                pass
+
+    def _prog(msg):
+        if progress_fn:
+            try:
+                progress_fn(msg)
+            except Exception:
+                pass
+
+    # Count existing
+    existing = 0
+    for cls in TALENT_WIKI_CLASSES:
+        d = icons_talents_dir(cls)
+        if not os.path.isdir(d):
+            continue
+        try:
+            existing += sum(1 for n in os.listdir(d) if n.lower().endswith(".png"))
+        except OSError:
+            pass
+
+    expected = sum(
+        len(opts)
+        for cls in TALENT_WIKI_CLASSES
+        for opts in (TALENT_TREES.get(cls) or {}).values()
+    )
+    if existing >= max(1, expected - 5) and not force:
+        _log("Talent icons already present (%d files)." % existing)
+        return existing, "cached"
+
+    try:
+        from PIL import Image
+    except Exception:
+        _log("Pillow required to slice talent icons (pip install Pillow).")
+        return existing, "failed"
+
+    import urllib.request
+    import re as _re
+    UA = {"User-Agent": "pk_save_editor/1.0 (talent icons)"}
+    WIKI_IMG = "https://portalknights.wiki.gg/images/"
+    written = 0
+    errors = 0
+
+    for cls in TALENT_WIKI_CLASSES:
+        tree = TALENT_TREES.get(cls) or {}
+        out_dir = icons_talents_dir(cls)
+        os.makedirs(out_dir, exist_ok=True)
+        for level, options in sorted(tree.items()):
+            if not options:
+                continue
+            fname = "%sLevel%d.png" % (cls, level)
+            dest_strip = os.path.join(out_dir, "_strip_" + fname)
+            need_slice = force or any(
+                not os.path.isfile(os.path.join(out_dir, _norm_icon_key(n) + ".png"))
+                for n in options
+            )
+            if not need_slice:
+                written += len(options)
+                continue
+            _prog("Talent icons: %s level %d…" % (cls, level))
+            url = WIKI_IMG + fname
+            try:
+                req = urllib.request.Request(url, headers=UA)
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = resp.read()
+                if (len(data) < 100 or not (data.startswith(b"\x89PNG") or data.startswith(b"\xff\xd8"))):
+                    # fall back to fandom API
+                    api = (
+                        "https://portalknights.fandom.com/api.php"
+                        "?action=query&titles=File:%s&prop=imageinfo"
+                        "&iiprop=url&format=json" % fname
+                    )
+                    req = urllib.request.Request(api, headers=UA)
+                    with urllib.request.urlopen(req, timeout=30) as resp:
+                        import json as _json
+                        pages = _json.load(resp).get("query", {}).get("pages", {})
+                    furl = None
+                    for p in pages.values():
+                        ii = p.get("imageinfo") or []
+                        if ii:
+                            furl = ii[0].get("url")
+                    if not furl:
+                        raise ValueError("no wiki url for %s" % fname)
+                    req = urllib.request.Request(furl, headers=UA)
+                    with urllib.request.urlopen(req, timeout=60) as resp:
+                        data = resp.read()
+                open(dest_strip, "wb").write(data)
+                im = Image.open(dest_strip).convert("RGBA")
+                n = len(options)
+                # Equal-width slices left → right (wiki order = TALENT_TREES order)
+                w, h = im.size
+                tile_w = w // n
+                for i, tname in enumerate(options):
+                    box = (i * tile_w, 0, (i + 1) * tile_w if i < n - 1 else w, h)
+                    tile = im.crop(box)
+                    # trim near-transparent margins
+                    bbox = tile.getbbox()
+                    if bbox:
+                        tile = tile.crop(bbox)
+                    out_name = _norm_icon_key(tname) + ".png"
+                    out_path = os.path.join(out_dir, out_name)
+                    tile.save(out_path, "PNG")
+                    written += 1
+                try:
+                    os.remove(dest_strip)
+                except OSError:
+                    pass
+                _log("Sliced %s L%d → %d talent icon(s)" % (cls, level, n))
+            except Exception as ex:
+                errors += 1
+                _log("Talent strip %s failed: %s" % (fname, ex))
+
+    invalidate_icons_cache()
+    if written == 0 and errors:
+        return existing, "failed"
+    status = "downloaded" if written else "cached"
+    _log("Talent icons ready: %d file(s) under %s" % (
+        written or existing, icons_talents_dir()))
+    return written or existing, status
+
+
+def item_id_for_rec(rec):
+    """item_id from an item_table row (preferred for icon lookup)."""
+    if not isinstance(rec, dict):
+        return None
+    v = rec.get("item_id")
+    if v is None:
+        return None
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def item_id_for_crc(crc):
+    """Resolve item_id from a save II / hash via the item table."""
+    rec = item_record_for_crc(crc) if crc is not None else None
+    return item_id_for_rec(rec)
+
+
+def load_icon_photo(path, size=48, master=None):
+    """Load a PNG as tk.PhotoImage, scaled to fit size×size without stretch.
+
+    Aspect ratio is preserved; transparent padding centres the image in a
+    square canvas (talent strips are wide, item icons are square).
+    Returns None if path missing or load fails. Caches by (path, size).
+    Caller must keep a reference (e.g. on a widget) or the image is GC'd.
+    """
+    if not path or not os.path.isfile(path):
+        return None
+    key = (os.path.abspath(path), int(size))
+    cached = _ICON_PHOTO_CACHE.get(key)
+    if cached is not None:
+        return cached
+    try:
+        from PIL import Image, ImageTk
+        im = Image.open(path).convert("RGBA")
+        if size and (im.width != size or im.height != size):
+            # Fit inside size×size, keep aspect, centre on transparent pad
+            im.thumbnail((size, size), Image.Resampling.LANCZOS)
+            canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+            canvas.paste(
+                im,
+                ((size - im.width) // 2, (size - im.height) // 2),
+                im)
+            im = canvas
+        photo = ImageTk.PhotoImage(im, master=master)
+    except Exception:
+        try:
+            # Fallback: raw PhotoImage (no resize; needs system PNG support)
+            photo = tk.PhotoImage(file=path, master=master)
+            if size and photo.width() > 0:
+                factor = max(1, photo.width() // size)
+                if factor > 1:
+                    photo = photo.subsample(factor, factor)
+        except Exception:
+            return None
+    _ICON_PHOTO_CACHE[key] = photo
+    return photo
+
+
+def icon_photo_for_crc(crc, size=28, master=None):
+    """Item icon PhotoImage for a save II / item hash, or None."""
+    if crc is None:
+        return None
+    iid = item_id_for_crc(crc)
+    path = item_icon_path(iid)
+    return load_icon_photo(path, size=size, master=master)
+
+
+
+def icons_meta_path():
+    return os.path.join(icons_root(), ICONS_META_FILE)
+
+
+def load_icons_meta():
+    path = icons_meta_path()
+    if not os.path.isfile(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return None
+
+
+def save_icons_meta(meta):
+    try:
+        os.makedirs(icons_root(), exist_ok=True)
+        with open(icons_meta_path(), "w", encoding="utf-8") as fh:
+            json.dump(meta, fh, indent=2, sort_keys=True)
+    except Exception:
+        pass
+
+
+def resolve_icons_release(log_fn=None):
+    """Query GitHub Releases for the newest icons.zip asset.
+
+    Prefers the dedicated tag "icons" when that release still has the
+    asset; otherwise uses the newest release that includes icons.zip.
+    Falls back to the hardcoded ICONS_ZIP_URL offline.
+
+    Returns dict: url, tag, name, size, updated_at, asset_id, source
+    """
+    def _log(msg):
+        if log_fn:
+            try:
+                log_fn(msg)
+            except Exception:
+                pass
+
+    try:
+        import urllib.request
+        req = urllib.request.Request(
+            ICONS_RELEASES_API + "?per_page=20",
+            headers={
+                "User-Agent": "pk_save_editor/1.0",
+                "Accept": "application/vnd.github+json",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            raw = resp.read()
+        releases = json.loads(raw.decode("utf-8"))
+        if not isinstance(releases, list):
+            raise ValueError("unexpected releases payload")
+
+        def asset_from(rel):
+            for a in (rel.get("assets") or []):
+                if (a.get("name") or "").lower() == ICONS_ASSET_NAME.lower():
+                    return a
+            return None
+
+        preferred = None
+        newest = None
+        for rel in releases:
+            asset = asset_from(rel)
+            if not asset:
+                continue
+            entry = {
+                "url": asset.get("browser_download_url") or ICONS_ZIP_URL,
+                "tag": rel.get("tag_name") or "",
+                "name": asset.get("name") or ICONS_ASSET_NAME,
+                "size": int(asset.get("size") or 0),
+                "updated_at": (asset.get("updated_at")
+                               or rel.get("published_at") or ""),
+                "asset_id": asset.get("id"),
+                "source": "github-api",
+            }
+            if entry["tag"] == ICONS_RELEASE_TAG and preferred is None:
+                preferred = entry
+            if newest is None:
+                newest = entry
+        chosen = preferred or newest
+        if chosen:
+            _log("Icons release: tag=%s updated=%s size=%s"
+                 % (chosen["tag"], chosen["updated_at"], chosen["size"]))
+            return chosen
+        _log("No icons.zip in recent releases; using fallback URL")
+    except Exception as ex:
+        _log("Icons release check failed (%s); using fallback URL" % ex)
+
+    return {
+        "url": ICONS_ZIP_URL,
+        "tag": ICONS_RELEASE_TAG,
+        "name": ICONS_ASSET_NAME,
+        "size": 0,
+        "updated_at": "",
+        "asset_id": None,
+        "source": "fallback",
+    }
+
+
+def icons_need_update(remote_meta, log_fn=None):
+    """True if local icons are missing or older than remote_meta."""
+    if not icons_available():
+        return True
+    local = load_icons_meta()
+    if not local:
+        return True
+    rid = remote_meta.get("asset_id")
+    lid = local.get("asset_id")
+    if rid is not None and lid is not None and rid == lid:
+        return False
+    if (remote_meta.get("updated_at")
+            and remote_meta.get("updated_at") == local.get("updated_at")
+            and remote_meta.get("size")
+            and remote_meta.get("size") == local.get("size")):
+        return False
+    if (remote_meta.get("tag")
+            and remote_meta.get("tag") == local.get("tag")
+            and remote_meta.get("size")
+            and remote_meta.get("size") == local.get("size")
+            and not remote_meta.get("updated_at")):
+        return False
+    return True
+
+
+def fetch_icons_zip(force=False, log_fn=None, progress_fn=None):
+    """Download icons.zip from the latest GitHub release and extract.
+
+    Checks GitHub Releases for icons.zip (prefers tag "icons"). If local
+    icons match the remote asset (id / updated_at), skips download unless
+    force=True.
+
+    Returns (icons_root_path, status) with status in
+    'cached' | 'downloaded' | 'up_to_date' | 'failed'.
+    """
+    def _log(msg):
+        if log_fn:
+            try:
+                log_fn(msg)
+            except Exception:
+                pass
+
+    root = icons_root()
+    items = icons_items_dir()
+    remote = resolve_icons_release(log_fn=log_fn)
+
+    if icons_available() and not force:
+        if not icons_need_update(remote, log_fn=log_fn):
+            _log("Item icons up to date (%s, tag=%s): %s"
+                 % (remote.get("updated_at") or "local",
+                    remote.get("tag"), items))
+            return root, "up_to_date"
+        _log("Newer icons release available (tag=%s, updated=%s) — updating…"
+             % (remote.get("tag"), remote.get("updated_at")))
+
+    zip_path = _here("icons.zip")
+    try:
+        import urllib.request
+        url = remote.get("url") or ICONS_ZIP_URL
+        _log("Downloading icons.zip from %s (tag=%s)…"
+             % (url, remote.get("tag")))
+        if progress_fn:
+            try:
+                progress_fn("Downloading icons.zip (≈110 MB, tag %s)…"
+                            % (remote.get("tag") or "?"))
+            except Exception:
+                pass
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "pk_save_editor/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            data = resp.read()
+        if not data or len(data) < 1000:
+            raise ValueError("empty or tiny response (%s bytes)" % len(data or b""))
+        if data[:2] != b"PK":
+            raise ValueError("response is not a ZIP archive")
+        tmp = zip_path + ".download"
+        with open(tmp, "wb") as fh:
+            fh.write(data)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, zip_path)
+        _log("Downloaded icons.zip (%d bytes)" % len(data))
+        if not remote.get("size"):
+            remote = dict(remote)
+            remote["size"] = len(data)
+    except Exception as ex:
+        _log("Icons download failed: %s" % ex)
+        if icons_available():
+            return root, "cached"
+        return root, "failed"
+
+    try:
+        import zipfile
+        if progress_fn:
+            try:
+                progress_fn("Extracting icons…")
+            except Exception:
+                pass
+        # Extract into script dir; zip already has Items/ and Elemental/
+        # under the top-level paths used by the release.
+        os.makedirs(root, exist_ok=True)
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            # Normalize: release puts files as Items/N.png and Elemental/*.png
+            # Recipes share 23.png; NPCs share 1.png. Skip every other id in
+            # SHARED_RECIPE_ITEM_IDS / SHARED_NPC_ITEM_IDS so we never write
+            # duplicate copies of the same art to disk.
+            skipped_shared = 0
+            for info in zf.infolist():
+                name = info.filename.replace("\\", "/")
+                if name.endswith("/") or ".." in name.split("/"):
+                    continue
+                parts = name.split("/")
+                if "Items" in parts:
+                    idx = parts.index("Items")
+                    rel = "/".join(parts[idx:])
+                    base = parts[-1]
+                    if base.endswith(".png"):
+                        try:
+                            iid = int(base[:-4])
+                        except ValueError:
+                            iid = None
+                        if iid is not None:
+                            if (iid in SHARED_RECIPE_ITEM_IDS
+                                    and iid != SHARED_RECIPE_ICON_ID):
+                                skipped_shared += 1
+                                continue
+                            if (iid in SHARED_NPC_ITEM_IDS
+                                    and iid != SHARED_NPC_ICON_ID):
+                                skipped_shared += 1
+                                continue
+                elif "Elemental" in parts:
+                    idx = parts.index("Elemental")
+                    rel = "/".join(parts[idx:])
+                elif "Talents" in parts:
+                    idx = parts.index("Talents")
+                    rel = "/".join(parts[idx:])
+                else:
+                    continue
+                dest = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                with zf.open(info) as src, open(dest, "wb") as dst:
+                    shutil.copyfileobj(src, dst)
+        invalidate_icons_cache()
+        n_items = 0
+        if os.path.isdir(items):
+            n_items = sum(1 for f in os.listdir(items) if f.endswith(".png"))
+        _log("Extracted icons: %d item PNGs under %s "
+             "(skipped %d shared recipe/NPC duplicates — "
+             "recipes use 23.png, NPCs use 1.png)"
+             % (n_items, items, skipped_shared))
+        save_icons_meta({
+            "tag": remote.get("tag"),
+            "name": remote.get("name"),
+            "size": remote.get("size"),
+            "updated_at": remote.get("updated_at"),
+            "asset_id": remote.get("asset_id"),
+            "url": remote.get("url"),
+            "source": remote.get("source"),
+            "item_pngs": n_items,
+        })
+        # Keep icons.zip as a cache so force re-extract works offline;
+        # user can delete it manually to save disk.
+        return root, "downloaded"
+    except Exception as ex:
+        _log("Icons extract failed: %s" % ex)
+        if icons_available():
+            return root, "cached"
+        return root, "failed"
+
+
+def ensure_icons(force=False, log_fn=None, progress_fn=None):
+    """Ensure icons/ is populated (download+extract if needed)."""
+    return fetch_icons_zip(force=force, log_fn=log_fn, progress_fn=progress_fn)
 
 
 def item_table_path():
@@ -1503,12 +2321,14 @@ GITHUB_CUSTOM_SAVES = [
      "Only Weapons World 04", "0400000000000F06"),
     ("RANDOM GAMMA BOY All Items World",
      "RANDOM GAMMA BOY All Items World", "0400000000000F07"),
-    ("Large Universe 031",
+    # Universes — install into slots 0..4 (filename 03………N)
+    ("100% Large Universe",
      "Large Universe 031", "0300000000000001"),
-    ("Normal Universe 030",
+    ("100% Normal Universe",
      "Normal Universe 030", "0300000000000000"),
-    ("Character Files 01",
-     "Character Files 01", "0100000000000000"),
+    # Multi-character pack — installed per-slot via Characters tab
+    ("Modded Characters (all 10 slots)",
+     "01 Modded Characters", "0100000000000000"),
 ]
 GITHUB_RAW_BASE = (
     "https://raw.githubusercontent.com/CookiestMonster/"
@@ -2179,18 +2999,25 @@ def find_normal_bag_array(nodes, array_key, inv_root=None):
         return str(p or "")
 
     def _rank(n):
-        # Lower is better. Content evidence beats path guessing: the
-        # creative block/item bar always shows a sample of each item at
-        # a stack of exactly 1, even for materials capped much higher
-        # (e.g. blocks capped at 200 still show 1 - you're never handed
-        # 49 of something in creative). A real survival array that has
-        # genuinely picked up or crafted stackable items (recipes,
-        # resources) will show some slot's stack above 1. That's ground
-        # truth regardless of which path (CV/AV/Server Inventory) it
-        # happens to live under, so it dominates the path-string guess
-        # below rather than the other way around.
-        base = 0 if _array_has_real_stacking(n) else 10
+        # Lower is better. For IAB specifically, path is authoritative:
+        # adventure weapons live under Player Inventory / CV / IAB;
+        # creative block bar under AV or Server Inventory. Content
+        # stacking is only a tie-breaker — modded bars can have SC>1
+        # on either mirror and used to invert the two tabs.
         ps = _path_str(n)
+        stacked = 0 if _array_has_real_stacking(n) else 1
+        if array_key == "IAB":
+            if "Player Inventory" in ps or "PlayerInventory" in ps:
+                if "/CV" in ps or "[CV" in ps or "CV[" in ps:
+                    return 0 + stacked
+                if "/AV" in ps or "[AV" in ps or "AV[" in ps:
+                    return 20 + stacked
+                return 5 + stacked
+            if "Server Inventory" in ps or "ServerInventory" in ps:
+                return 30 + stacked
+            return 10 + stacked
+        # Backpack / other: stacking still a strong signal
+        base = 0 if not stacked else 10
         if "Player Inventory" in ps or "PlayerInventory" in ps:
             if "/CV" in ps or "[CV" in ps or "CV[" in ps:
                 return base + 0
@@ -3563,7 +4390,7 @@ def decode_quest_blob(qb_binary):
 # listed here (same order the game presents them).
 TALENT_TREES = {
     "Ranger": {
-        2: ["Bow Specialization", "Crossbow Specialization", "Sling Specialization"],
+        2: ["Bow Expert", "Crossbow Expert", "Sling Expert"],
         5: ["Sentry Stance", "Fading"],
         10: ["Dodge Chance", "Evasive Maneuver"],
         15: ["Potion Mastery"],
@@ -6044,6 +6871,121 @@ class App(tk.Tk):
             self.after(0, done)
         threading.Thread(target=work, daemon=True).start()
 
+    def download_item_icons(self, force=False):
+        """Download icons.zip + build talent icons from wiki strips.
+
+        Item icons: Items/<item_id>.png
+        Elemental:  Elemental/{Poison,Water,Fire,Light,Electro,Dark}.png
+        Talents:    Talents/<Class>/<talent_name>.png
+                    Built by slicing wiki ClassLevelN.png composites for
+                    Ranger / Warrior / Mage / Rogue (Druid not on the wiki yet).
+        """
+        have_items = icons_available()
+        have_talents = talent_icons_available()
+        if have_items and have_talents and not force:
+            n = 0
+            try:
+                n = sum(1 for f in os.listdir(icons_items_dir())
+                        if f.endswith(".png"))
+            except OSError:
+                pass
+            nt = 0
+            for c in TALENT_ICON_CLASSES:
+                d = icons_talents_dir(c)
+                if os.path.isdir(d):
+                    try:
+                        nt += sum(1 for f in os.listdir(d)
+                                  if f.lower().endswith(".png"))
+                    except OSError:
+                        pass
+            local_meta = load_icons_meta() or {}
+            local_tag = local_meta.get("tag") or "?"
+            local_upd = local_meta.get("updated_at") or "unknown"
+            if not messagebox.askyesno(
+                    "Icons",
+                    "Icons already installed:\n"
+                    "  %d item PNG(s)\n"
+                    "  %d talent PNG(s)\n"
+                    "  release tag: %s\n"
+                    "  updated: %s\n\n"
+                    "Check GitHub for a newer icons.zip and rebuild "
+                    "talent icons?\n"
+                    "(Downloads only when a newer release is found.)"
+                    % (n, nt, local_tag, local_upd),
+                    parent=self):
+                return
+            # Let fetch_icons_zip compare remote asset id / updated_at.
+            force = False
+        else:
+            msg = (
+                "Download item icons from the latest GitHub release "
+                "(checks tag \"%s\" / newest icons.zip, ≈110 MB) and "
+                "build talent icons from the wiki?\n\n"
+                "  icons/Items/<item_id>.png\n"
+                "  icons/Elemental/{Poison,Water,Fire,Light,Electro,Dark}.png\n"
+                "  icons/Talents/<Class>/<talent>.png\n\n"
+                "Already-installed icons update automatically when a "
+                "newer release is published.\n"
+                "Recipes share 23.png; NPCs share 1.png.\n"
+                "Talents: sliced from wiki ClassLevelN.png strips "
+                "(Ranger / Warrior / Mage / Rogue). Druid not available yet."
+                % ICONS_RELEASE_TAG
+            )
+            if not messagebox.askyesno("Download icons", msg, parent=self):
+                return
+
+        status_var = tk.StringVar(value="Starting download…")
+        dlg = tk.Toplevel(self)
+        dlg.title("Downloading icons")
+        dlg.geometry("440x130")
+        dlg.transient(self)
+        ttk.Label(dlg, textvariable=status_var, wraplength=420).pack(
+            padx=12, pady=16)
+        dlg.update_idletasks()
+
+        def work():
+            def progress(msg):
+                self.after(0, lambda m=msg: status_var.set(m))
+
+            # Always call ensure_icons so a newer GitHub release is applied.
+            _path, item_status = ensure_icons(
+                force=force, log_fn=self.log, progress_fn=progress)
+
+            progress("Building talent icons from wiki…")
+            n_tal, tal_status = ensure_talent_icons(
+                force=force, log_fn=self.log, progress_fn=progress)
+
+            def done():
+                try:
+                    dlg.destroy()
+                except Exception:
+                    pass
+                n = 0
+                try:
+                    n = sum(1 for f in os.listdir(icons_items_dir())
+                            if f.endswith(".png"))
+                except OSError:
+                    pass
+                if item_status == "failed" and tal_status == "failed":
+                    messagebox.showerror(
+                        "Icons download failed",
+                        "Could not download item or talent icons.\n"
+                        "See the log for details.",
+                        parent=self)
+                else:
+                    messagebox.showinfo(
+                        "Icons",
+                        "Items: %s (%d PNG(s) under %s)\n"
+                        "Talents: %s (%d PNG(s) under %s)\n\n"
+                        "Talent icons appear on the Stats tab talent line."
+                        % (item_status, n, icons_items_dir(),
+                           tal_status, n_tal, icons_talents_dir()),
+                        parent=self)
+
+            self.after(0, done)
+
+        threading.Thread(target=work, daemon=True).start()
+
     def auto_extract_dict_if_needed(self):
         """If pk_dict.bin isn't already sitting somewhere we'd find it,
         try to pull it from the game exe automatically - no button click
@@ -6164,8 +7106,13 @@ class App(tk.Tk):
                                                            padx=(0, 6))
         ttk.Button(char_actions2, text="Edit fields…",
                    command=self.open_field_editor).pack(side="left", padx=4)
+        ttk.Button(char_actions2, text="Install modded character…",
+                   command=self.install_modded_character).pack(
+            side="left", padx=4)
+        ttk.Button(char_actions2, text="Download icons…",
+                   command=self.download_item_icons).pack(side="left", padx=4)
         ttk.Label(char_actions2,
-                  text="Select a character, then Edit fields…",
+                  text="Select a character, then Character Editor…",
                   foreground="#555").pack(side="left", padx=8)
 
         list_frame = ttk.Frame(self.tab_chars)
@@ -6263,15 +7210,11 @@ class App(tk.Tk):
             world_actions, text="Refresh list",
             command=self._refresh_worlds_from_disk)
         self.world_refresh_btn.pack(side="left")
-        self.world_full_scan_btn = ttk.Button(
-            world_actions, text="Rescan chests",
-            command=lambda: self.refresh_world_list_full(
-                incremental=False, silent=False))
-        self.world_full_scan_btn.pack(side="left", padx=4)
-        self.world_scan_cancel_btn = ttk.Button(
-            world_actions, text="Cancel scan",
-            command=self.cancel_world_scan, state="disabled")
-        self.world_scan_cancel_btn.pack(side="left", padx=4)
+        # Keep full-scan helpers available for programmatic use, but the
+        # "Rescan chests" / "Cancel scan" buttons were removed — the list
+        # refreshes from disk and background scans still run on load.
+        self.world_full_scan_btn = None
+        self.world_scan_cancel_btn = None
         self.world_show_all_btn = ttk.Button(
             world_actions, text="Show all universes",
             command=self.clear_world_universe_filter)
@@ -6319,6 +7262,10 @@ class App(tk.Tk):
         ttk.Button(
             world_actions3, text="Refresh data…",
             command=lambda: self._ensure_github_data(force=True),
+        ).pack(side="left", padx=4)
+        ttk.Button(
+            world_actions3, text="Install universe…",
+            command=self.install_github_universe,
         ).pack(side="left", padx=4)
         ttk.Button(
             world_actions3, text="Strip to pad…",
@@ -7613,14 +8560,31 @@ class App(tk.Tk):
 
     def _set_scanning_state(self, scanning, total=None):
         state = "disabled" if scanning else "normal"
-        self.world_full_scan_btn.configure(state=state)
-        for w in self._scan_lock_widgets:
-            w.configure(state=state)
-        self.world_scan_cancel_btn.configure(
-            state=("normal" if scanning else "disabled"))
-        self.world_scan_status.set(
-            "Scanning %d world(s) for chest counts…" % (total or 0)
-            if scanning else "")
+        # Rescan / Cancel buttons were removed; attributes may be None.
+        btn = getattr(self, "world_full_scan_btn", None)
+        if btn is not None:
+            try:
+                btn.configure(state=state)
+            except Exception:
+                pass
+        cancel = getattr(self, "world_scan_cancel_btn", None)
+        if cancel is not None:
+            try:
+                cancel.configure(
+                    state=("normal" if scanning else "disabled"))
+            except Exception:
+                pass
+        for w in getattr(self, "_scan_lock_widgets", []) or []:
+            try:
+                w.configure(state=state)
+            except Exception:
+                pass
+        try:
+            self.world_scan_status.set(
+                "Scanning %d world(s) for chest counts…" % (total or 0)
+                if scanning else "")
+        except Exception:
+            pass
 
     def _poll_world_scan_queue(self):
         """Runs on the main thread via self.after(). Drains whatever the
@@ -12089,6 +13053,7 @@ class App(tk.Tk):
         show_enemies = tk.BooleanVar(value=True)
         show_other = tk.BooleanVar(value=True)
         show_pads = tk.BooleanVar(value=True)
+        show_portals = tk.BooleanVar(value=True)
         layer_vars = (
             ("Chests", show_chests),
             ("Signs", show_signs),
@@ -12096,28 +13061,22 @@ class App(tk.Tk):
             ("Enemies", show_enemies),
             ("Other/prop", show_other),
             ("Pad", show_pads),
+            ("Portals", show_portals),
         )
         for text, var in layer_vars:
             ttk.Checkbutton(
                 layers, text=text, variable=var,
                 command=lambda: redraw()).pack(side="left", padx=4)
         ttk.Button(
-            layers, text="NPCs+chests only",
-            command=lambda: (
-                show_chests.set(True), show_npcs.set(True),
-                show_signs.set(False), show_enemies.set(False),
-                show_other.set(False), show_pads.set(True),
-                redraw())
-        ).pack(side="left", padx=8)
-        ttk.Button(
             layers, text="Show all",
             command=lambda: (
                 show_chests.set(True), show_signs.set(True),
                 show_npcs.set(True), show_enemies.set(True),
                 show_other.set(True), show_pads.set(True),
+                show_portals.set(True),
                 show_terrain.set(True),
                 redraw())
-        ).pack(side="left", padx=2)
+        ).pack(side="left", padx=8)
 
         # Always show decoded BKCK solids when present. Creative/superflat
         # get the full shape; story islands are clipped to the entity region
@@ -12519,6 +13478,7 @@ class App(tk.Tk):
                 ("#9b59b6", 1, 1, "Mannequin", False),
                 ("#2ecc71", 1, 1, "Pet/mount", False),
                 ("#e6c84b", 1, 1, "Sign", False),
+                ("#1abc9c", 1, 1, "Portal (unique colours)", True),
                 ("#d94a4a", 1, 1, "NPC", True),
                 ("#c0392b", 1, 1, "Enemy", True),
                 ("#7f8c8d", 1, 1, "Other/prop", False),
@@ -12713,8 +13673,8 @@ class App(tk.Tk):
             }
             last_pos = getattr(self, "_map_last_opened_pos", None)
 
-            # 1) Other / enemy props (bottom layer)
-            if show_other.get() or show_enemies.get():
+            # 1) Other / enemy / portal props (bottom layer)
+            if show_other.get() or show_enemies.get() or show_portals.get():
                 for o in others:
                     x, y, z = o["pos"]
                     tmpl = o.get("template")
@@ -12722,23 +13682,38 @@ class App(tk.Tk):
                             if tmpl is not None else None)
                     label = _entity_display_name(o.get("entity"), tmpl)
                     is_enemy = _is_enemy_map_marker(tcrc, o, label)
-                    if is_enemy and not show_enemies.get():
-                        continue
-                    if (not is_enemy) and not show_other.get():
+                    is_portal = is_portal_template(tcrc, label)
+                    if is_portal:
+                        if not show_portals.get():
+                            continue
+                    elif is_enemy:
+                        if not show_enemies.get():
+                            continue
+                    elif not show_other.get():
                         continue
                     if is_enemy:
                         color = "#c0392b"
+                        oval = True
+                        kind = "other"
+                    elif is_portal:
+                        color = portal_map_color(tcrc)
+                        oval = False
+                        kind = "portal"
                     elif tcrc is not None and tcrc in BLOCK_PROP_COLORS:
                         color = BLOCK_PROP_COLORS[tcrc]
+                        oval = False
+                        kind = "other"
                     else:
                         color = "#7f8c8d"
+                        oval = False
+                        kind = "other"
                     add_footprint(
-                        x, z, 1, 1, color, "other",
+                        x, z, 1, 1, color, kind,
                         "%s  %s  (%.1f, %.1f, %.1f)"
                         % (label,
                            ("0x%08X" % tcrc) if tcrc is not None else "?",
                            x, y, z),
-                        o, oval=is_enemy)
+                        o, oval=oval)
 
             # 2) Chests / inventories
             # Game entity Position is often 1 block "north" of the visual
@@ -14427,6 +15402,331 @@ class App(tk.Tk):
             pady=10)
 
 
+    def install_github_universe(self):
+        """Install 100% Large / Normal Universe into a universe slot 0–4.
+
+        Universe filenames are 03……………N where N is the slot (max 5 slots:
+        0..4). Asks whether to overwrite an existing file.
+        """
+        options = [
+            (label, rel, local)
+            for (label, rel, local) in GITHUB_CUSTOM_SAVES
+            if local.startswith("03")
+        ]
+        if not options:
+            messagebox.showinfo("None", "No universe presets listed.")
+            return
+        dlg = tk.Toplevel(self)
+        dlg.title("Install universe from GitHub")
+        dlg.geometry("520x360")
+        ttk.Label(
+            dlg,
+            text="Pick a universe preset, then a slot (0–4).\n"
+                 "Files are named 030000000000000N — slot cannot be "
+                 "remapped by rename.",
+            justify="left", wraplength=480,
+        ).pack(anchor="w", padx=10, pady=8)
+        lb = tk.Listbox(dlg, height=6, font=("TkDefaultFont", 10))
+        lb.pack(fill="x", padx=10, pady=4)
+        for label, _rel, local in options:
+            lb.insert("end", "%s  (%s)" % (label, local))
+        lb.selection_set(0)
+        row = ttk.Frame(dlg)
+        row.pack(fill="x", padx=10, pady=6)
+        ttk.Label(row, text="Universe slot (0–4):").pack(side="left")
+        slot_var = tk.StringVar(value="0")
+        ttk.Combobox(
+            row, textvariable=slot_var, width=6, state="readonly",
+            values=["0", "1", "2", "3", "4"],
+        ).pack(side="left", padx=6)
+        dest_var = tk.StringVar()
+        default_dir = ""
+        for _l, root, _f, full, info, _m in getattr(self, "_all_saves", []):
+            if info.get("type") in ("universe", "world", "character"):
+                default_dir = root
+                break
+        if not default_dir:
+            default_dir = os.path.expanduser("~")
+        dest_var.set(default_dir)
+        row2 = ttk.Frame(dlg)
+        row2.pack(fill="x", padx=10, pady=4)
+        ttk.Label(row2, text="Steam remote folder:").pack(side="left")
+        ttk.Entry(row2, textvariable=dest_var, width=40).pack(
+            side="left", padx=4, fill="x", expand=True)
+
+        def browse():
+            d = filedialog.askdirectory(initialdir=dest_var.get())
+            if d:
+                dest_var.set(d)
+
+        ttk.Button(row2, text="Browse…", command=browse).pack(side="left")
+        status = ttk.Label(dlg, text="", foreground="#333")
+        status.pack(anchor="w", padx=10)
+
+        def do_install():
+            sel = lb.curselection()
+            if not sel:
+                messagebox.showinfo("Select", "Pick a universe preset.", parent=dlg)
+                return
+            label, rel, _local = options[sel[0]]
+            try:
+                slot = int(slot_var.get())
+            except ValueError:
+                slot = 0
+            if not 0 <= slot <= 4:
+                messagebox.showerror(
+                    "Slot", "Universe slot must be 0–4 (max 5 slots).",
+                    parent=dlg)
+                return
+            dest_dir = dest_var.get().strip()
+            if not dest_dir or not os.path.isdir(dest_dir):
+                messagebox.showerror(
+                    "Folder", "Choose a valid Steam remote folder.", parent=dlg)
+                return
+            # 03……………N — last hex digit is the universe slot
+            local_name = "030000000000000%d" % slot
+            dest_path = os.path.join(dest_dir, local_name)
+            if os.path.isfile(dest_path):
+                if not messagebox.askyesno(
+                        "Overwrite?",
+                        "Slot %d already has a universe file:\n%s\n\n"
+                        "Overwrite it? A .bak backup will be written first."
+                        % (slot, dest_path),
+                        parent=dlg):
+                    return
+            from urllib.parse import quote
+            url = GITHUB_RAW_BASE + quote(rel, safe="")
+            status.config(text="Downloading…")
+            dlg.update_idletasks()
+            try:
+                import urllib.request
+                req = urllib.request.Request(
+                    url, headers={"User-Agent": "pk-save-editor"})
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    data = resp.read()
+                if len(data) < 32 or data[:4] != b"KSC1":
+                    messagebox.showerror(
+                        "Bad download",
+                        "Not a KSC1 save (%d bytes, magic %r)."
+                        % (len(data), data[:4]),
+                        parent=dlg)
+                    return
+                if os.path.isfile(dest_path):
+                    try:
+                        shutil.copy2(dest_path, dest_path + ".bak")
+                    except OSError as ex:
+                        self.log("Universe install backup: %s" % ex)
+                with open(dest_path, "wb") as fh:
+                    fh.write(data)
+                self.log("Installed universe %r → slot %d (%s, %d bytes)"
+                         % (label, slot, dest_path, len(data)))
+                messagebox.showinfo(
+                    "Installed",
+                    "Universe slot %d:\n%s\n\n%d bytes from %s."
+                    % (slot, dest_path, len(data), label),
+                    parent=dlg)
+                try:
+                    self._all_saves = find_saves()
+                    self.refresh_universe_list(quick=True)
+                    self.refresh_world_list(quick=True)
+                except Exception:
+                    pass
+                dlg.destroy()
+            except Exception as ex:
+                status.config(text="Error")
+                messagebox.showerror("Download failed", str(ex), parent=dlg)
+
+        ttk.Button(dlg, text="Download & install", command=do_install).pack(
+            pady=10)
+
+    def install_modded_character(self):
+        """Install one character from the GitHub multi-slot pack.
+
+        The "01 Modded Characters" file holds all 10 slots. The user picks
+        which source character to take and which local slot (0–9) to
+        overwrite in their 0100000000000000 file — only that CHAR entry
+        is replaced; the rest of their file is left alone.
+        """
+        # Resolve local character file
+        char_path = None
+        for _l, root, fname, full, info, _m in getattr(self, "_all_saves", []):
+            if info.get("type") == "character" and os.path.isfile(full):
+                char_path = full
+                break
+        if char_path is None:
+            # Fall back to first known remote folder
+            for _l, root, _f, full, info, _m in getattr(self, "_all_saves", []):
+                if info.get("type") in ("universe", "world"):
+                    char_path = os.path.join(root, "0100000000000000")
+                    break
+        if not char_path:
+            messagebox.showerror(
+                "No character file",
+                "Could not find a Steam remote folder with a character "
+                "save (0100000000000000). Load / refresh saves first.",
+                parent=self)
+            return
+
+        from urllib.parse import quote
+        rel = "01 Modded Characters"
+        url = GITHUB_RAW_BASE + quote(rel, safe="")
+        status_dlg = tk.Toplevel(self)
+        status_dlg.title("Downloading modded characters…")
+        status_dlg.geometry("360x80")
+        ttk.Label(status_dlg, text="Fetching 01 Modded Characters…").pack(
+            padx=12, pady=20)
+        status_dlg.update_idletasks()
+        try:
+            import urllib.request
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "pk-save-editor"})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                data = resp.read()
+        except Exception as ex:
+            status_dlg.destroy()
+            messagebox.showerror("Download failed", str(ex), parent=self)
+            return
+        try:
+            status_dlg.destroy()
+        except Exception:
+            pass
+        if len(data) < 32 or data[:4] != b"KSC1":
+            messagebox.showerror(
+                "Bad download",
+                "Modded characters file is not KSC1 (%d bytes)." % len(data),
+                parent=self)
+            return
+
+        try:
+            src = Container(data)
+        except Exception as ex:
+            messagebox.showerror("Parse failed", str(ex), parent=self)
+            return
+
+        # Catalog source CHAR entries with names (best-effort without dict)
+        rows = []  # (entry_id, label, payload)
+        for e in src.entries:
+            if e.get("tag") != b"CHAR":
+                continue
+            payload = src.chunk(e)
+            name = "?"
+            cls = ""
+            try:
+                doc, kind = unwrap(payload, self.dctx)
+                if doc:
+                    fields = find_name_fields(doc)
+                    if fields:
+                        name = fields[0][2] or "?"
+                    # class from CLASS_NAMES if possible
+                    try:
+                        nodes, _ = bson_parse(doc)
+                        cn = character_class_name(nodes) or ""
+                        cls = cn
+                    except Exception:
+                        pass
+            except Exception:
+                pass
+            label = "id %d  %s%s" % (
+                e["id"], name,
+                ("  (%s)" % cls) if cls else "")
+            rows.append((e["id"], label, payload))
+
+        if not rows:
+            messagebox.showerror(
+                "Empty pack",
+                "No CHAR entries found in the modded characters file.",
+                parent=self)
+            return
+
+        dlg = tk.Toplevel(self)
+        dlg.title("Install modded character")
+        dlg.geometry("560x420")
+        ttk.Label(
+            dlg,
+            text="Source characters from GitHub “01 Modded Characters”.\n"
+                 "Pick one, then the local slot (0–9) to overwrite in:\n"
+                 "%s\n"
+                 "Only that slot’s CHAR entry is replaced."
+                 % char_path,
+            justify="left", wraplength=520,
+        ).pack(anchor="w", padx=10, pady=8)
+        lb = tk.Listbox(dlg, height=12, font=("TkDefaultFont", 10))
+        lb.pack(fill="both", expand=True, padx=10, pady=4)
+        for _eid, label, _pay in rows:
+            lb.insert("end", label)
+        lb.selection_set(0)
+        row = ttk.Frame(dlg)
+        row.pack(fill="x", padx=10, pady=6)
+        ttk.Label(row, text="Overwrite local slot (0–9):").pack(side="left")
+        slot_var = tk.StringVar(value="0")
+        ttk.Combobox(
+            row, textvariable=slot_var, width=6, state="readonly",
+            values=[str(i) for i in range(10)],
+        ).pack(side="left", padx=6)
+
+        def do_install():
+            sel = lb.curselection()
+            if not sel:
+                messagebox.showinfo("Select", "Pick a source character.",
+                                    parent=dlg)
+                return
+            src_id, src_label, payload = rows[sel[0]]
+            try:
+                dest_slot = int(slot_var.get())
+            except ValueError:
+                dest_slot = 0
+            if not 0 <= dest_slot <= 9:
+                messagebox.showerror("Slot", "Slot must be 0–9.", parent=dlg)
+                return
+            if not messagebox.askyesno(
+                    "Overwrite slot?",
+                    "Replace local character slot %d with:\n  %s\n\n"
+                    "File: %s\nA .bak backup is written first."
+                    % (dest_slot, src_label, char_path),
+                    parent=dlg):
+                return
+            try:
+                if os.path.isfile(char_path):
+                    shutil.copy2(char_path, char_path + ".bak")
+                    dest = Container(open(char_path, "rb").read())
+                    rebuilt = []
+                    replaced = False
+                    for e in dest.entries:
+                        if e.get("tag") == b"CHAR" and int(e["id"]) == dest_slot:
+                            rebuilt.append((dest_slot, b"CHAR", payload))
+                            replaced = True
+                        else:
+                            rebuilt.append(
+                                (e["id"], e["tag"], dest.chunk(e)))
+                    if not replaced:
+                        # Slot empty — append a new CHAR entry for that id
+                        rebuilt.append((dest_slot, b"CHAR", payload))
+                    out = rebuild_container(rebuilt)
+                else:
+                    # Brand-new character file with just this one entry
+                    out = rebuild_container([(dest_slot, b"CHAR", payload)])
+                with open(char_path, "wb") as fh:
+                    fh.write(out)
+                self.log(
+                    "Installed modded character %r → local slot %d in %s"
+                    % (src_label, dest_slot, char_path))
+                messagebox.showinfo(
+                    "Installed",
+                    "Slot %d updated in:\n%s\n\nReload the Characters list."
+                    % (dest_slot, char_path),
+                    parent=dlg)
+                try:
+                    self.load_characters()
+                except Exception:
+                    pass
+                dlg.destroy()
+            except Exception as ex:
+                messagebox.showerror("Install failed", str(ex), parent=dlg)
+
+        ttk.Button(dlg, text="Install into slot", command=do_install).pack(
+            pady=10)
+
+
     def open_character_editor(self):
         sel = self.tree.selection()
         if not sel:
@@ -15212,6 +16512,13 @@ class CharacterEditor(tk.Toplevel):
         self.geometry("920x640")
         self.minsize(780, 520)
 
+        # Icon columns need taller rows; default Treeview rowheight clips icons
+        try:
+            style = ttk.Style(self)
+            style.configure("Icon.Treeview", rowheight=34)
+        except Exception:
+            pass
+
         # Prefer the player-side inventory mirror when present.
         self.inv_root = (find_component(nodes, "Player Inventory Component")
                          or find_component(nodes, "Server Inventory Component")
@@ -15225,6 +16532,9 @@ class CharacterEditor(tk.Toplevel):
                    command=self.max_all_stacks).pack(side="left", padx=6)
         ttk.Button(top, text="Edit raw fields…",
                    command=self._open_raw_fields).pack(side="left", padx=6)
+        ttk.Button(top, text="Download icons…",
+                   command=self.app.download_item_icons).pack(
+            side="left", padx=6)
         ttk.Label(top, text="Uses item_table_merged.json · unmatched "
                             "items hidden from pickers",
                   foreground="#555").pack(side="right")
@@ -15320,11 +16630,9 @@ class CharacterEditor(tk.Toplevel):
 
         self._build_equip_tab(self._tab_armor, "IEQ", ARMOR_SLOT_CATEGORIES,
                               include_extra_head=False)
-        # Extra Head is stored on IEQ[6], not VEQ — show it under Vanity
-        # by overlaying that one slot from the Armor array.
+        # Extra Head always uses Vanity VEQ[6] (game ignores Armor IEQ[6]).
         self._build_equip_tab(self._tab_vanity, "VEQ", VANITY_SLOT_CATEGORIES,
-                              include_extra_head=True,
-                              extra_head_from="IEQ")
+                              include_extra_head=True)
         self._build_pets_tab()
         self._build_stats_tab()
         self._build_bags_tab()
@@ -15591,16 +16899,23 @@ class CharacterEditor(tk.Toplevel):
                             % ARRAY_LABELS.get(array_key, array_key)
                   ).pack(side="left")
 
-        cols = ("slot", "name", "defence", "affixes")
-        tree = ttk.Treeview(parent, columns=cols, show="headings",
-                            height=10, selectmode="browse")
-        for col, text, w in (("slot", "Slot", 110),
-                             ("name", "Item", 260),
+        # #0 holds icon + slot label; data columns are item stats only so
+        # Windows themes cannot draw the slot name through the icon pixels.
+        cols = ("name", "defence", "affixes")
+        tree = ttk.Treeview(parent, columns=cols, show="tree headings",
+                            height=10, selectmode="browse",
+                            style="Icon.Treeview")
+        tree.heading("#0", text="Slot")
+        tree.column("#0", width=130, minwidth=100, stretch=False, anchor="w")
+        for col, text, w in (("name", "Item", 250),
                              ("defence", "Defence", 70),
                              ("affixes", "Affixes", 280)):
             tree.heading(col, text=text)
             tree.column(col, width=w, anchor="w")
         tree.pack(fill="both", expand=True, padx=8, pady=4)
+
+        # Keep PhotoImage refs alive for the life of this tree
+        tree._icon_photos = []
 
         # iid -> (si, entry_node or None, write_array_key)
         row_meta = {}
@@ -15610,11 +16925,14 @@ class CharacterEditor(tk.Toplevel):
             name = EQUIP_SLOT_NAMES[si] if si < len(EQUIP_SLOT_NAMES) \
                 else str(si)
             if si == 6 and include_extra_head:
+                # Vanity overlay slot (Halo / horns). Always label Extra Head.
+                name = "Extra Head"
                 entry = extra_slots.get(6)
                 write_key = extra_array_key
             else:
                 entry = slots.get(si)
                 write_key = array_key
+            photo = None
             if entry:
                 fields = item_entry_fields(entry)
                 ii = fields.get("II")
@@ -15626,9 +16944,16 @@ class CharacterEditor(tk.Toplevel):
                 if stats["defence"] is not None:
                     total_def += stats["defence"]
                 aff = ", ".join(stats["affixes"][:4])
-                iid = tree.insert("", "end", values=(name, label, def_s, aff))
+                photo = icon_photo_for_crc(crc, size=30, master=self)
+                if photo is not None:
+                    tree._icon_photos.append(photo)
+                iid = tree.insert(
+                    "", "end", text="  " + name, image=photo or "",
+                    values=(label, def_s, aff))
             else:
-                iid = tree.insert("", "end", values=(name, "(empty)", "", ""))
+                iid = tree.insert(
+                    "", "end", text="  " + name, image="",
+                    values=("(empty)", "", ""))
             row_meta[iid] = (si, entry, write_key)
 
         ttk.Label(hdr, text="  Total defence: %d" % total_def,
@@ -15870,23 +17195,29 @@ class CharacterEditor(tk.Toplevel):
             find_named_array(self.nodes, "PET")
         slots = inventory_slot_map(arr)
 
-        ttk.Label(parent, text="Pets and Mounts live in the PET array. "
-                               "The live game hides this panel, but the "
-                               "data still round-trips.").pack(
-            anchor="w", padx=8, pady=6)
+        ttk.Label(
+            parent,
+            text="Pets / Mounts use a single active slot in-game. Extra PET "
+                 "entries are stored but not shown by the client.",
+            foreground="#555",
+        ).pack(anchor="w", padx=8, pady=6)
 
-        cols = ("slot", "name", "kind", "stack")
-        tree = ttk.Treeview(parent, columns=cols, show="headings",
-                            height=10, selectmode="browse")
-        for col, text, w in (("slot", "Slot", 60),
-                             ("name", "Pet / Mount", 360),
+        cols = ("name", "kind", "stack")
+        tree = ttk.Treeview(parent, columns=cols, show="tree headings",
+                            height=6, selectmode="browse",
+                            style="Icon.Treeview")
+        tree.heading("#0", text="Slot")
+        tree.column("#0", width=70, minwidth=60, stretch=False, anchor="w")
+        for col, text, w in (("name", "Pet / Mount", 340),
                              ("kind", "Category", 140),
                              ("stack", "Stack", 70)):
             tree.heading(col, text=text)
             tree.column(col, width=w, anchor="w")
         tree.pack(fill="both", expand=True, padx=8, pady=4)
+        tree._icon_photos = []
 
         row_meta = {}
+        shown = False
         if slots:
             for si in sorted(slots):
                 entry = slots[si]
@@ -15898,51 +17229,37 @@ class CharacterEditor(tk.Toplevel):
                 label = item_name_for_crc(crc) or "(unknown)"
                 cat = (rec or {}).get("category") or ""
                 stack = sc["value"] if sc is not None else 1
-                iid = tree.insert("", "end", values=(
-                    si + 1, label, cat, stack))
+                photo = icon_photo_for_crc(crc, size=30, master=self)
+                if photo is not None:
+                    tree._icon_photos.append(photo)
+                iid = tree.insert(
+                    "", "end", text="  1", image=photo or "",
+                    values=(label, cat, stack))
                 row_meta[iid] = (si, entry)
-        else:
-            tree.insert("", "end", values=("", "(no pets)", "", ""))
+                shown = True
+                break  # one in-game slot only
+        if not shown:
+            tree.insert("", "end", text="  1", image="",
+                        values=("(empty)", "", ""))
 
         btns = ttk.Frame(parent)
         btns.pack(fill="x", padx=8, pady=6)
 
         def change_selected():
             sel = tree.selection()
-            if not sel or sel[0] not in row_meta:
-                # add into next free slot
-                used = set(slots)
+            if sel and sel[0] in row_meta:
+                si, entry = row_meta[sel[0]]
+            else:
                 si = 0
-                while si in used:
-                    si += 1
-                self._item_picker(
-                    title="Add pet / mount",
-                    categories=PET_PLACE_CATEGORIES,
-                    on_pick=lambda rec, s=si, a=arr: self._set_equip_slot(
-                        "PET", s, None, rec, arr_override=a))
-                return
-            si, entry = row_meta[sel[0]]
+                entry = slots.get(0) if slots else None
             self._item_picker(
-                title="Change pet / mount",
+                title="Set pet / mount",
                 categories=PET_PLACE_CATEGORIES,
                 on_pick=lambda rec, s=si, e=entry, a=arr: self._set_equip_slot(
                     "PET", s, e, rec, arr_override=a))
 
-        def add_new():
-            used = set(slots)
-            si = 0
-            while si in used:
-                si += 1
-            self._item_picker(
-                title="Add pet / mount (slot %d)" % si,
-                categories=PET_PLACE_CATEGORIES,
-                on_pick=lambda rec, s=si, a=arr: self._set_equip_slot(
-                    "PET", s, None, rec, arr_override=a))
-
-        ttk.Button(btns, text="Change selected…",
+        ttk.Button(btns, text="Change…",
                    command=change_selected).pack(side="left")
-        ttk.Button(btns, text="Add pet / mount…",
-                   command=add_new).pack(side="left", padx=6)
         tree.bind("<Double-1>", lambda _e: change_selected())
 
     # -- Player stats --------------------------------------------------
@@ -16048,7 +17365,20 @@ class CharacterEditor(tk.Toplevel):
             except Exception as ex:
                 messagebox.showerror("Invalid", str(ex), parent=self)
                 return False
+            # Level hint for experience spam warning
+            level_hint = None
+            try:
+                if level_node is not None:
+                    level_hint = level_node.get("value")
+            except Exception:
+                pass
+            ok_g, guard_msg = stat_edit_guard(label, new_v, level_hint)
+            if not ok_g:
+                messagebox.showerror("Value not allowed", guard_msg, parent=self)
+                return False
             warn = field_advisory(live, new_v)
+            if guard_msg:
+                warn = (warn + "\n" + guard_msg) if warn else guard_msg
             if confirm:
                 msg = "Set %s to %r?" % (label, new_v)
                 if warn:
@@ -16297,12 +17627,10 @@ class CharacterEditor(tk.Toplevel):
                 total_sec = int(playtime_node["value"])
             except (TypeError, ValueError):
                 total_sec = 0
-        if total_sec < 0 or total_sec == 0xFFFFFFFF:
-            # 0xFFFFFFFF (4294967295) is the standard "never set" sentinel
-            # for a uint32 - seen on fresh characters that have never
-            # actually accumulated playtime yet. The game itself reads
-            # this as 0, not ~49710 days; display should match that
-            # rather than showing the raw sentinel literally.
+        if total_sec < 0 or total_sec == PLAYTIME_SENTINEL:
+            # 0xFFFFFFFF is the standard "never set" sentinel for a
+            # uint32 — seen on fresh characters. The game reads this as
+            # 0, not ~49710 days.
             total_sec = 0
         d0 = total_sec // 86400
         h0 = (total_sec % 86400) // 3600
@@ -16316,9 +17644,21 @@ class CharacterEditor(tk.Toplevel):
                             ("m", pt_m, 4), ("s", pt_s, 4)):
             ttk.Entry(pt_row, textvariable=var, width=w).pack(side="left")
             ttk.Label(pt_row, text=lbl).pack(side="left", padx=(0, 4))
-        raw_lbl = ttk.Label(pt_row, text="(= %d s)" % total_sec,
-                            foreground="#666")
+        max_d = PLAYTIME_MAX_SEC // 86400
+        raw_lbl = ttk.Label(
+            pt_row,
+            text="(= %d s · max %d s ≈ %d d)" % (
+                total_sec, PLAYTIME_MAX_SEC, max_d),
+            foreground="#666")
         raw_lbl.pack(side="left", padx=4)
+        # Modded packs sometimes store inflated playtime; the character
+        # select screen can show a different figure than this raw field.
+        if total_sec > 365 * 86400:
+            ttk.Label(
+                pt_row,
+                text="  (raw field; in-game select may show less)",
+                foreground="#a60",
+            ).pack(side="left", padx=2)
 
         def apply_playtime():
             if playtime_node is None:
@@ -16337,13 +17677,15 @@ class CharacterEditor(tk.Toplevel):
                     parent=self)
                 return
             secs = d * 86400 + h * 3600 + m * 60 + s
-            if secs > 0xFFFFFFFF:
+            # FFFFFFFF is the "unset" sentinel — refuse it as a written value
+            if secs > PLAYTIME_MAX_SEC:
                 messagebox.showerror(
-                    "Too large", "Playtime exceeds 32-bit seconds.",
+                    "Too large",
+                    "Playtime max is %d seconds (about %d days).\n"
+                    "0xFFFFFFFF is reserved as 'never set' by the game."
+                    % (PLAYTIME_MAX_SEC, PLAYTIME_MAX_SEC // 86400),
                     parent=self)
                 return
-            # apply_node reloads the Character Editor (rebuilds tabs),
-            # which destroys raw_lbl — do not touch widgets after that.
             apply_node(playtime_node, "Playtime", str(secs))
 
         ttk.Button(pt_row, text="Apply", command=apply_playtime).pack(
@@ -16465,6 +17807,22 @@ class CharacterEditor(tk.Toplevel):
                          "(Ranger / Warrior / Mage / Rogue / Druid).",
                     foreground="#666",
                 ).pack(anchor="w", padx=6, pady=2)
+            # Keep talent icon PhotoImage refs on the frame
+            tbox._talent_photos = []
+            ttk.Label(
+                tbox,
+                text="Click a talent to select it (gold border = current). "
+                     "Apply writes the choice.",
+                foreground="#555",
+            ).pack(anchor="w", padx=6, pady=(2, 4))
+
+            def _talent_photo(cls_name, talent_name, size=40):
+                path = talent_icon_path(cls_name, talent_name) if cls_name else None
+                photo = load_icon_photo(path, size=size, master=self) if path else None
+                if photo is not None:
+                    tbox._talent_photos.append(photo)
+                return photo
+
             for entry in tls["children"]:
                 if not entry.get("children"):
                     continue
@@ -16478,31 +17836,14 @@ class CharacterEditor(tk.Toplevel):
                     continue
                 level = int(lvl["value"])
                 options = tree_for_class.get(level, [])
-                row = ttk.Frame(tbox)
-                row.pack(fill="x", padx=6, pady=2)
-                ttk.Label(row, text="Level %d:" % level,
-                          width=12).pack(side="left")
                 cur_idx = int(sel["value"])
-                if options:
-                    cur_name = options[cur_idx] if 0 <= cur_idx < len(options) \
-                        else options[0]
-                    var = tk.StringVar(value=cur_name)
-                    cb = ttk.Combobox(
-                        row, textvariable=var, width=36,
-                        values=options, state="readonly")
-                    cb.pack(side="left")
+                row = ttk.Frame(tbox)
+                row.pack(fill="x", padx=6, pady=4)
+                ttk.Label(row, text="L%d" % level, width=4,
+                          font=("TkDefaultFont", 10, "bold")).pack(
+                    side="left", padx=(0, 6))
 
-                    def apply_talent(n=sel, v=var, opts=options, lv=level):
-                        name = v.get()
-                        if name not in opts:
-                            return
-                        idx = opts.index(name)
-                        apply_node(n, "Talent L%d" % lv, str(idx))
-
-                    ttk.Button(row, text="Apply",
-                               command=apply_talent).pack(
-                        side="left", padx=6)
-                else:
+                if not options:
                     var = tk.StringVar(value=str(cur_idx))
                     ttk.Entry(row, textvariable=var, width=8).pack(side="left")
                     ttk.Button(
@@ -16510,6 +17851,67 @@ class CharacterEditor(tk.Toplevel):
                         command=lambda n=sel, v=var: apply_node(
                             n, "Talent selection", v.get())
                     ).pack(side="left", padx=6)
+                    continue
+
+                # One cell per option — selected gets a gold-style ring
+                # (tk highlight background). Click updates selection index.
+                choice_var = tk.IntVar(value=cur_idx if 0 <= cur_idx < len(options) else 0)
+                cells = []
+
+                def _refresh_rings(cells=cells, cv=choice_var):
+                    sel_i = cv.get()
+                    for i, (fr, _btn) in enumerate(cells):
+                        if i == sel_i:
+                            fr.configure(
+                                highlightbackground="#c9a227",
+                                highlightcolor="#c9a227",
+                                highlightthickness=3,
+                                bd=0)
+                        else:
+                            fr.configure(
+                                highlightbackground="#c8c8c8",
+                                highlightcolor="#c8c8c8",
+                                highlightthickness=1,
+                                bd=0)
+
+                for oi, oname in enumerate(options):
+                    cell = tk.Frame(row, bg="#f5f0e6", padx=4, pady=4)
+                    cell.pack(side="left", padx=4)
+                    photo = _talent_photo(class_name, oname, size=44)
+                    if photo is not None:
+                        img_btn = tk.Label(cell, image=photo, bg="#f5f0e6",
+                                           cursor="hand2")
+                    else:
+                        img_btn = tk.Label(
+                            cell, text="·", width=4, height=2,
+                            bg="#f5f0e6", cursor="hand2")
+                    img_btn.pack()
+                    name_lbl = tk.Label(
+                        cell, text=oname, bg="#f5f0e6",
+                        font=("TkDefaultFont", 8), wraplength=90,
+                        justify="center", cursor="hand2")
+                    name_lbl.pack()
+                    cells.append((cell, img_btn))
+
+                    def _pick(idx=oi, cv=choice_var, refresh=_refresh_rings):
+                        cv.set(idx)
+                        refresh()
+
+                    # Bind with defaults so each level keeps its own handler
+                    img_btn.bind("<Button-1>", lambda e, p=_pick: p())
+                    name_lbl.bind("<Button-1>", lambda e, p=_pick: p())
+                    cell.bind("<Button-1>", lambda e, p=_pick: p())
+
+                _refresh_rings()
+
+                def apply_talent(n=sel, cv=choice_var, opts=options, lv=level):
+                    idx = int(cv.get())
+                    if not 0 <= idx < len(opts):
+                        return
+                    apply_node(n, "Talent L%d" % lv, str(idx))
+
+                ttk.Button(row, text="Apply",
+                           command=apply_talent).pack(side="left", padx=8)
 
         # Catch-all: any other scalar AV fields not already shown
         other = ttk.LabelFrame(outer, text="Other stats")
@@ -17006,34 +18408,37 @@ class CharacterEditor(tk.Toplevel):
         self._bags_nb = ttk.Notebook(parent)
         self._bags_nb.pack(fill="both", expand=True, padx=4, pady=4)
 
-        # Normal backpack + hotbar (Player Inventory mirror)
-        for array_key, title_base, limit in (
-                ("IBP", "Backpack", 40),
-                ("IAB", "Hotbar", 8)):
-            arr = find_normal_bag_array(self.nodes, array_key, self.inv_root)
-            filled = len(inventory_slot_map(arr))
-            frame = ttk.Frame(self._bags_nb)
-            self._bags_nb.add(frame, text="%s (%d/%d)" % (
-                title_base, filled, limit))
-            self._build_bag_list(frame, array_key, slot_limit=limit,
-                                arr_override=arr)
+        # Backpack
+        ibp = find_normal_bag_array(self.nodes, "IBP", self.inv_root)
+        filled = len(inventory_slot_map(ibp))
+        frame = ttk.Frame(self._bags_nb)
+        self._bags_nb.add(frame, text="Backpack (%d/%d)" % (filled, 40))
+        self._build_bag_list(frame, "IBP", slot_limit=40, arr_override=ibp)
 
-        # Separate creative block bar (do not overwrite normal Hotbar)
-        normal_iab = find_normal_bag_array(self.nodes, "IAB", self.inv_root)
-        creative_iab = find_creative_hotbar_array(self.nodes, normal_iab)
+        # Resolve both IAB mirrors, then swap when both differ — path ranking
+        # is inverted on many real saves (CookiestMonster Warrior, etc.).
+        a = find_normal_bag_array(self.nodes, "IAB", self.inv_root)
+        b = find_creative_hotbar_array(self.nodes, a)
+        if a is not None and b is not None:
+            if _iab_signature(a) != _iab_signature(b):
+                a, b = b, a
+            else:
+                b = None
+        normal_iab, creative_iab = a, b
+
+        filled = len(inventory_slot_map(normal_iab))
+        frame = ttk.Frame(self._bags_nb)
+        self._bags_nb.add(frame, text="Hotbar (%d/%d)" % (filled, 8))
+        self._build_bag_list(frame, "IAB", slot_limit=8, arr_override=normal_iab)
+
         if creative_iab is not None:
             filled = len(inventory_slot_map(creative_iab))
             frame = ttk.Frame(self._bags_nb)
-            self._bags_nb.add(
-                frame,
-                text="Creative Hotbar (%d/8)" % filled)
+            self._bags_nb.add(frame, text="Creative Hotbar (%d/8)" % filled)
             note = ttk.Label(
                 frame,
-                text="Creative-mode block bar (Server / AV IAB mirrors). "
-                     "Adventure weapons/tools are on the Hotbar tab (CV). "
-                     "Armor = Equipment tab (IEQ). "
-                     "Backpack is shared. "
-                     "Fly is a runtime Creative flag — not stored on the character.",
+                text="Creative-mode block bar. Adventure weapons/tools are "
+                     "on the Hotbar tab. Backpack is shared.",
                 foreground="#555", wraplength=720)
             note.pack(anchor="w", padx=6, pady=(6, 0))
             self._build_bag_list(frame, "IAB", slot_limit=8,
@@ -17128,11 +18533,14 @@ class CharacterEditor(tk.Toplevel):
                  % (filled, "" if filled == 1 else "s", slot_limit),
         ).pack(side="left")
 
-        cols = ("slot", "name", "category", "stack", "cap")
-        tree = ttk.Treeview(parent, columns=cols, show="headings",
-                            height=16, selectmode="extended")
-        for col, text, w in (("slot", "Slot", 50),
-                             ("name", "Item", 320),
+        # #0 = icon + slot# (same fix as Armor: no data-col text through icons)
+        cols = ("name", "category", "stack", "cap")
+        tree = ttk.Treeview(parent, columns=cols, show="tree headings",
+                            height=16, selectmode="extended",
+                            style="Icon.Treeview")
+        tree.heading("#0", text="Slot")
+        tree.column("#0", width=70, minwidth=60, stretch=False, anchor="w")
+        for col, text, w in (("name", "Item", 300),
                              ("category", "Category", 140),
                              ("stack", "Stack", 70),
                              ("cap", "Max", 60)):
@@ -17140,6 +18548,7 @@ class CharacterEditor(tk.Toplevel):
             tree.column(col, width=w, anchor="w")
         tree.pack(fill="both", expand=True, padx=6, pady=4)
 
+        tree._icon_photos = []
         row_meta = {}
         # Only list occupied slots — empties are not items.
         for si in sorted(slots):
@@ -17159,8 +18568,12 @@ class CharacterEditor(tk.Toplevel):
             label = (item_name_for_crc(crc) if crc is not None else None) \
                 or "(unknown item)"
             cat = (rec or {}).get("category") or ""
-            iid = tree.insert("", "end", values=(
-                si + 1, label, cat, stack, cap))
+            photo = icon_photo_for_crc(crc, size=30, master=self)
+            if photo is not None:
+                tree._icon_photos.append(photo)
+            iid = tree.insert(
+                "", "end", text="  %d" % (si + 1), image=photo or "",
+                values=(label, cat, stack, cap))
             row_meta[iid] = (si, entry, fields)
 
         btns = ttk.Frame(parent)
@@ -17269,7 +18682,17 @@ class CharacterEditor(tk.Toplevel):
                    command=delete_selected).pack(side="left", padx=6)
         ttk.Button(btns, text="Add into empty slot…",
                    command=add_item).pack(side="left", padx=6)
-        tree.bind("<Double-1>", lambda _e: change_item())
+
+        def on_bag_double(evt):
+            # Double-click the Stack column to edit count; otherwise change item
+            col = tree.identify_column(evt.x)
+            # #0 icon+slot, #1 name, #2 category, #3 stack, #4 cap
+            if col == "#3":
+                edit_stack()
+            else:
+                change_item()
+
+        tree.bind("<Double-1>", on_bag_double)
         tree.bind("<Delete>", delete_selected)
         tree.bind("<BackSpace>", delete_selected)
         tree.bind("<Control-a>", select_all)
@@ -17379,11 +18802,9 @@ class CharacterEditor(tk.Toplevel):
         ttk.Label(
             parent,
             text="knownRecipeIds: packed recipe-ID CRCs (NOT item-table "
-                 "'Recipe for X' hashes). List is sorted by name so you can "
-                 "find rows. Change / Add / Remove rewrite the blob like "
-                 "inventory edits. Select an \"(unmapped) 0x…\" row and "
-                 "click \"Name unmapped…\" to pin down a name for it "
-                 "(saved to pk_recipe_id_names.json so it sticks).",
+                 "'Recipe for X' hashes). List is sorted by name. "
+                 "Change / Add / Remove rewrite the blob like inventory "
+                 "edits. Select rows and Copy ID (Ctrl+C) for serials.",
         ).pack(anchor="w", padx=8, pady=6)
 
         recipe_bin = None
@@ -17515,8 +18936,6 @@ class CharacterEditor(tk.Toplevel):
                    command=add_all_known).pack(side="left", padx=6)
         ttk.Button(btns, text="Remove selected",
                    command=remove_selected).pack(side="left", padx=6)
-        ttk.Button(btns, text="Name unmapped…",
-                   command=name_unmapped).pack(side="left", padx=6)
         ttk.Button(btns, text="Copy ID", command=copy_selected).pack(
             side="left", padx=6)
         ttk.Label(
@@ -18158,20 +19577,84 @@ class CharacterEditor(tk.Toplevel):
         self.reload()
 
     def _item_picker(self, title, categories, on_pick, bind_crc=None):
-        """Searchable item list. Hashes come from item_table_merged.json."""
+        """Searchable item list. Hashes come from item_table_merged.json.
+
+        When icons/ has been downloaded (Download icons…), shows a live
+        preview of Items/<item_id>.png and an elemental badge from the
+        description (Type Earth → Poison.png, Water, Fire, Light,
+        Electro, Dark).
+        """
         dlg = tk.Toplevel(self)
         dlg.title(title)
-        dlg.geometry("560x440")
-        ttk.Label(
-            dlg,
-            text="Select an item (hash is fixed in the item table). "
-                 "Double-click or Use selected.",
-        ).pack(anchor="w", padx=8, pady=6)
+        dlg.geometry("640x480")
+        has_icons = icons_available()
+        tip = ("Select an item (hash is fixed in the item table). "
+               "Double-click or Use selected.")
+        if not has_icons:
+            tip += ("  —  No icons yet: use Characters → Download icons… "
+                    "(≈110 MB from the icons release).")
+        ttk.Label(dlg, text=tip, wraplength=600).pack(
+            anchor="w", padx=8, pady=6)
         qvar = tk.StringVar()
         ttk.Entry(dlg, textvariable=qvar).pack(fill="x", padx=8, pady=4)
-        lb = tk.Listbox(dlg, font=("Courier New", 9))
-        lb.pack(fill="both", expand=True, padx=8, pady=4)
+
+        body = ttk.Frame(dlg)
+        body.pack(fill="both", expand=True, padx=8, pady=4)
+        lb = tk.Listbox(body, font=("Courier New", 9))
+        lb.pack(side="left", fill="both", expand=True)
+        preview = ttk.Frame(body, width=120)
+        preview.pack(side="right", fill="y", padx=(8, 0))
+        preview.pack_propagate(False)
+        icon_lbl = ttk.Label(preview)
+        icon_lbl.pack(pady=(4, 2))
+        elem_lbl = ttk.Label(preview)
+        elem_lbl.pack(pady=2)
+        meta_lbl = ttk.Label(preview, text="", wraplength=110,
+                             justify="center", foreground="#555")
+        meta_lbl.pack(pady=4)
+        # Keep PhotoImage refs so GC does not drop them
+        preview._photos = []
+
         rows = []
+
+        def show_preview(rec):
+            preview._photos = []
+            icon_lbl.configure(image="", text="")
+            elem_lbl.configure(image="", text="")
+            meta_lbl.configure(text="")
+            if not rec:
+                return
+            iid = item_id_for_rec(rec)
+            name = str(rec.get("name") or "")
+            desc = str(rec.get("description") or "")
+            bits = []
+            if iid is not None:
+                bits.append("id %d" % iid)
+            elem_name = elemental_type_from_description(desc)
+            if elem_name:
+                bits.append(elem_name.replace(".png", ""))
+            meta_lbl.configure(text="\n".join(bits) if bits else name[:40])
+            if has_icons and iid is not None:
+                path = item_icon_path(iid)
+                photo = load_icon_photo(path, size=64, master=dlg)
+                if photo is not None:
+                    preview._photos.append(photo)
+                    icon_lbl.configure(image=photo, text="")
+                else:
+                    icon_lbl.configure(text="(no icon)")
+            epath = elemental_icon_path(desc) if has_icons else None
+            if epath:
+                ephoto = load_icon_photo(epath, size=28, master=dlg)
+                if ephoto is not None:
+                    preview._photos.append(ephoto)
+                    elem_lbl.configure(image=ephoto, text="")
+
+        def on_select(_evt=None):
+            sel = lb.curselection()
+            if not sel or sel[0] >= len(rows):
+                show_preview(None)
+                return
+            show_preview(rows[sel[0]])
 
         def refresh(*_a):
             lb.delete(0, "end")
@@ -18198,11 +19681,28 @@ class CharacterEditor(tk.Toplevel):
                 if q and q not in blob:
                     continue
                 rows.append(rec)
-                lb.insert("end", "%-36s  %-14s  0x%08X" % (
-                    name[:36], cat[:14], h))
+                mark = ""
+                if has_icons:
+                    iid = item_id_for_rec(rec)
+                    if iid is not None and item_icon_path(iid):
+                        mark = "◆ "
+                    else:
+                        mark = "  "
+                elem = elemental_type_from_description(
+                    rec.get("description") or "")
+                elem_tag = ""
+                if elem:
+                    elem_tag = " [%s]" % elem.replace(".png", "")[:8]
+                lb.insert("end", "%s%-34s  %-12s%s" % (
+                    mark, name[:34], cat[:12], elem_tag))
                 n += 1
                 if n >= 500:
                     break
+            if rows:
+                lb.selection_set(0)
+                show_preview(rows[0])
+            else:
+                show_preview(None)
 
         def pick(_evt=None):
             sel = lb.curselection()
@@ -18224,6 +19724,7 @@ class CharacterEditor(tk.Toplevel):
 
         qvar.trace_add("write", refresh)
         lb.bind("<Double-1>", pick)
+        lb.bind("<<ListboxSelect>>", on_select)
         ttk.Button(dlg, text="Use selected", command=pick).pack(pady=8)
         refresh()
 
