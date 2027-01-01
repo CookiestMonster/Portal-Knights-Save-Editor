@@ -16,7 +16,7 @@ One self-contained program that:
       decode location codes (Squire's Knoll, Vacant islands, DLC rifts…),
       show which universe each world belongs to, browse chest inventories
       stored in BKCK chunks (Server Inventory Component)
-  - searchable item picker backed by item_table_merged.json
+  - searchable item picker backed by item_table.json
 
 File naming (16 hex digits):
   0000000000000000  — options / system (NOT characters)
@@ -39,7 +39,7 @@ prefix for local saves). Close the game before editing.
 
 Run it with:   python pk_save_editor.py      (Linux: python3 pk_save_editor.py)
 
-Keep item_table_merged.json and (optionally) pk_dict.bin next to this
+Keep item_table.json and (optionally) pk_dict.bin next to this
 script, or let the tool auto-find / extract the dictionary from the game.
 """
 
@@ -69,6 +69,27 @@ except ImportError:
         "  Windows         :  re-run the Python installer and tick "
         "'tcl/tk and IDLE'\n\n")
     sys.exit(1)
+
+def load_mackinac_fonts():
+    """Load P22 Mackinac fonts if the TTF files sit next to the script."""
+    import tkinter.font as tkfont
+    here = os.path.dirname(os.path.abspath(__file__))
+    bold_path = os.path.join(here, "P22 Mackinac Extra Bold.ttf")
+    med_path = os.path.join(here, "P22 Mackinac Medium.ttf")
+    title = body = None
+    try:
+        if os.path.isfile(bold_path):
+            title = tkfont.Font(family="P22 Mackinac Extra Bold", size=11,
+                                file=bold_path)
+        if os.path.isfile(med_path):
+            body = tkfont.Font(family="P22 Mackinac Medium", size=9,
+                               file=med_path)
+    except Exception:
+        pass
+    return title, body
+
+MACKINAC_TITLE, MACKINAC_BODY = load_mackinac_fonts()
+
 
 
 def pip_install_hint(package):
@@ -572,7 +593,7 @@ TEMPLATE_JSON_FILE = "pk_templates.json"
 # Optional TemplateCRC -> internal prop name dictionary, extracted from
 # core_game_small.kfc_dir's furniture/prop entries (see format doc §16/§22
 # on why TemplateCRC has no shipped name dictionary otherwise). This is a
-# completely different CRC namespace from item_table_merged.json's item
+# completely different CRC namespace from item_table.json's item
 # hashes - confirmed by zero overlap on an 808-entry sample - so it's
 # additive, not a replacement for the item table. Loaded once, merged into
 # WORLD_TEMPLATES as a layer *under* pk_templates.json, so a user's own
@@ -1197,7 +1218,7 @@ CRC_NAMES = {_c(n): n for n in ("health", "mana", "experience",
 # PET is a separate array the current game build no longer surfaces.
 #
 # Slot 6, "Extra Head", is a confirmed real slot, not a guess: this save's
-# IEQ[6] holds II=333644537, which item_table_merged.json resolves to
+# IEQ[6] holds II=333644537, which item_table.json resolves to
 # "Halo" (category Vanity) - a cosmetic overlay worn on top of the
 # helmet, exactly matching the "2nd hat" behaviour described for it. It
 # sits inside the *Armor* array (IEQ) even though the item itself is a
@@ -1313,7 +1334,7 @@ def crc_label(value):
 # ----------------------------------------------------------------------
 # Item database
 #
-# item_table_merged.json replaces the old pk_items.json / pk_item_crcs.json
+# item_table.json replaces the old pk_items.json / pk_item_crcs.json
 # pair entirely. It's entry 1230 of the game's own server_core.kfc_data -
 # the authoritative 4,112-item table - and critically its "hash" field IS
 # the II value saves actually use. That is a direct CRC32 -> item lookup:
@@ -1330,7 +1351,7 @@ def crc_label(value):
 # item picker so nothing gets placed that isn't really an obtainable
 # item - but if a save happens to already reference one, it still shows
 # up (tagged "(unidentified)") rather than looking unexplained.
-ITEM_TABLE_FILE = "item_table_merged.json"
+ITEM_TABLE_FILE = "item_table.json"
 
 _ITEM_TABLE = None
 _ITEM_TABLE_PATH = None    # absolute path last successfully read/written
@@ -1348,7 +1369,7 @@ GITHUB_RAW_BASE = (
     "Portal-Knights-Save-Editor/refs/heads/main/"
 )
 REMOTE_DATA_FILES = (
-    "item_table_merged.json",
+    "item_table.json",
     "pk_templates.json",
 )
 
@@ -2225,7 +2246,7 @@ def ensure_icons(force=False, log_fn=None, progress_fn=None):
 
 
 def item_table_path():
-    """Always use item_table_merged.json next to pk_save_editor.py.
+    """Always use item_table.json next to pk_save_editor.py.
 
     Never fall back to cwd — that was writing a different file than the
     one the user was watching in Explorer.
@@ -2321,7 +2342,7 @@ def _prefer_item_record(records):
     """Pick one row when several share the same hash.
 
     Prefer table_index == 0, then the lowest table_index, then first seen.
-    Duplicate hashes in item_table_merged.json are intentional (same II,
+    Duplicate hashes in item_table.json are intentional (same II,
     different table slots) — not a merge error.
     """
     if not records:
@@ -2659,7 +2680,7 @@ def _item_table_write_report(path, crc, name):
 def update_item_table_entry(crc, name=None, category=None,
                             confidence="exact", table_index=None,
                             log_fn=None):
-    """Correct name/category for a hash in item_table_merged.json.
+    """Correct name/category for a hash in item_table.json.
 
     Returns the absolute path written. Progress goes to log_fn when given.
     """
@@ -2705,10 +2726,10 @@ def update_item_table_entry(crc, name=None, category=None,
         except Exception as exc:
             raise ValueError("Cannot read %s: %s" % (path, exc))
         if not isinstance(data, list):
-            raise ValueError("item_table_merged.json is not a list (got %s)"
+            raise ValueError("item_table.json is not a list (got %s)"
                              % type(data).__name__)
         if not data:
-            raise ValueError("item_table_merged.json is empty at %s" % path)
+            raise ValueError("item_table.json is empty at %s" % path)
         L("rows loaded = %d" % len(data))
 
         want_idx = None
@@ -4200,7 +4221,7 @@ RECIPE_ID_NAMES = {
 #
 # Anything confirmed beyond the seed set above is layered on top from
 # pk_recipe_id_names.json (next to this script, same directory as
-# item_table_merged.json), so new pairings survive across sessions
+# item_table.json), so new pairings survive across sessions
 # without editing this file by hand. User entries win over the seed set
 # on conflict, since a later confirmation should be able to correct one.
 RECIPE_ID_NAMES_FILE = "pk_recipe_id_names.json"
@@ -4252,7 +4273,7 @@ def invalidate_recipe_name_cache():
 
 
 def recipe_item_table_names():
-    """Distinct 'Recipe for X' names from item_table_merged.json.
+    """Distinct 'Recipe for X' names from item_table.json.
 
     This is the candidate pool offered when naming an unmapped
     knownRecipeIds serial: the same set of crafting-recipe display names
@@ -4535,7 +4556,7 @@ TALENT_TREES = {
 
 
 # Preset character builds (reference + equip hints). Item hashes from
-# item_table_merged.json; wiki names kept for display.
+# item_table.json; wiki names kept for display.
 # Preset builds. armor SI: 0 Head 1 Chest 2 Arms 3 Legs 4 Cape 5 Ring
 # talents: level -> selection index in TALENT_TREES[class][level]
 BUILD_LOADOUTS = {
@@ -5685,6 +5706,12 @@ def hex_dump(data, base_offset=0):
 
 
 class Container:
+        try:
+            from pk_updater import prompt_update_if_available
+            self.after(2000, lambda: prompt_update_if_available(self))
+        except Exception:
+            pass
+
     def __init__(self, raw):
         if len(raw) < HEADER_SIZE or raw[:4] != MAGIC:
             raise ValueError("not a KSC1 save file")
@@ -9363,7 +9390,7 @@ class App(tk.Tk):
             md.geometry("720x480")
             ttk.Label(
                 md,
-                text="Placeable hashes from item_table_merged.json that do "
+                text="Placeable hashes from item_table.json that do "
                      "not appear in any chest/mannequin/trader inventory "
                      "on this island (%d missing of %d table)."
                      % (len(missing), len(table_placeable)),
@@ -9426,7 +9453,7 @@ class App(tk.Tk):
         ).pack(anchor="w", padx=8, pady=6)
 
         # --- search bar: find which chests hold an item, show total count ---
-        # Uses item_table_merged.json for names + "not in world" checks.
+        # Uses item_table.json for names + "not in world" checks.
         search_fr = ttk.Frame(dlg)
         search_fr.pack(fill="x", padx=8, pady=(0, 4))
         ttk.Label(search_fr, text="Find item:").pack(side="left")
@@ -9538,7 +9565,7 @@ class App(tk.Tk):
                     "Found in %d chest(s) · total count %d"
                     % (chests_with, total_stack))
             else:
-                # Cross-check item_table_merged.json so "missing" is clear
+                # Cross-check item_table.json so "missing" is clear
                 table_hits = item_search(q, limit=8) if q_crc is None else []
                 if q_crc is not None:
                     nm = item_name_for_crc(q_crc)
@@ -9549,7 +9576,7 @@ class App(tk.Tk):
                     else:
                         search_status.set(
                             "Missing in world · unknown CRC 0x%08X "
-                            "(not in item_table_merged.json)" % q_crc)
+                            "(not in item_table.json)" % q_crc)
                 elif table_hits:
                     names = ", ".join(
                         (r.get("name") or "?") for r in table_hits[:3])
@@ -9558,10 +9585,10 @@ class App(tk.Tk):
                         "item_table matches: %s" % names)
                 else:
                     search_status.set(
-                        "No match in chests or item_table_merged.json")
+                        "No match in chests or item_table.json")
 
         def show_missing_from_table():
-            """List items from item_table_merged.json that match the query
+            """List items from item_table.json that match the query
             (or a broad category slice) but are not present in any chest
             in this world. Shows name + hash so you can add them."""
             q = (search_var.get() or "").strip()
@@ -9576,7 +9603,7 @@ class App(tk.Tk):
                     "Type a name fragment or category keyword in "
                     "Find item first (e.g. 'sword', 'helm', 'rift'), "
                     "then click Missing…\n\n"
-                    "That filters item_table_merged.json and lists "
+                    "That filters item_table.json and lists "
                     "matches that are not in any chest here.",
                     parent=dlg)
                 return
@@ -9584,7 +9611,7 @@ class App(tk.Tk):
             if not table_hits:
                 messagebox.showinfo(
                     "Missing in world",
-                    "No items in item_table_merged.json match %r."
+                    "No items in item_table.json match %r."
                     % q, parent=dlg)
                 return
             missing = []
@@ -9601,7 +9628,7 @@ class App(tk.Tk):
             md.geometry("720x420")
             ttk.Label(
                 md,
-                text="Items in item_table_merged.json matching %r that "
+                text="Items in item_table.json matching %r that "
                      "are NOT in any chest / mannequin in this world. "
                      "%d present, %d missing."
                      % (q, len(table_hits) - len(missing), len(missing)),
@@ -16231,7 +16258,7 @@ class FieldEditor(tk.Toplevel):
 
     def max_all_stacks(self):
         """Set every stackable SC in this character to that item's own
-        cap, per item_table_merged.json - not a flat 65535.
+        cap, per item_table.json - not a flat 65535.
 
         SC is a uint16, so 65535 is the largest value that could be
         encoded, but it isn't the real cap for any actual item; the game
@@ -16404,7 +16431,7 @@ class FieldEditor(tk.Toplevel):
         """Change an equipment/inventory II (item CRC-32) value.
 
         Accepts decimal or 0x-hex, or search-and-pick an item by name -
-        item_table_merged.json resolves the hash directly, no "teach it a
+        item_table.json resolves the hash directly, no "teach it a
         pairing" step needed anymore. Does not bypass in-game license
         checks - only writes the save field.
         """
@@ -16631,7 +16658,7 @@ class CharacterEditor(tk.Toplevel):
         ttk.Button(top, text="Download icons…",
                    command=self.app.download_item_icons).pack(
             side="left", padx=6)
-        ttk.Label(top, text="Uses item_table_merged.json · unmatched "
+        ttk.Label(top, text="Uses item_table.json · unmatched "
                             "items hidden from pickers",
                   foreground="#555").pack(side="right")
 
@@ -19325,7 +19352,7 @@ class CharacterEditor(tk.Toplevel):
         """Confirm + persist a name for an unmapped recipe-ID serial.
 
         Search list is built from recipe_item_table_names() (the "Recipe
-        for X" names already in item_table_merged.json) plus a free-text
+        for X" names already in item_table.json) plus a free-text
         fallback for the rare case the right name isn't in that list.
         Saved via add_recipe_id_name() so it's remembered next time -
         recipe serials are a different CRC space from item-table hashes
@@ -19673,7 +19700,7 @@ class CharacterEditor(tk.Toplevel):
         self.reload()
 
     def _item_picker(self, title, categories, on_pick, bind_crc=None):
-        """Searchable item list. Hashes come from item_table_merged.json.
+        """Searchable item list. Hashes come from item_table.json.
 
         When icons/ has been downloaded (Download icons…), shows a live
         preview of Items/<item_id>.png and an elemental badge from the
