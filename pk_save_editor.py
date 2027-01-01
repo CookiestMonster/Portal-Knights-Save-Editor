@@ -56,9 +56,6 @@ import threading
 import time
 from datetime import datetime
 
-try:
-    import tkinter as tk
-    from tkinter import filedialog, messagebox, ttk
 except ImportError:
     sys.stderr.write(
         "\nThis program needs tkinter (Python's built-in GUI toolkit), "
@@ -69,6 +66,27 @@ except ImportError:
         "  Windows         :  re-run the Python installer and tick "
         "'tcl/tk and IDLE'\n\n")
     sys.exit(1)
+
+
+def load_mackinac_fonts():
+    """Load P22 Mackinac fonts if the TTF files sit next to the script."""
+    import tkinter.font as tkfont
+    here = os.path.dirname(os.path.abspath(__file__))
+    bold_path = os.path.join(here, "P22 Mackinac Extra Bold.ttf")
+    med_path = os.path.join(here, "P22 Mackinac Medium.ttf")
+    title = body = None
+    try:
+        if os.path.isfile(bold_path):
+            title = tkfont.Font(family="P22 Mackinac Extra Bold", size=11,
+                                file=bold_path)
+        if os.path.isfile(med_path):
+            body = tkfont.Font(family="P22 Mackinac Medium", size=9,
+                               file=med_path)
+    except Exception:
+        pass
+    return title, body
+
+MACKINAC_TITLE, MACKINAC_BODY = load_mackinac_fonts()
 
 def load_mackinac_fonts():
     """Load P22 Mackinac fonts if the TTF files sit next to the script."""
