@@ -56,12 +56,41 @@ import threading
 import time
 from datetime import datetime
 
+def _ensure_item_table_module():
+    """Download pk_item_table.py if only this script was downloaded."""
+    if getattr(sys, "frozen", False):
+        return  # a built .exe already contains the module
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, "pk_item_table.py")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            if "def search_name(" in fh.read():
+                return
+    except OSError:
+        pass  # not there yet
+    url = ("https://raw.githubusercontent.com/CookiestMonster/"
+           "Portal-Knights-Save-Editor/refs/heads/main/pk_item_table.py")
+    try:
+        import urllib.request
+        with urllib.request.urlopen(url, timeout=60) as resp:
+            data = resp.read()
+        compile(data, "pk_item_table.py", "exec")  # reject a broken download
+        with open(path + ".download", "wb") as fh:
+            fh.write(data)
+        os.replace(path + ".download", path)
+    except Exception as ex:
+        sys.exit("Could not download pk_item_table.py (%s).\n"
+                 "Put it next to pk_save_editor.py:\n%s" % (ex, url))
+
+
+_ensure_item_table_module()
+
 import pk_item_table
 from pk_item_table import (
     item_table, item_table_path, item_name_for_crc,
     item_record_for_crc, item_records_for_crc,
     item_by_hash, item_by_hash_all, chest_context_categories,
-    recipe_item_table_names, invalidate_item_cache,
+    recipe_item_table_names, invalidate_item_cache, search_name,
     _as_u32, _s, _table_index_of, _prefer_item_record,
 )
 
@@ -2324,7 +2353,7 @@ GITHUB_CUSTOM_SAVES = [
     ("Modded Characters (all 10 slots)",
      "01 Modded Characters", "0100000000000000"),
 ]
-GITHUB_RAW_BASE = (
+GITHUB_WORLDS_BASE = (
     "https://raw.githubusercontent.com/CookiestMonster/"
     "Portal-Knights-Save-Editor/main/World%20Files/"
 )
@@ -2551,7 +2580,9 @@ def update_item_table_entry(crc, name=None, category=None,
 
         old_name = target.get("name")
         if name is not None:
-            target["name"] = name
+            # keep a list of spellings if the new name is one of them
+            if not (isinstance(old_name, list) and name in old_name):
+                target["name"] = name
         if category is not None:
             target["category"] = str(category).strip() or None
         if confidence is not None:
@@ -2603,7 +2634,7 @@ def update_item_table_entry(crc, name=None, category=None,
         check = item_record_for_crc(crc)
         L("lookup after reload: name=%r hash=%r" % (
             (check or {}).get("name"), (check or {}).get("hash")))
-        if not check or (name and (check.get("name") or "").strip() != name):
+        if not check or (name and name.lower() not in search_name(check)):
             raise ValueError(
                 "Write appeared to succeed but lookup still wrong for 0x%08X "
                 "(got %r). File: %s"
@@ -2755,7 +2786,7 @@ def item_search(query="", categories=None, limit=200):
         if categories and rec.get("category") not in categories:
             continue
         if q:
-            name = _s(rec.get("name")).lower()
+            name = search_name(rec)
             cat = _s(rec.get("category")).lower()
             hh = _s(rec.get("hash_hex")).lower()
             if hh in ("null", "none", "nan", "inf"):
@@ -9289,7 +9320,7 @@ class App(tk.Tk):
                 for crc, stack, name in items:
                     if q_crc is not None and crc == q_crc:
                         hit_stack += stack
-                    elif q and q in (name or "").lower():
+                    elif q and q in search_name(name):
                         hit_stack += stack
                     elif q and q in ("%08x" % crc):
                         hit_stack += stack
@@ -9823,7 +9854,7 @@ class App(tk.Tk):
                                 continue
                             name = (rec.get("name") or "")
                             cat = (rec.get("category") or "")
-                            if q and q not in _s(name).lower() and q not in _s(cat).lower():
+                            if q and q not in search_name(rec) and q not in _s(cat).lower():
                                 hh = (rec.get("hash_hex") or "")
                                 if q not in _s(hh).lower() and q not in str(rec.get("hash") or ""):
                                     continue
@@ -15212,7 +15243,7 @@ class App(tk.Tk):
                 dest_path = os.path.join(dest_dir, local_name)
             # URL-encode path segments
             from urllib.parse import quote
-            url = GITHUB_RAW_BASE + quote(rel, safe="")
+            url = GITHUB_WORLDS_BASE + quote(rel, safe="")
             status.config(text="Downloading…")
             dlg.update_idletasks()
             try:
@@ -15365,7 +15396,7 @@ class App(tk.Tk):
                         parent=dlg):
                     return
             from urllib.parse import quote
-            url = GITHUB_RAW_BASE + quote(rel, safe="")
+            url = GITHUB_WORLDS_BASE + quote(rel, safe="")
             status.config(text="Downloading…")
             dlg.update_idletasks()
             try:
@@ -15439,7 +15470,7 @@ class App(tk.Tk):
 
         from urllib.parse import quote
         rel = "01 Modded Characters"
-        url = GITHUB_RAW_BASE + quote(rel, safe="")
+        url = GITHUB_WORLDS_BASE + quote(rel, safe="")
         status_dlg = tk.Toplevel(self)
         status_dlg.title("Downloading modded characters…")
         status_dlg.geometry("360x80")
@@ -15966,7 +15997,7 @@ class FieldEditor(tk.Toplevel):
             lb.delete(0, "end")
             del rows[:]
             for h, name in missing:
-                if q and q not in _s(name).lower():
+                if q and q not in search_name(name):
                     continue
                 rows.append((h, name))
                 lb.insert("end", "%-44s %08x" % (name, h))
@@ -19547,7 +19578,7 @@ class CharacterEditor(tk.Toplevel):
                 cat = str(rec.get("category") or "")
                 if cat_filter is not None and cat not in cat_filter:
                     continue
-                blob = ("%s %s %s %08x" % (name, cat, h, h)).lower()
+                blob = ("%s %s %s %08x" % (search_name(rec), cat, h, h)).lower()
                 if q and q not in blob:
                     continue
                 rows.append(rec)
