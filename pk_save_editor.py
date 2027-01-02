@@ -64,7 +64,7 @@ def _ensure_item_table_module():
     path = os.path.join(here, "pk_item_table.py")
     try:
         with open(path, encoding="utf-8") as fh:
-            if "def search_name(" in fh.read():
+            if "def recipe_names_by_id(" in fh.read():
                 return
     except OSError:
         pass  # not there yet
@@ -91,6 +91,7 @@ from pk_item_table import (
     item_record_for_crc, item_records_for_crc,
     item_by_hash, item_by_hash_all, chest_context_categories,
     recipe_item_table_names, invalidate_item_cache, search_name,
+    recipe_names_by_id,
     _as_u32, _s, _table_index_of, _prefer_item_record,
 )
 
@@ -1510,9 +1511,7 @@ def ensure_remote_data(force=False, log_fn=None):
 #       e.g. icons/Talents/Ranger/bow_specialization.png
 #       Name matching is loose (spaces/dashes/case ignored).
 # ~2587 item PNGs; ~579 table rows still have no picture.
-# Talent icons: not in icons.zip yet. ensure_talent_icons() builds them
-# by downloading wiki ClassLevelN.png strips and slicing one tile per
-# talent (Ranger/Warrior/Mage/Rogue). Druid has no wiki strips yet.
+# Talent icons come from icons.zip: Talents/<Class>/Level N/<name>.png
 
 ICONS_REPO = "CookiestMonster/Portal-Knights-Save-Editor"
 ICONS_RELEASE_TAG = "icons"  # preferred tag when present
@@ -1530,8 +1529,6 @@ ICONS_ITEMS_SUBDIR = "Items"
 ICONS_ELEMENTAL_SUBDIR = "Elemental"
 ICONS_TALENTS_SUBDIR = "Talents"
 TALENT_ICON_CLASSES = ("Ranger", "Warrior", "Mage", "Rogue", "Druid")
-# Wiki composite strips exist for these four (Druid/Shapeshifter missing).
-TALENT_WIKI_CLASSES = ("Ranger", "Warrior", "Mage", "Rogue")
 
 # description text → elemental icon basename (no path)
 # Earth maps to Poison.png per release assets / in-game element colouring.
@@ -1644,6 +1641,156 @@ def elemental_icon_path(description):
     return path if os.path.isfile(path) else None
 
 
+# Bump when extraction keeps new folders, so existing installs re-download.
+ICONS_LAYOUT = 2
+
+# Island name -> file in icons/Worlds/
+WORLD_ICONS = {
+    "Field of Balance": "Cherry Blossom",
+    "Vacant Hollow Island": "Hollow Lands",
+    "Squire's Knoll": "Grassland",
+    "Port of Caul": "Grassland",
+    "Plains of Passage": "Grassland",
+    "Dusty Junction": "Dry Desert",
+    "Callum's Claim": "Dry Desert",
+    "Fort Finch": "Fort Finch",
+    "Shrieking Sands": "Oasis Desert",
+    "Garnet Peaks": "Fairy Forest",
+    "Autumn Springs": "Fairy Forest",
+    "Orson Orchards": "Fairy Forest",
+    "Worm Pit": "Toxic",
+    "Brackenburg": "Toxic",
+    "Ghostlight Mire": "Toxic",
+    "Addermoor": "Toxic",
+    "Landlubber's Leap": "Landlubbers Leap",
+    "Hintertown": "Hintertown",
+    "Witchwater": "Swamp",
+    "Morello Marshes": "Swamp",
+    "Joren's Outpost": "Polar",
+    "North Point": "Polar",
+    "Mount Meridian": "Polar",
+    "Angler's Wharf": "Tropical",
+    "Mosakola Harbor": "Tropical",
+    "Deepest Mosakola": "Tropical",
+    "Broadside Bay": "Coastal",
+    "Mayyan Delta": "Coastal",
+    "Dragon's Lair": "Volcano",
+    "The Great Scar": "Volcano",
+    "Pockmark Plains": "Volcano",
+    "Filia's Folly": "Volcano",
+    "The Bone Wastes": "Volcano",
+    "Old Hintertown": "Volcano",
+    "Facetta": "Hollow Lands",
+    "New Caul": "Hollow Lands",
+    "Glimmerglen": "Glimmerglen",
+    "Lunar Landing": "Asteroid",
+    "Farpoint": "Asteroid",
+    "Starspires": "Asteroid",
+    "World's End": "Asteroid",
+    "The Gate": "Asteroid",
+    "Sea of Stalks": "Red Planet",
+    "Great Frontier": "Red Planet",
+    "Pillars of Parun": "Crystal",
+    "The Motherlode": "Crystal",
+    "Portal Knight's Sanctuary": "Portal Knight's Sanctuary",
+    "Tombs of the Order": "Haunted",
+    "Morteheim Guildhall": "Haunted",
+    "All Hallows' Land": "Halloween Islands",
+    "Winter Wonder Mountains": "Winter Magic",
+    "Peach Tree Fields": "Cherry Blossom",
+    "Fields of Balance": "Cherry Blossom",
+    "Mountain Temple": "Bamboo Forest",
+    "Tomb of C'Thiris": "Badlands",
+    "Ancient Lair": "Boss",
+    "Ancient Glacier": "Boss",
+    "Ancient Refuge": "Boss",
+    "Kolemis Temple": "Grove",
+    "Isle of Toblis": "Grove",
+    "Rainbow Island": "Rainbow",
+    "Farran-Enore": "Farran-Enore",
+    "Raven's Den": "Lunar Elf",
+    "Low Rift Landing": "Lunar Elf",
+    "Middle Rift Mantle": "Lunar Elf",
+    "High Rift Haven": "Lunar Elf",
+    "Vacant Lunar Elf Island": "Lunar Elf",
+    "Low Rift": "Rifts",
+    "Middle Rift": "Rifts",
+    "High Rift": "Rifts",
+    "Stoutheart Landing": "Stoutheart Landing",
+    "Bitter Root Battlefield": "Relic Defence",
+    "Fallentown Square": "Relic Defence",
+    "Temple Mines": "Relic Defence",
+    "Vacant Lunar Furfolk Island": "Lunar Furfolk",
+    "Vacant Grassland Island": "Grassland",
+    "Vacant Forest Island": "Forest",
+    "Vacant Dry Desert Island": "Dry Desert",
+    "Vacant Oasis Desert Island": "Oasis Desert",
+    "Vacant Fairy Forest Island": "Fairy Forest",
+    "Vacant Toxic Island": "Toxic",
+    "Vacant Swamp Island": "Swamp",
+    "Vacant Coastal Island": "Coastal",
+    "Vacant Tropical Island": "Tropical",
+    "Vacant Polar Island": "Polar",
+    "Vacant Crystal Island": "Crystal",
+    "Vacant Hollow Lands Island": "Hollow Lands",
+    "Vacant Volcano Island": "Volcano",
+    "Vacant Red Planet Island": "Red Planet",
+    "Vacant Asteroid Island": "Asteroid",
+}
+
+ITEM_TALENT_NAMES = (
+    "Absorber", "Adaption", "Aggressor", "Alchemist", "Boiling Blood",
+    "Brewery", "Cold Hearted", "Cursed", "Dark Signal", "Emergency Healing",
+    "Emergency Illusion", "Encore", "Entangle", "Evasionist", "Everfade",
+    "Extraction", "Gold Rush", "Golden Fist", "Golden Touch", "Knockback",
+    "Life Force", "Loot Boost", "Mana Strike", "Manaddict", "Many Faced",
+    "Piggy Bank", "Refresh", "Rush", "Schadenfreude", "Scrap Master",
+    "Speedcaster", "Spell Slinger", "Spiritualist", "Trick or Treat",
+    "Volatile", "Waylay Mana", "Wispful",
+)
+
+
+def named_icon_path(folder, name):
+    """icons/<folder>/<name>.png, ignoring case, or None."""
+    d = os.path.join(icons_root(), folder)
+    want = (name + ".png").lower()
+    try:
+        for fname in os.listdir(d):
+            if fname.lower() == want:
+                return os.path.join(d, fname)
+    except OSError:
+        pass
+    return None
+
+
+def world_icon_path(world_name):
+    def plain(text):
+        return str(text or "").lower().replace("'", "").replace("\u2019", "")
+
+    low = plain(world_name)
+    if "[creative]" in low:
+        return named_icon_path("Worlds", "Blueprints")
+    # longest first: "Low Rift Landing" before "Low Rift"
+    for island in sorted(WORLD_ICONS, key=len, reverse=True):
+        if plain(island) in low:
+            return named_icon_path("Worlds", WORLD_ICONS[island])
+    return None
+
+
+def item_talents_in(description):
+    """Item talent names mentioned in a description, in table order."""
+    import re as _re
+    text = str(description or "")
+    found = []
+    # longest first, so "Gold Rush" is not also counted as "Rush"
+    for name in sorted(ITEM_TALENT_NAMES, key=len, reverse=True):
+        pat = r"\b%s\b" % _re.escape(name)
+        if _re.search(pat, text, _re.I):
+            found.append(name)
+            text = _re.sub(pat, " ", text, flags=_re.I)
+    return sorted(found, key=ITEM_TALENT_NAMES.index)
+
+
 def icons_talents_dir(cls=None):
     """icons/Talents or icons/Talents/<Class>."""
     root = os.path.join(icons_root(), ICONS_TALENTS_SUBDIR)
@@ -1658,206 +1805,66 @@ def _norm_icon_key(text):
     return _re.sub(r"[^a-z0-9]+", "_", str(text).lower()).strip("_")
 
 
-# In-game vs wiki/doc talent name variants (same icon).
-_TALENT_ICON_ALIASES = {
-    "bow_expert": ["bow_specialization", "bow_expert"],
-    "crossbow_expert": ["crossbow_specialization", "crossbow_expert"],
-    "sling_expert": ["sling_specialization", "sling_expert"],
-    "bow_specialization": ["bow_specialization", "bow_expert"],
-    "crossbow_specialization": ["crossbow_specialization", "crossbow_expert"],
-    "sling_specialization": ["sling_specialization", "sling_expert"],
-}
+def _talent_key(text):
+    """Comparable talent name, from a talent or an icon file name."""
+    import re as _re
+    text = _re.sub(r"^\s*\d+\s*[.,]\s*", "", str(text))  # "1. ", "3,"
+    key = _norm_icon_key(text).replace("_specialization", "_expert")
+    # file names in the release that are spelled short
+    return {"unmerciful_tid": "unmerciful_tide",
+            "critical_perceptio": "critical_perception"}.get(key, key)
+
+
+def _talent_icon_files(cls):
+    """Every release icon under icons/Talents/<Class>/Level N/."""
+    root = icons_talents_dir(cls)
+    out = []
+    try:
+        for sub in sorted(os.listdir(root)):
+            folder = os.path.join(root, sub)
+            if not os.path.isdir(folder):
+                continue
+            out += [os.path.join(folder, n) for n in sorted(os.listdir(folder))
+                    if n.lower().endswith(".png")]
+    except OSError:
+        pass
+    return out
 
 
 def talent_icon_path(cls, talent_name):
-    """Path to Talents/<Class>/<norm_name>.png, or None if missing.
-
-    Matching is loose: spaces, dashes, case ignored. Also accepts the
-    Icons/ (capital I) layout used by the optional pk_icons.py module.
-    """
+    """Path to a talent's icon, or None. Spaces, dashes, case ignored."""
     if not cls or not talent_name:
         return None
-    cls_t = str(cls).strip().title()
-    key = _norm_icon_key(talent_name)
-    if not key:
-        return None
-    keys = list(dict.fromkeys(_TALENT_ICON_ALIASES.get(key, [key]) + [key]))
-    candidates = []
-    # Primary: icons/Talents/<Class>/
-    d = icons_talents_dir(cls_t)
-    if os.path.isdir(d):
-        candidates.append(d)
-    # Alternate capital-I Icons/ folder next to the script (pk_icons layout)
-    alt = os.path.join(_here("Icons"), "Talents", cls_t)
-    if os.path.isdir(alt) and alt not in candidates:
-        candidates.append(alt)
-    for folder in candidates:
-        for k in keys:
-            exact = os.path.join(folder, k + ".png")
-            if os.path.isfile(exact):
-                return exact
-        try:
-            for name in os.listdir(folder):
-                stem, ext = os.path.splitext(name)
-                if ext.lower() != ".png":
-                    continue
-                nkey = _norm_icon_key(stem)
-                if nkey in keys or nkey == key:
-                    return os.path.join(folder, name)
-        except OSError:
-            pass
+    key = _talent_key(talent_name)
+    for path in _talent_icon_files(cls):
+        stem = os.path.splitext(os.path.basename(path))[0]
+        if _talent_key(stem) == key:
+            return path
     return None
 
 
 def talent_icons_available(cls=None):
     """True if at least one talent icon exists (optionally for one class)."""
-    if cls:
+    classes = [cls] if cls else TALENT_ICON_CLASSES
+    return any(_talent_icon_files(c) for c in classes)
+
+
+def remove_old_talent_icons(log_fn=None):
+    """Delete the wiki slices that older versions put in Talents/<Class>/."""
+    removed = 0
+    for cls in TALENT_ICON_CLASSES:
         d = icons_talents_dir(cls)
         try:
-            return os.path.isdir(d) and any(
-                n.lower().endswith(".png") for n in os.listdir(d))
-        except OSError:
-            return False
-    root = icons_talents_dir()
-    if not os.path.isdir(root):
-        return False
-    for c in TALENT_ICON_CLASSES:
-        if talent_icons_available(c):
-            return True
-    return False
-
-
-def ensure_talent_icons(force=False, log_fn=None, progress_fn=None):
-    """Build icons/Talents/<Class>/<talent>.png from wiki ClassLevelN strips.
-
-    Downloads portalknights.wiki.gg ClassLevel{2,5,10,15,20,25,30}.png for
-    Ranger/Warrior/Mage/Rogue and slices them left-to-right into one tile
-    per talent in TALENT_TREES. Druid has no wiki composites yet.
-    Returns (n_written, status) with status 'cached'|'downloaded'|'failed'.
-    """
-    def _log(msg):
-        if log_fn:
-            try:
-                log_fn(msg)
-            except Exception:
-                pass
-
-    def _prog(msg):
-        if progress_fn:
-            try:
-                progress_fn(msg)
-            except Exception:
-                pass
-
-    # Count existing
-    existing = 0
-    for cls in TALENT_WIKI_CLASSES:
-        d = icons_talents_dir(cls)
-        if not os.path.isdir(d):
-            continue
-        try:
-            existing += sum(1 for n in os.listdir(d) if n.lower().endswith(".png"))
+            for name in os.listdir(d):
+                path = os.path.join(d, name)
+                if name.lower().endswith(".png") and os.path.isfile(path):
+                    os.remove(path)
+                    removed += 1
         except OSError:
             pass
-
-    expected = sum(
-        len(opts)
-        for cls in TALENT_WIKI_CLASSES
-        for opts in (TALENT_TREES.get(cls) or {}).values()
-    )
-    if existing >= max(1, expected - 5) and not force:
-        _log("Talent icons already present (%d files)." % existing)
-        return existing, "cached"
-
-    try:
-        from PIL import Image
-    except Exception:
-        _log("Pillow required to slice talent icons (pip install Pillow).")
-        return existing, "failed"
-
-    import urllib.request
-    import re as _re
-    UA = {"User-Agent": "pk_save_editor/1.0 (talent icons)"}
-    WIKI_IMG = "https://portalknights.wiki.gg/images/"
-    written = 0
-    errors = 0
-
-    for cls in TALENT_WIKI_CLASSES:
-        tree = TALENT_TREES.get(cls) or {}
-        out_dir = icons_talents_dir(cls)
-        os.makedirs(out_dir, exist_ok=True)
-        for level, options in sorted(tree.items()):
-            if not options:
-                continue
-            fname = "%sLevel%d.png" % (cls, level)
-            dest_strip = os.path.join(out_dir, "_strip_" + fname)
-            need_slice = force or any(
-                not os.path.isfile(os.path.join(out_dir, _norm_icon_key(n) + ".png"))
-                for n in options
-            )
-            if not need_slice:
-                written += len(options)
-                continue
-            _prog("Talent icons: %s level %d…" % (cls, level))
-            url = WIKI_IMG + fname
-            try:
-                req = urllib.request.Request(url, headers=UA)
-                with urllib.request.urlopen(req, timeout=60) as resp:
-                    data = resp.read()
-                if (len(data) < 100 or not (data.startswith(b"\x89PNG") or data.startswith(b"\xff\xd8"))):
-                    # fall back to fandom API
-                    api = (
-                        "https://portalknights.fandom.com/api.php"
-                        "?action=query&titles=File:%s&prop=imageinfo"
-                        "&iiprop=url&format=json" % fname
-                    )
-                    req = urllib.request.Request(api, headers=UA)
-                    with urllib.request.urlopen(req, timeout=30) as resp:
-                        import json as _json
-                        pages = _json.load(resp).get("query", {}).get("pages", {})
-                    furl = None
-                    for p in pages.values():
-                        ii = p.get("imageinfo") or []
-                        if ii:
-                            furl = ii[0].get("url")
-                    if not furl:
-                        raise ValueError("no wiki url for %s" % fname)
-                    req = urllib.request.Request(furl, headers=UA)
-                    with urllib.request.urlopen(req, timeout=60) as resp:
-                        data = resp.read()
-                open(dest_strip, "wb").write(data)
-                im = Image.open(dest_strip).convert("RGBA")
-                n = len(options)
-                # Equal-width slices left → right (wiki order = TALENT_TREES order)
-                w, h = im.size
-                tile_w = w // n
-                for i, tname in enumerate(options):
-                    box = (i * tile_w, 0, (i + 1) * tile_w if i < n - 1 else w, h)
-                    tile = im.crop(box)
-                    # trim near-transparent margins
-                    bbox = tile.getbbox()
-                    if bbox:
-                        tile = tile.crop(bbox)
-                    out_name = _norm_icon_key(tname) + ".png"
-                    out_path = os.path.join(out_dir, out_name)
-                    tile.save(out_path, "PNG")
-                    written += 1
-                try:
-                    os.remove(dest_strip)
-                except OSError:
-                    pass
-                _log("Sliced %s L%d → %d talent icon(s)" % (cls, level, n))
-            except Exception as ex:
-                errors += 1
-                _log("Talent strip %s failed: %s" % (fname, ex))
-
-    invalidate_icons_cache()
-    if written == 0 and errors:
-        return existing, "failed"
-    status = "downloaded" if written else "cached"
-    _log("Talent icons ready: %d file(s) under %s" % (
-        written or existing, icons_talents_dir()))
-    return written or existing, status
+    if removed and log_fn:
+        log_fn("Removed %d old wiki talent icon(s)." % removed)
+    return removed
 
 
 def item_id_for_rec(rec):
@@ -2036,7 +2043,7 @@ def icons_need_update(remote_meta, log_fn=None):
     if not icons_available():
         return True
     local = load_icons_meta()
-    if not local:
+    if not local or local.get("layout") != ICONS_LAYOUT:
         return True
     rid = remote_meta.get("asset_id")
     lid = local.get("asset_id")
@@ -2219,6 +2226,11 @@ def fetch_icons_zip(force=False, log_fn=None, progress_fn=None):
                 if "Elemental" in parts:
                     idx = parts.index("Elemental")
                     rel = "/".join(parts[idx:])
+                # Worlds / Item Talents (any depth)
+                elif "Worlds" in parts or "Item Talents" in parts:
+                    idx = parts.index("Worlds" if "Worlds" in parts
+                                      else "Item Talents")
+                    rel = "/".join(parts[idx:])
                 # Talents (any depth)
                 elif "Talents" in parts:
                     idx = parts.index("Talents")
@@ -2290,6 +2302,7 @@ def fetch_icons_zip(force=False, log_fn=None, progress_fn=None):
             "url": remote.get("url"),
             "source": remote.get("source"),
             "item_pngs": n_items,
+            "layout": ICONS_LAYOUT,
         })
         return root, "downloaded"
     except Exception as ex:
@@ -2344,7 +2357,7 @@ GITHUB_CUSTOM_SAVES = [
      "Only Weapons World 04", "0400000000000F06"),
     ("RANDOM GAMMA BOY All Items World",
      "RANDOM GAMMA BOY All Items World", "0400000000000F07"),
-    # Universes — install into slots 0..4 (filename 03………N)
+    # Universes — install into slots 0..3 (filename 03………N)
     ("100% Large Universe",
      "Large Universe 031", "0300000000000001"),
     ("100% Normal Universe",
@@ -2700,6 +2713,8 @@ def parse_item_description(desc):
         if cls.lower() != "none":
             out["notes"].append("Class %s" % cls)
         text = text[:cm.start()]
+
+    text = re.sub(r"\s*Class\s*-\s*None\b", " ", text, flags=re.I)
 
     # Affixes: +N% Name / +N Name (greedy name until next + or end)
     for am in re.finditer(
@@ -4058,7 +4073,8 @@ def recipe_id_names():
     global _RECIPE_NAMES_MERGED
     if _RECIPE_NAMES_MERGED is None:
         merged = dict(RECIPE_ID_NAMES)
-        merged.update(user_recipe_names())
+        merged.update(recipe_names_by_id())   # item_table.json
+        merged.update(user_recipe_names())    # your own names win
         _RECIPE_NAMES_MERGED = merged
     return _RECIPE_NAMES_MERGED
 
@@ -4294,7 +4310,7 @@ TALENT_TREES = {
         30: ["Combo Swing", "Exploit Weakness", "Survival Instincts"],
     },
     "Warrior": {
-        2: ["Axe Specialization", "Hammer Specialization", "Sword Specialization"],
+        2: ["Axe Expert", "Hammer Expert", "Sword Expert"],
         5: ["Eye for an Eye", "Fortification", "Commander"],
         10: ["Adrenaline Rush", "Last Stand"],
         15: ["Aggression", "Determination"],
@@ -4303,7 +4319,7 @@ TALENT_TREES = {
         30: ["Combo Swing", "Hardened Armor", "Eternal Rage"],
     },
     "Mage": {
-        2: ["Staff Specialization", "Wand Specialization", "Scythe Specialization"],
+        2: ["Staff Expert", "Wand Expert", "Scythe Expert"],
         5: ["Mana Shield", "Frost Armor"],
         10: ["Master of Elements", "Trascendence"],
         15: ["Spell Rush", "Spell Crush"],
@@ -4321,7 +4337,7 @@ TALENT_TREES = {
         30: ["Fleet of Foot", "Wall of Knives", "Bushwhacker"],
     },
     "Druid": {
-        2: ["Sickle Specialization", "Staff Specialization", "Scythe Specialization"],
+        2: ["Sickle Expert", "Staff Expert", "Scythe Expert"],
         5: ["Beast of Prey", "Warden of the Woods", "Unleash the Beast"],
         10: ["Ferocity", "Predatory Bite", "Pact With Nature"],
         15: ["Prowl", "Thick Hide", "Pack Heal"],
@@ -4330,6 +4346,123 @@ TALENT_TREES = {
         30: ["Apex Predator", "Threat Display", "Spiritual Calm"],
     },
 }
+
+# hover text for the talent buttons
+TALENT_INFO = {
+    'Axe Expert': '+25% damage with axes.',
+    'Hammer Expert': '+25% damage with hammers.',
+    'Sword Expert': '+25% damage with swords and sabers.',
+    'Eye for an Eye': 'When hit, 30% chance your next attack does 30% more damage.',
+    'Fortification': 'Much faster health regeneration after standing still for 5 s.',
+    'Commander': 'You and players within 5 m deal 15% more damage.',
+    'Adrenaline Rush': 'Defeating an enemy heals 5% of maximum health.',
+    'Last Stand': 'At low health, +1000 armor for 10 s (once per 90 s).',
+    'Aggression': 'Warrior Shout and Crushing Leap cooldowns are 25% shorter.',
+    'Determination': '+5% armor for each enemy in range.',
+    'Chain Attacks': 'After damaging 3 times in a row, the next attack does 50% more.',
+    'Echo': 'Warrior Shouts cost 25% less mana.',
+    'Finishing Blow': '+80% damage to enemies on low health.',
+    'Tank Mode': '+30% healing received.',
+    'Empowered Lung': 'Warrior Shouts are 50% more effective.',
+    'Combo Swing': '+10% Multi Strike chance (hit twice).',
+    'Hardened Armor': '+25% armor.',
+    'Eternal Rage': '+50% melee damage for 10 s after defeating an enemy.',
+    'Bow Expert': '+25% damage with bows.',
+    'Crossbow Expert': '+25% damage with crossbows.',
+    'Sling Expert': '+25% damage with slingshots.',
+    'Sentry Stance': '+25% damage if you have not moved for 5 s.',
+    'Fading': 'At low health, +50% dodge chance for 10 s (once per 90 s).',
+    'Dodge Chance': '10% chance that attacks against you miss.',
+    'Evasive Maneuver': 'When hit, +30% movement speed for 2 s.',
+    'Potion Mastery': 'Potion cooldowns are 25% shorter.',
+    'Orb Thief': '5% chance for ranged damage to spawn a Health Orb at your feet.',
+    'Dodger': '+20% dodge chance for 2 s after an evade roll.',
+    'Unstable': '+50% bomb damage.',
+    'Sharp Shooter': '+20% damage when no enemy is within 10 m.',
+    'Cheat Death': 'Prevents a killing blow (once per 90 s).',
+    'In the Face of Evil': '+5% damage for each enemy within 10 m.',
+    'Exploit Weakness': '+15% ranged damage for 3 s after a critical strike.',
+    'Survival Instincts': 'Being healed also restores 10% of maximum health over 3 s.',
+    'Staff Expert': '+25% damage with staffs.',
+    'Wand Expert': '+25% damage with wands.',
+    'Scythe Expert': '+25% damage with scythes.',
+    'Mana Shield': '30% chance that damage drains mana instead of health.',
+    'Frost Armor': 'Melee attackers are slowed 50% for 3 s.',
+    'Master of Elements': "+25% to the bonus damage against an enemy's weakness.",
+    'Trascendence': 'At low mana, restores 20% of maximum mana (once per 90 s).',
+    'Spell Rush': 'Spell cooldowns are 25% shorter.',
+    'Spell Crush': 'After casting a Mage spell, your next attack is a critical hit.',
+    'Meditation': '+300% mana regeneration after standing still for 5 s.',
+    'Summoning of the Orbs': '50% chance for a defeated enemy to spawn a Mana Orb.',
+    'Mana Thief': '10% chance on hit to restore mana worth 25% of damage dealt.',
+    'Magic Armor': '30% less spell damage taken.',
+    'Impact Armor': '+30% armor for 5 s after defeating an enemy.',
+    'Refreshment': '+30% mana received.',
+    'Arcane Concentration': '+30% spell damage (and staff/wand attacks) if no enemy is within 10 m.',
+    'Illusion': 'At low health, spawns a decoy that draws enemies (once per 90 s).',
+    'Blood Magic': '10% chance to heal for 25% of damage dealt.',
+    'Dagger Expert': '+25% damage with daggers.',
+    'Claws Expert': '+25% damage with claws.',
+    'Blade-staff Expert': '+25% damage with blade-staffs.',
+    'Stealth Master': 'Stealth lasts 10 s longer.',
+    'Covering Mist': 'Your stealth also covers nearby friends.',
+    'Poisoned Blades': 'Damage over time lasts twice as long.',
+    'Void Magic': 'Element damage becomes void damage, matching any weakness.',
+    'Envenom': 'Damage over time can critically hit.',
+    'From the Shadows': '+10% damage from behind.',
+    'Sunder Armor': "Every third blade-staff attack destroys the enemy's armor.",
+    'Critical Perception': '+15% critical chance after standing still for 5 s.',
+    'Self-Care': '+35% healing on yourself.',
+    'Cornered Prey': '+30% damage when only one enemy is in range.',
+    'Robust Constitution': 'Defeated enemies give +3% maximum health for 20 s.',
+    'Fleet of Foot': '+30% movement speed while stealthed.',
+    'Wall of Knives': 'When hit, 10% chance to throw knives at all enemies at medium range.',
+    'Bushwhacker': 'Pounce makes your next attack an Ambush.',
+    'Sickle Expert': '+25% damage with sickles.',
+    'Beast of Prey': '+10% critical chance while shapeshifted.',
+    'Warden of the Woods': '+15% health, doubled while shapeshifted.',
+    'Unleash the Beast': 'Shapeshifting lasts 50% longer.',
+    'Ferocity': 'When hit, 30% chance your next attack does 30% more damage.',
+    'Predatory Bite': '10% chance to heal for 25% of damage; chance doubles shapeshifted.',
+    'Pact With Nature': 'Shapeshifting costs 40% less mana.',
+    'Prowl': '+25% damage from behind while shapeshifted.',
+    'Thick Hide': 'At low health, more armor for 10 s (once per 90 s).',
+    'Pack Heal': 'Defeating an enemy heals you and your party.',
+    'Feline Focus': '+15% critical damage after standing still for 2 s.',
+    'Fang of Elysia': 'Attackers take earth damage.',
+    'Unmerciful Tide': 'Every fifth shapeshifted attack weakens enemy armor.',
+    'Animal Frenzy': '+20% melee damage for 10 s after shapeshifting ends.',
+    'Agile Predator': '+10% armor; +10% dodge chance while shapeshifted.',
+    'Entangle': '10% chance for attacks to root the target.',
+    'Apex Predator': '+10% melee damage at full health.',
+    'Threat Display': '20% less damage taken while shapeshifted.',
+    'Spiritual Calm': 'Shapeshifting cooldown is 30% shorter.',
+}
+
+
+def add_hover_text(widget, text):
+    """Show text in a small popup while the mouse is over widget."""
+    tip = []
+
+    def hide(_evt=None):
+        while tip:
+            tip.pop().destroy()
+
+    def show(evt):
+        hide()
+        win = tk.Toplevel(widget)
+        win.wm_overrideredirect(True)
+        win.wm_geometry("+%d+%d" % (evt.x_root + 12, evt.y_root + 14))
+        tk.Label(win, text=text, wraplength=260, justify="left",
+                 bg="#ffffe0", fg="#000000", relief="solid", bd=1,
+                 padx=6, pady=3).pack()
+        tip.append(win)
+
+    widget.bind("<Enter>", show, add="+")
+    widget.bind("<Leave>", hide, add="+")
+    widget.bind("<ButtonPress>", hide, add="+")
+    widget.bind("<Destroy>", hide, add="+")
+
 
 
 
@@ -5526,6 +5659,22 @@ def rebuild_container(entries):
     out += table
     out += blob
     return bytes(out)
+
+
+def retarget_universe(data, slot):
+    """Return universe-file bytes rewritten for another universe slot.
+
+    The top byte of each entry id is the universe slot (PKSS is always 0),
+    so renaming the file alone leaves the game unable to see it.
+    """
+    c = Container(data)
+    entries = []
+    for e in c.entries:
+        ident = e["id"]
+        if e["tag"] != b"PKSS":
+            ident = (ident & 0x00FFFFFF) | (slot << 24)
+        entries.append((ident, e["tag"], c.chunk(e)))
+    return rebuild_container(entries)
 
 
 def load_container(path):
@@ -6773,14 +6922,7 @@ class App(tk.Tk):
         threading.Thread(target=work, daemon=True).start()
 
     def download_item_icons(self, force=False):
-        """Download icons.zip + build talent icons from wiki strips.
-
-        Item icons: Items/<item_id>.png
-        Elemental:  Elemental/{Poison,Water,Fire,Light,Electro,Dark}.png
-        Talents:    Talents/<Class>/<talent_name>.png
-                    Built by slicing wiki ClassLevelN.png composites for
-                    Ranger / Warrior / Mage / Rogue (Druid not on the wiki yet).
-        """
+        """Download icons.zip and extract every icon folder."""
         have_items = icons_available()
         have_talents = talent_icons_available()
         if have_items and have_talents and not force:
@@ -6790,15 +6932,7 @@ class App(tk.Tk):
                         if f.endswith(".png"))
             except OSError:
                 pass
-            nt = 0
-            for c in TALENT_ICON_CLASSES:
-                d = icons_talents_dir(c)
-                if os.path.isdir(d):
-                    try:
-                        nt += sum(1 for f in os.listdir(d)
-                                  if f.lower().endswith(".png"))
-                    except OSError:
-                        pass
+            nt = sum(len(_talent_icon_files(c)) for c in TALENT_ICON_CLASSES)
             local_meta = load_icons_meta() or {}
             local_tag = local_meta.get("tag") or "?"
             local_upd = local_meta.get("updated_at") or "unknown"
@@ -6809,8 +6943,7 @@ class App(tk.Tk):
                     "  %d talent PNG(s)\n"
                     "  release tag: %s\n"
                     "  updated: %s\n\n"
-                    "Check GitHub for a newer icons.zip and rebuild "
-                    "talent icons?\n"
+                    "Check GitHub for a newer icons.zip?\n"
                     "(Downloads only when a newer release is found.)"
                     % (n, nt, local_tag, local_upd),
                     parent=self):
@@ -6819,18 +6952,10 @@ class App(tk.Tk):
             force = False
         else:
             msg = (
-                "Download item icons from the latest GitHub release "
-                "(checks tag \"%s\" / newest icons.zip, ≈110 MB) and "
-                "build talent icons from the wiki?\n\n"
-                "  icons/Items/<item_id>.png\n"
-                "  icons/Elemental/{Poison,Water,Fire,Light,Electro,Dark}.png\n"
-                "  icons/Talents/<Class>/<talent>.png\n\n"
-                "Already-installed icons update automatically when a "
-                "newer release is published.\n"
-                "Recipes share 23.png; NPCs share 1.png.\n"
-                "Talents: sliced from wiki ClassLevelN.png strips "
-                "(Ranger / Warrior / Mage / Rogue). Druid not available yet."
-                % ICONS_RELEASE_TAG
+                "Download icons.zip from the latest GitHub release "
+                "(about 110 MB)?\n\n"
+                "It has the item, element, coin, talent, item talent "
+                "and world icons."
             )
             if not messagebox.askyesno("Download icons", msg, parent=self):
                 return
@@ -6852,9 +6977,11 @@ class App(tk.Tk):
             _path, item_status = ensure_icons(
                 force=force, log_fn=self.log, progress_fn=progress)
 
-            progress("Building talent icons from wiki…")
-            n_tal, tal_status = ensure_talent_icons(
-                force=force, log_fn=self.log, progress_fn=progress)
+            remove_old_talent_icons(log_fn=self.log)
+            n_tal = sum(len(_talent_icon_files(c))
+                        for c in TALENT_ICON_CLASSES)
+            tal_status = item_status
+            self.log("Talent icons from release: %d" % n_tal)
 
             def done():
                 try:
@@ -6878,7 +7005,7 @@ class App(tk.Tk):
                         "Icons",
                         "Items: %s (%d PNG(s) under %s)\n"
                         "Talents: %s (%d PNG(s) under %s)\n\n"
-                        "Talent icons appear on the Stats tab talent line."
+                        "Talent icons appear on the Talents tab."
                         % (item_status, n, icons_items_dir(),
                            tal_status, n_tal, icons_talents_dir()),
                         parent=self)
@@ -7059,6 +7186,8 @@ class App(tk.Tk):
         self.univ_refresh_btn.pack(side="left")
         ttk.Button(univ_actions, text="Open selected file",
                    command=self.open_selected_universe).pack(side="left", padx=6)
+        ttk.Button(univ_actions, text="Install universe…",
+                   command=self.install_github_universe).pack(side="left")
         ttk.Label(
             univ_actions,
             text="Warning: universe slot is baked into the filename — "
@@ -7088,8 +7217,9 @@ class App(tk.Tk):
         wcols = ("univ", "location", "name", "chunks", "chests", "size",
                  "modified", "file")
         self.world_tree = ttk.Treeview(self.tab_world, columns=wcols,
-                                        show="headings", selectmode="browse",
-                                        height=10)
+                                        show="tree headings",
+                                        selectmode="browse", height=10)
+        self.world_tree.column("#0", width=48, stretch=False)
         for col, text, w in (("univ", "U#", 40),
                              ("location", "Code", 60),
                              ("name", "Island / World", 200),
@@ -7163,10 +7293,6 @@ class App(tk.Tk):
         ttk.Button(
             world_actions3, text="Refresh data…",
             command=lambda: self._ensure_github_data(force=True),
-        ).pack(side="left", padx=4)
-        ttk.Button(
-            world_actions3, text="Install universe…",
-            command=self.install_github_universe,
         ).pack(side="left", padx=4)
         ttk.Button(
             world_actions3, text="Strip to pad…",
@@ -7999,10 +8125,16 @@ class App(tk.Tk):
             if hasattr(self, "world_univ_filter_var"):
                 self.world_univ_filter_var.set(
                     "Filter: universe slot %s" % slot)
-            try:
-                self.content_nb.select(self.tab_world)
-            except Exception:
-                pass
+            if self.world_tree.get_children():
+                try:
+                    self.content_nb.select(self.tab_world)
+                except Exception:
+                    pass
+            else:
+                messagebox.showinfo(
+                    "No world files yet",
+                    "Universe slot %s has no world files on this PC. The "
+                    "game should create one when you visit an island." % slot)
         else:
             if hasattr(self, "world_univ_filter_var"):
                 self.world_univ_filter_var.set("Filter: all universes")
@@ -8201,6 +8333,10 @@ class App(tk.Tk):
                         display_name,
                         chunks, chests, size, mod_s, fname))
             self._world_rows[iid] = full
+            photo = load_icon_photo(world_icon_path(display_name),
+                                    size=18, master=self)
+            if photo is not None:  # cached, so the reference stays alive
+                self.world_tree.item(iid, image=photo)
         self._filter_world_tree()
 
     def open_template_editor(self, preset_crc=None, preset_name=None):
@@ -15304,10 +15440,9 @@ class App(tk.Tk):
 
 
     def install_github_universe(self):
-        """Install 100% Large / Normal Universe into a universe slot 0–4.
+        """Install 100% Large / Normal Universe into a universe slot 0–3.
 
-        Universe filenames are 03……………N where N is the slot (max 5 slots:
-        0..4). Asks whether to overwrite an existing file.
+        Universe filenames are 03……………N where N is the slot (max slot 3). Asks whether to overwrite an existing file.
         """
         options = [
             (label, rel, local)
@@ -15322,7 +15457,7 @@ class App(tk.Tk):
         dlg.geometry("520x360")
         ttk.Label(
             dlg,
-            text="Pick a universe preset, then a slot (0–4).\n"
+            text="Pick a universe preset, then a slot (0–3).\n"
                  "Files are named 030000000000000N — slot cannot be "
                  "remapped by rename.",
             justify="left", wraplength=480,
@@ -15334,11 +15469,11 @@ class App(tk.Tk):
         lb.selection_set(0)
         row = ttk.Frame(dlg)
         row.pack(fill="x", padx=10, pady=6)
-        ttk.Label(row, text="Universe slot (0–4):").pack(side="left")
+        ttk.Label(row, text="Universe slot (0–3):").pack(side="left")
         slot_var = tk.StringVar(value="0")
         ttk.Combobox(
             row, textvariable=slot_var, width=6, state="readonly",
-            values=["0", "1", "2", "3", "4"],
+            values=["0", "1", "2", "3"],
         ).pack(side="left", padx=6)
         dest_var = tk.StringVar()
         default_dir = ""
@@ -15374,9 +15509,9 @@ class App(tk.Tk):
                 slot = int(slot_var.get())
             except ValueError:
                 slot = 0
-            if not 0 <= slot <= 4:
+            if not 0 <= slot <= 3:
                 messagebox.showerror(
-                    "Slot", "Universe slot must be 0–4 (max 5 slots).",
+                    "Slot", "Universe slot must be 0–3.",
                     parent=dlg)
                 return
             dest_dir = dest_var.get().strip()
@@ -15412,6 +15547,7 @@ class App(tk.Tk):
                         % (len(data), data[:4]),
                         parent=dlg)
                     return
+                data = retarget_universe(data, slot)
                 if os.path.isfile(dest_path):
                     try:
                         shutil.copy2(dest_path, dest_path + ".bak")
@@ -16451,9 +16587,11 @@ class CharacterEditor(tk.Toplevel):
         self._tab_recipes = ttk.Frame(self.nb)
         self._tab_quests = ttk.Frame(self.nb)
         self._tab_loadouts = ttk.Frame(self.nb)
+        self._tab_talents = ttk.Frame(self.nb)
 
         self.nb.add(self._tab_equip, text="Equipment")
         self.nb.add(self._tab_stats, text="Player Stats")
+        self.nb.add(self._tab_talents, text="Talents")
         self.nb.add(self._tab_bags, text="Backpack / Hotbar")
         self.nb.add(self._tab_recipes, text="Recipes")
         self.nb.add(self._tab_quests, text="Quests")
@@ -16518,6 +16656,9 @@ class CharacterEditor(tk.Toplevel):
                     self._tab_recipes, self._tab_quests, self._tab_loadouts):
             for child in tab.winfo_children():
                 child.destroy()
+
+        self._talent_summary = tk.StringVar(
+            master=self, value=self._active_talent_text())
 
         # Equipment sub-tabs
         self._equip_nb = ttk.Notebook(self._tab_equip)
@@ -16919,13 +17060,17 @@ class CharacterEditor(tk.Toplevel):
             lines = self._sum_equip_affixes(slots)
             tk.Label(
                 tot, text="\n".join(lines) if lines else "(empty)",
-                justify="left", anchor="w", font=("Consolas", 9),
-            ).pack(fill="x", padx=6, pady=4)
+                justify="left", anchor="nw", font=("Consolas", 9),
+            ).pack(side="left", anchor="n", padx=6, pady=4)
+            tk.Label(
+                tot, textvariable=self._talent_summary, justify="left",
+                anchor="nw", wraplength=420, font=("TkDefaultFont", 9),
+            ).pack(side="left", anchor="n", padx=12, pady=4)
 
         # Detail panel: parsed defence / affixes from the description field
         detail = ttk.LabelFrame(parent, text="Selected item")
         detail.pack(fill="x", padx=8, pady=(0, 8))
-        detail_txt = tk.Text(detail, height=7, wrap="word",
+        detail_txt = tk.Text(detail, height=9, wrap="word",
                              font=("TkDefaultFont", 9))
         detail_txt.pack(fill="x", padx=6, pady=4)
         detail_txt.configure(state="disabled")
@@ -16962,6 +17107,14 @@ class CharacterEditor(tk.Toplevel):
                 if stats["notes"]:
                     lines.append("Notes: %s" % "; ".join(stats["notes"][:4]))
                 detail_txt.insert("end", "\n".join(lines))
+                # item talents, just under the name so they stay in view
+                for talent in reversed(item_talents_in(rec.get("description"))):
+                    photo = load_icon_photo(
+                        named_icon_path("Item Talents", talent),
+                        size=24, master=self)
+                    detail_txt.insert("2.0", " %s\n" % talent)
+                    if photo is not None:
+                        detail_txt.image_create("2.0", image=photo)
             detail_txt.configure(state="disabled")
 
         tree.bind("<<TreeviewSelect>>", on_select)
@@ -17363,10 +17516,17 @@ class CharacterEditor(tk.Toplevel):
             ttk.Button(row, text="Apply", command=apply_gender).pack(
                 side="left", padx=6)
 
-        def add_currency_row(frame, label, node, max_value=None):
+        def add_currency_row(frame, label, node, max_value=None, icon=None):
             row = ttk.Frame(frame)
             row.pack(fill="x", padx=6, pady=2)
-            ttk.Label(row, text=label + ":", width=18).pack(side="left")
+            lbl = ttk.Label(row, text=label + ":", width=18)
+            photo = load_icon_photo(
+                named_icon_path("Elemental", icon), size=20,
+                master=self) if icon else None
+            if photo is not None:
+                lbl.configure(image=photo, compound="left")
+                lbl.image = photo  # keep a reference
+            lbl.pack(side="left")
             var = tk.StringVar(
                 value="" if node is None else str(node["value"]))
             ttk.Entry(row, textvariable=var, width=14).pack(side="left")
@@ -17456,8 +17616,10 @@ class CharacterEditor(tk.Toplevel):
         add_combo_row(info, "Race", race_node, RACE_NAMES, RACE_BY_NAME)
         add_combo_row(info, "Class", class_node, CLASS_NAMES, CLASS_BY_NAME)
         add_entry_row(info, "Level", level_node)
-        add_currency_row(info, "Coins", coins_node, max_value=4294967295)
-        add_currency_row(info, "Defender Coins", ac_node, max_value=4294967295)
+        add_currency_row(info, "Coins", coins_node, max_value=4294967295,
+                         icon="Gold Coin")
+        add_currency_row(info, "Defender Coins", ac_node,
+                         max_value=4294967295, icon="Defence Coin")
         add_gender_row(info, gender_node)
 
         def apply_all_numeric():
@@ -17686,8 +17848,43 @@ class CharacterEditor(tk.Toplevel):
         tree_for_class = TALENT_TREES.get(class_name, {})
 
         talent_comp = find_component(self.nodes, "Talent Line Component")
+        tab = self._tab_talents
+        for child in tab.winfo_children():
+            child.destroy()
+        tcanvas = tk.Canvas(tab, highlightthickness=0)
+        tvsb = ttk.Scrollbar(tab, orient="vertical", command=tcanvas.yview)
+        talents_body = ttk.Frame(tcanvas)
+        talents_body.bind(
+            "<Configure>",
+            lambda e: tcanvas.configure(scrollregion=tcanvas.bbox("all")))
+        tcanvas.create_window((0, 0), window=talents_body, anchor="nw")
+        tcanvas.configure(yscrollcommand=tvsb.set)
+        tcanvas.pack(side="left", fill="both", expand=True)
+        tvsb.pack(side="right", fill="y")
+
+        def wheel(ev):
+            up = ev.num == 4 or ev.delta > 0
+            tcanvas.yview_scroll(-3 if up else 3, "units")
+
+        def wheel_on(_ev):
+            for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+                tcanvas.bind_all(seq, wheel)
+
+        def wheel_off(_ev):
+            for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+                tcanvas.unbind_all(seq)
+
+        tcanvas.bind("<Enter>", wheel_on)
+        tcanvas.bind("<Leave>", wheel_off)
+
+        active = ttk.LabelFrame(talents_body, text="Active talents")
+        active.pack(fill="x", padx=8, pady=4)
+        ttk.Label(active, textvariable=self._talent_summary,
+                  justify="left", wraplength=620).pack(anchor="w", padx=6,
+                                                       pady=4)
+
         tbox = ttk.LabelFrame(
-            outer,
+            talents_body,
             text="Talent line%s" % (" — %s" % class_name if class_name else ""))
         tbox.pack(fill="x", padx=8, pady=4)
         tls = None
@@ -17792,6 +17989,8 @@ class CharacterEditor(tk.Toplevel):
                         font=("TkDefaultFont", 8), wraplength=90,
                         justify="center", cursor="hand2")
                     name_lbl.pack()
+                    for w in (cell, img_btn, name_lbl):
+                        add_hover_text(w, TALENT_INFO.get(oname, ""))
                     cells.append((cell, img_btn))
 
                     def _pick(idx=oi, cv=choice_var, refresh=_refresh_rings):
@@ -17809,7 +18008,9 @@ class CharacterEditor(tk.Toplevel):
                     idx = int(cv.get())
                     if not 0 <= idx < len(opts):
                         return
-                    apply_node(n, "Talent L%d" % lv, str(idx))
+                    if apply_node(n, "Talent L%d" % lv, str(idx)):
+                        soft_refresh_doc()
+                        self._talent_summary.set(self._active_talent_text())
 
                 ttk.Button(row, text="Apply",
                            command=apply_talent).pack(side="left", padx=8)
@@ -19279,14 +19480,14 @@ class CharacterEditor(tk.Toplevel):
 
     def _sum_equip_affixes(self, slots):
         """Aggregate affix strings from equipped IEQ slots."""
-        from collections import Counter
-        counts = Counter()
+        import re as _re
+        totals = {}  # (name, is percent) -> [sum, name as written]
+        other = []
         defence = 0
         for si, entry in (slots or {}).items():
             if entry is None:
                 continue
-            fields = item_entry_fields(entry)
-            ii = fields.get("II")
+            ii = item_entry_fields(entry).get("II")
             if not ii:
                 continue
             crc = int(ii["value"]) & 0xFFFFFFFF
@@ -19294,24 +19495,38 @@ class CharacterEditor(tk.Toplevel):
             if stats.get("defence") is not None:
                 defence += int(stats["defence"])
             for a in (stats.get("affixes") or []):
-                counts[a] += 1
-        lines = []
-        if defence:
-            lines.append("Defence: %d" % defence)
-        for a, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
-            if n > 1 and "%" in a:
-                # try simple numeric sum for percent affixes
-                import re as _re
-                m = _re.match(r"([+-]?\d+(?:\.\d+)?)(%.*)", a)
-                if m:
-                    total = float(m.group(1)) * n
-                    lines.append("%+g%s" % (total, m.group(2)))
+                m = _re.match(r"\+(\d+)(%?)\s+(.+)$", a)
+                if not m:
+                    other.append(a)
                     continue
-            if n > 1:
-                lines.append("%s  ×%d" % (a, n))
-            else:
-                lines.append(a)
-        return lines
+                key = (m.group(3).lower(), m.group(2))
+                totals.setdefault(key, [0, m.group(3)])[0] += int(m.group(1))
+        lines = ["Defence: %d" % defence] if defence else []
+        for (_key, pct), (total, name) in totals.items():
+            lines.append("+%d%s %s" % (total, pct, name))
+        return lines + other
+
+    def _active_talent_text(self):
+        """One 'Name - effect' line per selected talent."""
+        cls = character_class_name(self.nodes)
+        tree = TALENT_TREES.get(cls, {})
+        comp = find_component(self.nodes, "Talent Line Component")
+        picks = {}
+        for n in _walk(comp) if comp else []:
+            if n.get("key") != "talentLineSelection":
+                continue
+            for entry in n.get("children") or []:
+                f = {c["key"]: c.get("value")
+                     for c in entry.get("children") or []}
+                if "level" in f and "selection" in f:
+                    picks[int(f["level"])] = int(f["selection"])
+        lines = []
+        for level in sorted(picks):
+            options = tree.get(level, [])
+            if 0 <= picks[level] < len(options):
+                name = options[picks[level]]
+                lines.append("%s - %s" % (name, TALENT_INFO.get(name, "")))
+        return "\n".join(lines) or "(none)"
 
     def _apply_loadout_wizard(self, class_hint=None):
         """Ask DLC / armor / weapons / talents, then write the build."""
@@ -19510,6 +19725,8 @@ class CharacterEditor(tk.Toplevel):
         icon_lbl.pack(pady=(4, 2))
         elem_lbl = ttk.Label(preview)
         elem_lbl.pack(pady=2)
+        talent_fr = ttk.Frame(preview)
+        talent_fr.pack(pady=2)
         meta_lbl = ttk.Label(preview, text="", wraplength=110,
                              justify="center", foreground="#555")
         meta_lbl.pack(pady=4)
@@ -19523,6 +19740,8 @@ class CharacterEditor(tk.Toplevel):
             icon_lbl.configure(image="", text="")
             elem_lbl.configure(image="", text="")
             meta_lbl.configure(text="")
+            for child in talent_fr.winfo_children():
+                child.destroy()
             if not rec:
                 return
             iid = item_id_for_rec(rec)
@@ -19543,6 +19762,14 @@ class CharacterEditor(tk.Toplevel):
                     icon_lbl.configure(image=photo, text="")
                 else:
                     icon_lbl.configure(text="(no icon)")
+            for talent in item_talents_in(desc):
+                tphoto = load_icon_photo(
+                    named_icon_path("Item Talents", talent),
+                    size=28, master=dlg) if has_icons else None
+                if tphoto is not None:
+                    preview._photos.append(tphoto)
+                    ttk.Label(talent_fr, text=talent, image=tphoto,
+                              compound="top").pack()
             epath = elemental_icon_path(desc) if has_icons else None
             if epath:
                 ephoto = load_icon_photo(epath, size=28, master=dlg)

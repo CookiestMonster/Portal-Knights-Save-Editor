@@ -648,7 +648,7 @@
     "flag2": 1,
     "name": "Bow of Madness I",
     "category": "Archer Weapons",
-    "description": "Damage 14 Type Fire +3% Dodge Chance Extraction +1% Multi-Strike Chance",
+    "description": "Damage 14 Type Fire +3% Dodge Chance Extraction +1% Multi Strike Chance",
     "item_description": "You sense that the Bow of Madness is eager to please its owner in a way that makes you slightly uneasy.",
     "item_id": 1245,
     "max_stack": 1,
@@ -663,7 +663,7 @@
     "flag2": 1,
     "name": "Bow of Madness II",
     "category": "Archer Weapons",
-    "description": "Damage 95 Type Water +5% Dodge Chance Extraction +3% Multi-Strike Chance",
+    "description": "Damage 95 Type Water +5% Dodge Chance Extraction +3% Multi Strike Chance",
     "item_description": "This Bow of Madness feels restless – it vibrates slightly in your hands.",
     "item_id": 700,
     "max_stack": 1,
@@ -693,7 +693,7 @@
     "flag2": 1,
     "name": "Yellow Hornet Bow",
     "category": "Archer Weapons",
-    "description": "Damage 95 Type Phys +5% Dodge Chance +3% Multi-Strike Chance",
+    "description": "Damage 95 Type Phys +5% Dodge Chance +3% Multi Strike Chance",
     "item_description": "The all-Rogue defense team known as the “Slime Cats” violated several rules with the original design of these Hornet Bows.",
     "item_id": 1557,
     "max_stack": 1,
@@ -708,7 +708,7 @@
     "flag2": 1,
     "name": "Red Hornet Bow",
     "category": "Archer Weapons",
-    "description": "Damage 155 Type Phys +7% Dodge Chance +5% Multi-Strike Chance",
+    "description": "Damage 155 Type Phys +7% Dodge Chance +5% Multi Strike Chance",
     "item_description": "The motto for the all-Rogue Star Stone defense team known as the “Slime Cats” was “No matter how much you cheated, the trophy still looks good on the mantle.”",
     "item_id": 1495,
     "max_stack": 1,
@@ -864,7 +864,7 @@
     "flag2": 1,
     "name": "Iron Crossbow",
     "category": "Archer Weapons",
-    "description": "Damage 79 Type Water +1 Additional Strikes +11% Multi-Strike Chance",
+    "description": "Damage 79 Type Water +1 Additional Strikes +11% Multi Strike Chance",
     "item_description": "Keep it dry and clean and you'll always have the draw on your enemies.",
     "item_id": 2365,
     "max_stack": 1,
@@ -886,7 +886,7 @@
     "flag2": 1,
     "name": "Iron Huntsman Crossbow",
     "category": "Archer Weapons",
-    "description": "Damage 101 Type Water +1 Additional Strikes +13% Multi-Strike Chance",
+    "description": "Damage 101 Type Water +1 Additional Strikes +13% Multi Strike Chance",
     "item_description": "Huntsman Crossbows were invented by Scouts who needed a weapon that they could also hunt with.",
     "item_id": 2302,
     "max_stack": 1,
@@ -922,7 +922,7 @@
     "flag2": 1,
     "name": "Titanium Masterwork Ballista",
     "category": "Archer Weapons",
-    "description": "Damage 155 Type Light +1 Additional Strikes +18% Multi-Strike Chance",
+    "description": "Damage 155 Type Light +1 Additional Strikes +18% Multi Strike Chance",
     "item_description": "Rarely seen, even before the Fracture. The making of such a crossbow is a lost art.",
     "item_id": 2847,
     "max_stack": 1,
@@ -988,7 +988,7 @@
     "flag2": 0,
     "name": "Bolter of the Fairly Foredoomed",
     "category": "Archer Weapons",
-    "description": "Damage 187 Type Phys +5% Multi-Strike Chance +8% Dodge Chance Scrap Master - 6% Level - 30 Dropped by Hard Relic Defence Bosses",
+    "description": "Damage 187 Type Phys +5% Multi Strike Chance +8% Dodge Chance Scrap Master - 6% Level - 30 Dropped by Hard Relic Defence Bosses",
     "item_description": "A Ranger, cursed by madness, spent his life creating this powerful weapon, only to have it stolen by the Lone Archfiend.",
     "item_id": 1491,
     "max_stack": 1,
@@ -1958,7 +1958,7 @@
     "flag2": 1,
     "name": "Copper Clasps",
     "category": "Warrior Weapons",
-    "description": "Damage 40 Type Fire +7% Multi-Strike Chance Found in Epic Chest, Dropped by Slime Queen 4",
+    "description": "Damage 40 Type Fire +7% Multi Strike Chance Found in Epic Chest, Dropped by Slime Queen 4",
     "item_description": "Clasps are an ancient weapon popularized by the Portal Knights.",
     "item_id": 1265,
     "max_stack": 1,
@@ -1973,7 +1973,7 @@
     "flag2": 1,
     "name": "Greater Copper Clasps",
     "category": "Warrior Weapons",
-    "description": "Damage 70 Type Fire Armor  +1 Additional Strikes +10% Multi-Strike Chance",
+    "description": "Damage 70 Type Fire Armor  +1 Additional Strikes +10% Multi Strike Chance",
     "item_description": "A favored weapon with gladiators given freedom in exchange for going to war versus the Hollow King.",
     "item_id": 1602,
     "max_stack": 1,
@@ -1988,7 +1988,7 @@
     "flag2": 1,
     "name": "Iron Clutches",
     "category": "Warrior Weapons",
-    "description": "Damage 100 Type Water +1 Additional Strikes +12% Multi-Strike Chance",
+    "description": "Damage 100 Type Water +1 Additional Strikes +12% Multi Strike Chance",
     "item_description": "Iron Clutches were a favored weapon of Gladiator Champions when facing one another.",
     "item_id": 731,
     "max_stack": 1,
@@ -2048,7 +2048,7 @@
     "flag2": 1,
     "name": "Glaive of Xalvador",
     "category": "Archer Weapons",
-    "description": "Damage 41 Type Phys +3% Dodge Chance Extraction +2% Multi-Strike Chance",
+    "description": "Damage 41 Type Phys +3% Dodge Chance Extraction +2% Multi Strike Chance",
     "item_description": "Archmage Xalvador lost a glaive such as this to the Rifts while conspiring with the Asmodai.",
     "item_id": 2742,
     "max_stack": 1,
@@ -2207,11 +2207,16 @@
     "flag2": 1,
     "name": "Rift Runner Breeches",
     "category": "Rogue Armor",
-    "description": "Defence 60 +31 Health   Class - None",
+    "description": "Defence 60 +31 Health   Class - None +1 Double Jump",
     "item_description": "Luckily for Faynore, using the Rifts to cross from one dimension to another isn't so simple. ",
     "item_id": 2921,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 60,
+    "min_level": 3,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+31 Health +1 Double Jump",
+    "wiki_station": "Low Rift Forge"
   },
   {
     "table_index": 126,
@@ -2279,7 +2284,12 @@
     "item_description": "Berserkers were often chosen at a young age and taken far away to train, much to the delight of their teachers.",
     "item_id": 3153,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 52,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+37 Health +3% Earth Damage Resistance",
+    "wiki_station": "found in Small Chest"
   },
   {
     "table_index": 130,
@@ -2290,7 +2300,7 @@
     "flag2": 1,
     "name": "Blades of Quietfall",
     "category": "Archer Weapons",
-    "description": "Damage 36 Type Phys +7% Multi-Strike Chance Dropped by Epic Chest, Dropped by Slime Queen, Bought at Gorden the Pennywise 4",
+    "description": "Damage 36 Type Phys +7% Multi Strike Chance Dropped by Epic Chest, Dropped by Slime Queen, Bought at Gorden the Pennywise 4",
     "item_description": "An ancient sect of Plunderers known as the Broadside Brigands forged these from a smith fueled by a secretive magic.",
     "item_id": 2780,
     "max_stack": 1,
@@ -2305,7 +2315,7 @@
     "flag2": 1,
     "name": "Daggers of the Unseen Hand",
     "category": "Archer Weapons",
-    "description": "Damage 90 Type Phys +20% Critical Strike Chance +12% Multi-Strike Chance",
+    "description": "Damage 90 Type Phys +20% Critical Strike Chance +12% Multi Strike Chance",
     "item_description": "Daggers of the Unseen Hand were forged by the Broadside Brigands in a magic forge they kept hidden.",
     "item_id": 679,
     "max_stack": 1,
@@ -2320,7 +2330,7 @@
     "flag2": 1,
     "name": "Knives of Deadly Whisper",
     "category": "Archer Weapons",
-    "description": "Damage 144 Type Phys +17% Multi-Strike Chance",
+    "description": "Damage 144 Type Phys +17% Multi Strike Chance",
     "item_description": "Knives of Deadly Whisper are yet another weapon forged in secret by the infamous Broadside Brigands.",
     "item_id": 2224,
     "max_stack": 1,
@@ -2381,7 +2391,7 @@
     "flag2": 1,
     "name": "Shaman Scout Tunic",
     "category": "Druid Armor",
-    "description": "Defence 92 +2% Multi-Strike Chance Found in Small Chest None Class - 6",
+    "description": "Defence 92 +2% Multi Strike Chance Found in Small Chest None Class - 6",
     "item_description": "A talented Shaman Scout learned to have many “animal informants” throughout their environments.",
     "item_id": 3050,
     "max_stack": 1,
@@ -2706,7 +2716,7 @@
     "flag2": 1,
     "name": "Orb of Incandescence",
     "category": "Mage Weapons",
-    "description": "Damage 56 Type Fire. +10% Multi-Strike Chance +1 Additional Strikes",
+    "description": "Damage 56 Type Fire. +10% Multi Strike Chance +1 Additional Strikes",
     "item_description": "Ol’ Gregg was the last to own this – clearly then, he met his last before the Ancient Worm.",
     "item_id": 438,
     "max_stack": 1,
@@ -2735,7 +2745,7 @@
     "flag2": 1,
     "name": "Orb of the Devout",
     "category": "Mage Weapons",
-    "description": "Damage 136 Type Light +1 Additional Strikes +17 Mana Regeneration +17% Multi-Strike Chance Dropped by Epic Chest or All-Watcher",
+    "description": "Damage 136 Type Light +1 Additional Strikes +17 Mana Regeneration +17% Multi Strike Chance Dropped by Epic Chest or All-Watcher",
     "item_description": "Kept hidden by the Hollow King who feared its power, especially at the hands of the Portal Knights.",
     "item_id": 2013,
     "max_stack": 1,
@@ -3178,7 +3188,7 @@
     "flag2": 1,
     "name": "Shadow Axe",
     "category": "Rogue Weapons",
-    "description": "Damage 100 Type None +12% Multi-Strike Chance +40% Ambush Damage",
+    "description": "Damage 100 Type None +12% Multi Strike Chance +40% Ambush Damage",
     "item_description": "“Smilin’” Whitby once traded his Shadow Axe for a small fleet of pirate ships, which sunk the next day while still in port. ",
     "item_id": 1670,
     "max_stack": 1,
@@ -3193,7 +3203,7 @@
     "flag2": 1,
     "name": "Shadow Scythe",
     "category": "Rogue Weapons",
-    "description": "Damage 190 Type None +20% Multi-Strike Chance +50% Ambush Damage",
+    "description": "Damage 190 Type None +20% Multi Strike Chance +50% Ambush Damage",
     "item_description": "When traitors found a Shadow Scythe amongst Sir Harrold's possessions, he was forced to flee – having been exposed as a Rogue.",
     "item_id": 2212,
     "max_stack": 1,
@@ -4388,11 +4398,16 @@
     "flag2": 1,
     "name": "Blackguard Tunic",
     "category": "Rogue Armor",
-    "description": "Defence 280 +18% Leech +15% Leech Chance   Class - None",
+    "description": "Defence 280 +18% Leech +15% Leech Chance   Class - None +4% Spell Damage Resistance",
     "item_description": "Savvy Brigands were impossible to throw surprise parties for, so observant were they.",
     "item_id": 2274,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 280,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+15% Leech Chance +18% Leech +4% Spell Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 255,
@@ -7443,7 +7458,7 @@
     "flag2": 0,
     "name": "Crossbow of Mourning",
     "category": "Archer Weapons",
-    "description": "Damage 155 Type Light +7% Dodge Chance Extraction +5% Multi-Strike Chance",
+    "description": "Damage 155 Type Light +7% Dodge Chance Extraction +5% Multi Strike Chance",
     "item_description": "You sense a profound sadness emanating from this crossbow. It is almost overwhelming.",
     "item_id": 576,
     "max_stack": 1,
@@ -8932,7 +8947,12 @@
           "qty": 5
         }
       ]
-    }
+    },
+    "armor": 173,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+95 Mana",
+    "wiki_station": "Altar III"
   },
   {
     "table_index": 523,
@@ -9501,11 +9521,16 @@
     "flag2": 1,
     "name": "Warden Shepherd Hood",
     "category": "Druid Armor",
-    "description": "Defence 187 +4% Spell Damage Resistance   Class - None",
+    "description": "Defence 187 +4% Spell Damage Resistance   Class - None +4% Spell Damage Resistance Manaddict",
     "item_description": "Warden Shepherds were once so adept at camouflage they could hide under an enemy's nose and not be seen, heard, or smelt.",
     "item_id": 3134,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 187,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+4% Spell Damage Resistance Manaddict",
+    "wiki_station": "Druid Station III"
   },
   {
     "table_index": 566,
@@ -13410,7 +13435,7 @@
     "flag2": 1,
     "name": "Unfallen Elite Hood",
     "category": "Archer Armor",
-    "description": "Defence 67 [Life Force: 30% Chance to restore 133 Health after defeating an enemy.] Class - None",
+    "description": "Defence 67 [Life Force: 30% Chance to restore 133 Health after defeating an enemy.] Class - None +3% Earth Damage Resistance",
     "item_description": "An Unfallen Elite had to survive MANY a battle to earn the title.",
     "item_id": 2911,
     "max_stack": 1,
@@ -13418,7 +13443,12 @@
     "talent": {
       "name": "Life Force",
       "game_text": "% Chance to restore  Health after defeating an enemy."
-    }
+    },
+    "armor": 67,
+    "min_level": 13,
+    "class_restriction": null,
+    "wiki_stats": "Life Force +3% Earth Damage Resistance",
+    "wiki_station": "Archer Station II"
   },
   {
     "table_index": 847,
@@ -13429,11 +13459,16 @@
     "flag2": 1,
     "name": "Miscreant's Leg Braces",
     "category": "Rogue Armor",
-    "description": "Defence 52 +2% Spell Damage Resistance   Class - None",
+    "description": "Defence 52 +2% Spell Damage Resistance   Class - None +2% Spell Damage Resistance Brewery",
     "item_description": "These are good to have. Scoundrels get kicked in the shins a lot.",
     "item_id": 1904,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 52,
+    "min_level": 4,
+    "class_restriction": null,
+    "wiki_stats": "+2% Spell Damage Resistance Brewery",
+    "wiki_station": "Bought from Planis"
   },
   {
     "table_index": 848,
@@ -13848,7 +13883,12 @@
     "talent": {
       "name": "Rush",
       "game_text": "Restores  Health when inflicting a Critical Strike."
-    }
+    },
+    "armor": 38,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "Rush +3% Earth Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 874,
@@ -14268,7 +14308,12 @@
           "qty": 4
         }
       ]
-    }
+    },
+    "armor": 29,
+    "min_level": 2,
+    "class_restriction": null,
+    "wiki_stats": "+23 Mana",
+    "wiki_station": "Altar I"
   },
   {
     "table_index": 900,
@@ -14557,11 +14602,16 @@
     "flag2": 1,
     "name": "Peerless Sharpshooter Leggings",
     "category": "Archer Armor",
-    "description": "Defence 58 -10% Falling Damage +4% Movement Speed   Class - None",
+    "description": "Defence 58 -10% Falling Damage +4% Movement Speed   Class - None +4% Movement Speed -10% Falling Damage +3% Earth Damage Resistance",
     "item_description": "To call yourself “Peerless” you had to have the skill to prove it – often.",
     "item_id": 1174,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 58,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+4% Movement Speed -10% Falling Damage +3% Earth Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 920,
@@ -15561,7 +15611,12 @@
     "item_description": "High Sorcerer Cromwell embraced the Hollow King and became his personal secretary.",
     "item_id": 2268,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 300,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+79 Health +4% Fire Damage Resistance",
+    "wiki_station": "Altar III"
   },
   {
     "table_index": 989,
@@ -15635,11 +15690,16 @@
     "flag2": 1,
     "name": "Primal Fury Chest Piece",
     "category": "Druid Armor",
-    "description": "Defence 207 +1 Additional Strikes +3% Multi-Strike Chance   Class - None",
+    "description": "Defence 207 +1 Additional Strikes +3% Multi Strike Chance   Class - None +4% Fire Damage Resistance",
     "item_description": "“It is fine to live amongst wild dogs, but no Primal Fury should use that as an excuse to bite another Druid.” – Shaman Vigilant Eretia",
     "item_id": 1909,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 207,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+3% Multi Strike Chance +1 Additional Strikes +4% Fire Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 994,
@@ -16212,7 +16272,7 @@
     "flag2": 1,
     "name": "Legendary Archmage Crown",
     "category": "Mage Armor",
-    "description": "Defence 149 [Spiritualist: Restores 30 Mana after defeating an enemy.] Class - None",
+    "description": "Defence 149 [Spiritualist: Restores 30 Mana after defeating an enemy.] Class - None +5% Dark Damage Resistance",
     "item_description": "Legendary Archmages were once fixed in number – one had to fall for another to be given the title.",
     "item_id": 2615,
     "max_stack": 1,
@@ -16220,7 +16280,12 @@
     "talent": {
       "name": "Spiritualist",
       "game_text": "Restores  Mana after defeating an enemy."
-    }
+    },
+    "armor": 149,
+    "min_level": 29,
+    "class_restriction": "Mage",
+    "wiki_stats": "Spiritualist +5% Dark Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 1037,
@@ -16382,7 +16447,12 @@
     "item_description": "We are the Beastlords! We have eyes in every tree! Every claw at our command!",
     "item_id": 856,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 70,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+73 Health +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 1047,
@@ -16620,7 +16690,7 @@
     "flag2": 1,
     "name": "Sureshot Gauntlets",
     "category": "Archer Armor",
-    "description": "Defence 43 [Alchemist: 8% Chance to reset Potion Cooldown when inflicting damage.] Class - None",
+    "description": "Defence 43 [Alchemist: 8% Chance to reset Potion Cooldown when inflicting damage.] Class - None +4% Fire Damage Resistance",
     "item_description": "Most Sureshots lived a life of feast and famine as arrows for hire.",
     "item_id": 949,
     "max_stack": 1,
@@ -16628,7 +16698,12 @@
     "talent": {
       "name": "Alchemist",
       "game_text": "% Chance to reset Potion Cooldown when inflicting damage."
-    }
+    },
+    "armor": 43,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "Alchemist +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 1064,
@@ -16858,7 +16933,7 @@
     "flag2": 1,
     "name": "Chestplate of the Champion Ascendant",
     "category": "Druid Armor",
-    "description": "Defence 357 +5% Multi-Strike Chance   Class - None",
+    "description": "Defence 357 +5% Multi Strike Chance   Class - None",
     "item_description": "The last Champion Ascendant disappeared shortly after the Hollow King rose to power. Druids believe she will one day return.",
     "item_id": 2982,
     "max_stack": 1,
@@ -17663,11 +17738,16 @@
     "flag2": 1,
     "name": "Platemail of the Unbreakable",
     "category": "Archer Armor",
-    "description": "Defence 298 +20 Health Regeneration +100 Health   Class - None",
+    "description": "Defence 298 +20 Health Regeneration +100 Health   Class - None +5% Dark Damage Resistance",
     "item_description": "Many an Unbreakable are memorialized in song for their great deeds in battle.",
     "item_id": 2992,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 298,
+    "min_level": 29,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+100 Health +20 Health Regeneration +5% Dark Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 1130,
@@ -18136,11 +18216,16 @@
     "flag2": 1,
     "name": "Exalted Conjurer Gloves",
     "category": "Mage Armor",
-    "description": "Defence 67 +109 Mana   Class - None",
+    "description": "Defence 67 +109 Mana   Class - None +5% Dark Damage Resistance",
     "item_description": "Once Exalted, most Conjurers left their orders to wander the realms, alone.",
     "item_id": 2608,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 67,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+109 Mana +5% Dark Damage Resistance",
+    "wiki_station": "Altar IV"
   },
   {
     "table_index": 1157,
@@ -18441,7 +18526,7 @@
     "flag2": 1,
     "name": "Copper Crossbow",
     "category": "Archer Weapons",
-    "description": "Damage 47 Type Fire 2x Scales 2x Copper Bar 1x Flame Ruby Dust +8% Multi-Strike Chance Archer Station I, also Gorden the Pennywise 4x Wood Logs",
+    "description": "Damage 47 Type Fire 2x Scales 2x Copper Bar 1x Flame Ruby Dust +8% Multi Strike Chance Archer Station I, also Gorden the Pennywise 4x Wood Logs",
     "item_description": "Copper Knights practiced long hours with their crossbows. Their skills rivaled those of many Rangers.",
     "item_id": 819,
     "max_stack": 1,
@@ -19562,11 +19647,16 @@
     "flag2": 0,
     "name": "Grand Rift Magi Gauntlets",
     "category": "Mage Armor",
-    "description": "Defence 65 +18% Leech Chance +88 Health   Class - None",
+    "description": "Defence 65 +18% Leech Chance +88 Health   Class - None +23% Leech",
     "item_description": "Before the Fracture, Aristicos, a self-described “Grand Rift Magi”, spent more time in the Rifts on Elysia than anyone else.",
     "item_id": 3030,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 65,
+    "min_level": 23,
+    "class_restriction": "Mage",
+    "wiki_stats": "+88 Health +18% Leech Chance +23% Leech",
+    "wiki_station": "High Rift Forge"
   },
   {
     "table_index": 1298,
@@ -19794,7 +19884,12 @@
     "item_description": "“It does no good to whisper, for the Shadow Scouts are always close.”",
     "item_id": 2529,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 25,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+30 Melee Damage",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 1321,
@@ -20408,7 +20503,12 @@
           "qty": 3
         }
       ]
-    }
+    },
+    "armor": 136,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+2% Critical Strike Damage",
+    "wiki_station": "Anvil II"
   },
   {
     "table_index": 1381,
@@ -20433,11 +20533,16 @@
     "flag2": 1,
     "name": "King's Guard Gauntlets",
     "category": "Warrior Armor",
-    "description": "Defence 109 +109 Health   Class - None",
+    "description": "Defence 109 +109 Health   Class - None +5% Dark Damage Resistance",
     "item_description": "Many of the Hollow King’s Guards became Hollow Knights after the Fracture.",
     "item_id": 872,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 109,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+109 Health +5% Dark Damage Resistance",
+    "wiki_station": "Anvil IV"
   },
   {
     "table_index": 1383,
@@ -21060,7 +21165,12 @@
     "item_description": "“To the unknown... and whatever comes after.” – Warlock Hightower",
     "item_id": 956,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 168,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+12 Health Regeneration",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 1428,
@@ -21169,11 +21279,16 @@
     "flag2": 1,
     "name": "Blackguard Jodhpurs",
     "category": "Rogue Armor",
-    "description": "Defence 210 +4% Spell Damage Resistance   Class - None",
+    "description": "Defence 210 +4% Spell Damage Resistance   Class - None +4% Spell Damage Resistance Boiling Blood",
     "item_description": "Savvy Brigands wore two pairs of different colored pants so they could remove one to confuse pursuers.",
     "item_id": 2998,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 210,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+4% Spell Damage Resistance Boiling Blood",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 1438,
@@ -23245,10 +23360,15 @@
     "flag2": 0,
     "name": "Miscreant's Mail",
     "category": "Rogue Armor",
-    "description": "Defence 69 +12% Leech +10% Leech Chance   Class - None",
+    "description": "Defence 69 +12% Leech +10% Leech Chance   Class - None +2% Spell Damage Resistance",
     "item_id": 3147,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 69,
+    "min_level": 4,
+    "class_restriction": null,
+    "wiki_stats": "+10% Leech Chance +12% Leech +2% Spell Damage Resistance",
+    "wiki_station": "Bought from Planis"
   },
   {
     "table_index": 1606,
@@ -23818,11 +23938,16 @@
     "flag2": 0,
     "name": "Renown Trickster Mask",
     "category": "Rogue Armor",
-    "description": "Defence 81 +3% Earth Damage Resistance +5% Movement Speed   Class - None",
+    "description": "Defence 81 +3% Earth Damage Resistance +5% Movement Speed   Class - None +3% Earth Damage Resistance Entangle",
     "item_description": "Mumbling Amelia once allowed Baronetess Rosefia to jail her, so she could break out at night and rob the noblewoman blind.",
     "item_id": 851,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 81,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+5% Movement Speed +3% Earth Damage Resistance Entangle",
+    "wiki_station": "Rogue Station II"
   },
   {
     "table_index": 1655,
@@ -23903,11 +24028,16 @@
     "flag2": 1,
     "name": "Shaman Dragon Soul Tunic",
     "category": "Druid Armor",
-    "description": "Defence 323 +5% Critical Strike Damage +7% Critical Strike Chance   Class - None",
+    "description": "Defence 323 +5% Critical Strike Damage +7% Critical Strike Chance   Class - None +5% Dark Damage Resistance",
     "item_description": "Dragon Souls left their homes to eat, sleep, and offer the normally solitary Dragons distraction and comfort, for weeks at a time.",
     "item_id": 2279,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 323,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+7% Critical Strike Chance +5% Critical Strike Damage +5% Dark Damage Resistance",
+    "wiki_station": "Druid Station IV"
   },
   {
     "table_index": 1662,
@@ -24736,11 +24866,16 @@
     "flag2": 1,
     "name": "King's Gauntlets",
     "category": "Warrior Armor",
-    "description": "Defence 121 +20 Health Regeneration +120 Health   Class - None",
+    "description": "Defence 121 +20 Health Regeneration +120 Health   Class - None +5% Dark Damage Resistance",
     "item_description": "A king must discern when to smite, and when to salute.",
     "item_id": 2493,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 121,
+    "min_level": 29,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+120 Health +20 Health Regeneration +5% Dark Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 1770,
@@ -25544,7 +25679,12 @@
     "item_description": "Well before a Defender finds you with its sword, it strikes fear in your heart.",
     "item_id": 2632,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 218,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+59 Health +3% Earth Damage Resistance",
+    "wiki_station": "Anvil II"
   },
   {
     "table_index": 1849,
@@ -28972,11 +29112,16 @@
     "flag2": 1,
     "name": "Rift Ranger Gauntlets",
     "category": "Archer Armor",
-    "description": "Defence 17 +28 Health   Class - None",
+    "description": "Defence 17 +28 Health   Class - None +28 Health Rush",
     "item_description": "When the Mages called upon the Ranger's Guild for scouts to explore the Rifts on Elysia, they were besieged by volunteers.",
     "item_id": 587,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 17,
+    "min_level": 3,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+28 Health Rush",
+    "wiki_station": "Low Rift Forge"
   },
   {
     "table_index": 2072,
@@ -29100,11 +29245,16 @@
     "flag2": 0,
     "name": "Rift Mage Gauntlets",
     "category": "Mage Armor",
-    "description": "Defence 17 +10% Leech Chance +28 Health   Class - None",
+    "description": "Defence 17 +10% Leech Chance +28 Health   Class - None +13% Leech",
     "item_description": "It was the Mages, of course, who discovered the Rifts when they appeared on Elysia shortly before the Fracture.",
     "item_id": 3128,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 17,
+    "min_level": 3,
+    "class_restriction": "Mage",
+    "wiki_stats": "+28 Health +10% Leech Chance +13% Leech",
+    "wiki_station": "Low Rift Forge"
   },
   {
     "table_index": 2081,
@@ -30780,11 +30930,16 @@
     "flag2": 1,
     "name": "Brigand's Tunic",
     "category": "Rogue Armor",
-    "description": "Defence 124 +13% Leech +10% Leech Chance   Class - None",
+    "description": "Defence 124 +13% Leech +10% Leech Chance   Class - None +3% Spell Damage Resistance",
     "item_description": "Erik the Woodworker was a Scoundrel once, but his wife made him settle down.",
     "item_id": 582,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 124,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+10% Leech Chance +13% Leech +3% Spell Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 2197,
@@ -32067,7 +32222,7 @@
     "flag2": 1,
     "name": "Green Hornet Bow",
     "category": "Archer Weapons",
-    "description": "Damage 41 Type Phys +3% Dodge Chance +2% Multi-Strike Chance",
+    "description": "Damage 41 Type Phys +3% Dodge Chance +2% Multi Strike Chance",
     "item_description": "The Hornet Bows were first crafted by an all-Rogue Star Stone defense team known as the Sea of Stalks Slime Cats. ",
     "item_id": 924,
     "max_stack": 1,
@@ -33444,11 +33599,16 @@
     "flag2": 1,
     "name": "Ceaseless Champion Scale",
     "category": "Archer Armor",
-    "description": "Defence 269 +18 Health Regeneration +91 Health   Class - None",
+    "description": "Defence 269 +18 Health Regeneration +91 Health   Class - None +5% Dark Damage Resistance",
     "item_description": "Ceaseless Champions often led the charge into battle – considering it an honor.",
     "item_id": 467,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 269,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+91 Health +18 Health Regeneration +5% Dark Damage Resistance",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 2381,
@@ -33984,7 +34144,12 @@
     "item_description": "Many kings would keep Expert Assassin in their employ simply so no one else would.",
     "item_id": 2858,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 40,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+54 Health",
+    "wiki_station": "Rogue Station II"
   },
   {
     "table_index": 2421,
@@ -34539,7 +34704,7 @@
     "flag2": 0,
     "name": "Elite Rift Warrior Tunic",
     "category": "Warrior Armor",
-    "description": "Defence 264 +3% Multi-Strike Chance   Class - None",
+    "description": "Defence 264 +3% Multi Strike Chance   Class - None",
     "item_description": "Elite Rift Warriors were haunted by the things they'd seen in the Rifts in the days prior to the Fracture on Elysia.",
     "item_id": 3000,
     "max_stack": 1,
@@ -35080,11 +35245,16 @@
     "flag2": 0,
     "name": "Exalted Conjurer Robes",
     "category": "Mage Armor",
-    "description": "Defence 269 +91 Health   Class - None",
+    "description": "Defence 269 +91 Health   Class - None +5% Dark Damage Resistance",
     "item_description": "Exalted Conjurers tended to be kinder than their Magus underlings.",
     "item_id": 2977,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 269,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+91 Health +5% Dark Damage Resistance",
+    "wiki_station": "Altar IV"
   },
   {
     "table_index": 2716,
@@ -35393,7 +35563,7 @@
     "flag2": 1,
     "name": "Hero Rift Warrior Tunic",
     "category": "Warrior Armor",
-    "description": "Defence 420 +4% Multi-Strike Chance   Class - None",
+    "description": "Defence 420 +4% Multi Strike Chance   Class - None",
     "item_description": "There were just three Hero Rift Warriors in the days before the Fracture – Grongor the Battle-Starved, Chandler Hothaven, and Fonteyne Chevelle.",
     "item_id": 602,
     "max_stack": 1,
@@ -37053,11 +37223,16 @@
     "flag2": 0,
     "name": "Berserker Breastplate",
     "category": "Warrior Armor",
-    "description": "Defence 104 +4% Critical Strike Chance   Class - None",
+    "description": "Defence 104 +4% Critical Strike Chance   Class - None +3% Earth Damage Resistance",
     "item_description": "When a Berserker is in a rage, nothing snaps them out – except hearing their mom use their full name.",
     "item_id": 463,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 104,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+4% Critical Strike Chance +3% Earth Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 2869,
@@ -37255,11 +37430,16 @@
     "flag2": 0,
     "name": "Helm of the Trickster God",
     "category": "Rogue Armor",
-    "description": "Defence 179 +5% Dark Damage Resistance +10% Movement Speed   Class - None",
+    "description": "Defence 179 +5% Dark Damage Resistance +10% Movement Speed   Class - None +5% Dark Damage Resistance Entangle",
     "item_description": "The Trickster Goddess, Mad Mollie, is said to take many forms, including that of a snake.",
     "item_id": 3021,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 179,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+10% Movement Speed +5% Dark Damage Resistance Entangle",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 2883,
@@ -37589,11 +37769,16 @@
     "flag2": 0,
     "name": "Blackguard Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 70 +12 Health Regeneration +67 Health   Class - None",
+    "description": "Defence 70 +12 Health Regeneration +67 Health   Class - None +4% Spell Damage Resistance",
     "item_description": "In the old days, Savvy Brigands were often leaders of large Rogue's guilds.",
     "item_id": 430,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 70,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+67 Health +12 Health Regeneration +4% Spell Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 2906,
@@ -37792,7 +37977,12 @@
           "qty": 1
         }
       ]
-    }
+    },
+    "armor": 74,
+    "min_level": 29,
+    "class_restriction": "Ranger",
+    "wiki_stats": "Spiritualist",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 2921,
@@ -38624,11 +38814,16 @@
     "flag2": 0,
     "name": "Adept Ghost Bandit Mitts",
     "category": "Rogue Armor",
-    "description": "Defence 81 +28% Stealth Cooldown Reduction +100 Health   Class - None",
+    "description": "Defence 81 +28% Stealth Cooldown Reduction +100 Health   Class - None +5% Dark Damage Resistance",
     "item_description": "An Ornate Deceiver named Bryon successfully impersonated the “Farmer Queen”, Mariel the Mighty, for a week.",
     "item_id": 3026,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 81,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+100 Health +28% Stealth Cooldown Reduction +5% Dark Damage Resistance",
+    "wiki_station": "Rogue Station IV"
   },
   {
     "table_index": 3009,
@@ -41545,11 +41740,16 @@
     "flag2": 0,
     "name": "Master Battlemage Gloves",
     "category": "Mage Armor",
-    "description": "Defence 38 +66 Mana   Class - None",
+    "description": "Defence 38 +66 Mana   Class - None +5% Critical Strike Chance",
     "item_description": "Few had the skill and discipline required to become a Master Battlemage.",
     "item_id": 2908,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 38,
+    "min_level": 14,
+    "class_restriction": "Mage",
+    "wiki_stats": "+66 Mana +5% Critical Strike Chance",
+    "wiki_station": "Bought at Sakidis"
   },
   {
     "table_index": 3303,
@@ -42402,13 +42602,18 @@
     "flag2": 1,
     "name": "Grand Magus Leggings",
     "category": "Mage Armor",
-    "description": "Defence 238 +127 Mana   Class - None",
+    "description": "Defence 238 +127 Mana   Class - None +5% Electro Damage Resistance",
     "item_description": "A Grand Magus held many secrets of the Mage’s lore, both past and present.",
     "item_id": 2289,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Anub'Kraken (Tomb of C'Thiris)",
-    "recipe_id": "0x6C7AC377"
+    "recipe_id": "0x6C7AC377",
+    "armor": 238,
+    "min_level": 30,
+    "class_restriction": "Mage",
+    "wiki_stats": "+127 Mana +5% Electro Damage Resistance",
+    "wiki_station": "Altar IV"
   },
   {
     "table_index": 3361,
@@ -43393,11 +43598,16 @@
     "flag2": 1,
     "name": "Rift Master Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 49 +64 Health Class - None",
+    "description": "Defence 49 +64 Health Class - None +64 Health Encore",
     "item_description": "King Wyreth sent his most loyal fighters into the Rifts to be turned into Hollow Knights.",
     "item_id": 2277,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 49,
+    "min_level": 13,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+64 Health Encore",
+    "wiki_station": "Middle Rift Forge"
   },
   {
     "table_index": 3407,
@@ -44502,11 +44712,16 @@
     "flag2": 1,
     "name": "Champion Rift Ranger Gauntlets",
     "category": "Archer Armor",
-    "description": "Defence 41 +58 Health   Class - None",
+    "description": "Defence 41 +58 Health   Class - None +58 Health Rush",
     "item_description": "The Elvish King, Wyreth Ol’faron, conspired with those from the Hollow Dimension in an attempt to become the Hollow King of Faynore.",
     "item_id": 651,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 41,
+    "min_level": 13,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+58 Health Rush",
+    "wiki_station": "Middle Rift Forge"
   },
   {
     "table_index": 3485,
@@ -44517,7 +44732,7 @@
     "flag2": 1,
     "name": "Legendary Rift Ranger Gauntlets",
     "category": "Archer Armor",
-    "description": "Defence 84 +88 Health Class - None [Rush: Restores 66 Health when inflicting a critical strike]",
+    "description": "Defence 84 +88 Health Class - None [Rush: Restores 66 Health when inflicting a critical strike] +88 Health Rush",
     "item_description": "When the Fracture struck on Elysia most Legendary Rift Rangers were inside the Rifts that preceded it – never to emerge. ",
     "item_id": 2691,
     "max_stack": 1,
@@ -44527,7 +44742,12 @@
       "effect": "Restores 66 Health when inflicting a critical strike",
       "value": 66,
       "game_text": "Restores  Health when inflicting a Critical Strike."
-    }
+    },
+    "armor": 84,
+    "min_level": 23,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+88 Health Rush",
+    "wiki_station": "High Rift Forge"
   },
   {
     "table_index": 3486,
@@ -44542,7 +44762,12 @@
     "item_description": "Adept Tricksters can spot another of their kind with ease, no matter how well-disguised.",
     "item_id": 1669,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 23,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+34 Health",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3487,
@@ -44553,11 +44778,16 @@
     "flag2": 1,
     "name": "Renown Trickster Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 40 +21% Stealth Cooldown Reduction +54 Health +3% Earth Damage Resistance Class - None",
+    "description": "Defence 40 +21% Stealth Cooldown Reduction +54 Health +3% Earth Damage Resistance Class - None +3% Erath Damage Resistance",
     "item_description": "Not all Rogues lurk in alleys – Renowned Tricksters earned much respect on the battlefield.",
     "item_id": 29,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 40,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+54 Health +21% Stealth Cooldown Reduction +3% Erath Damage Resistance",
+    "wiki_station": "Rogue Station II"
   },
   {
     "table_index": 3488,
@@ -44568,11 +44798,16 @@
     "flag2": 1,
     "name": "Beguiler Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 46 +61 Health   Class - None",
+    "description": "Defence 46 +61 Health   Class - None +22% Pounce Cooldown",
     "item_description": "Bran the Beguiler was a politician known for tricking constituents with grand displays of hokery.",
     "item_id": 789,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 46,
+    "min_level": 14,
+    "class_restriction": null,
+    "wiki_stats": "+61 Health +22% Pounce Cooldown",
+    "wiki_station": "Bought from Sakidis"
   },
   {
     "table_index": 3489,
@@ -44601,7 +44836,12 @@
     "item_description": "The “Flashy Deceivers” were a Rogue's Guild that once ruled Angler's Wharf with an iron fist.",
     "item_id": 1984,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 69,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+87 Health +26% Pounce Cooldown +4% Fire Damage Resistance",
+    "wiki_station": "Rogue Station III"
   },
   {
     "table_index": 3491,
@@ -44612,11 +44852,16 @@
     "flag2": 1,
     "name": "Master Beguiler Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 75 +94 Health   Class - None",
+    "description": "Defence 75 +94 Health   Class - None +27% Pounce Cooldown",
     "item_description": "Bran the Beguiler once got a monkey elected sheriff of Mosakola Harbor, but came to regret it.",
     "item_id": 2592,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 75,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+94 Health +27% Pounce Cooldown",
+    "wiki_station": "Bought from Panodis"
   },
   {
     "table_index": 3492,
@@ -44658,11 +44903,16 @@
     "flag2": 1,
     "name": "Rift Runner Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 20 +31 Health   Class - None",
+    "description": "Defence 20 +31 Health   Class - None +31 Health Encore",
     "item_description": "Wyreth Ol’faron thought the Rifts sealed off, but nothing is off limits to the Rogues!",
     "item_id": 1680,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 20,
+    "min_level": 3,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+31 Health Encore",
+    "wiki_station": "Low Rift Forge"
   },
   {
     "table_index": 3495,
@@ -44687,11 +44937,16 @@
     "flag2": 1,
     "name": "Rift Lord Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 78 +97 Health   Class - None",
+    "description": "Defence 78 +97 Health   Class - None +97 Health Encore",
     "item_description": "Once a given Rift matures over time, more and more of the Asmodai's foul minions are able to enter it – each larger and more deadly.",
     "item_id": 245,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 78,
+    "min_level": 23,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+97 Health Encore",
+    "wiki_station": "High Rift Forge"
   },
   {
     "table_index": 3497,
@@ -44721,7 +44976,12 @@
     "item_description": "While most sheriffs don't know how to dust for fingerprints, it pays to be cautious.",
     "item_id": 2575,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 12,
+    "min_level": 2,
+    "class_restriction": null,
+    "wiki_stats": "+21 Health",
+    "wiki_station": "Rogue Station"
   },
   {
     "table_index": 3499,
@@ -44736,7 +44996,12 @@
     "item_description": "The Sneak Slayers were a team of assassins that would infiltrate strongholds at night.",
     "item_id": 2642,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 23,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+34 Health +3% Earth Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3501,
@@ -44751,7 +45016,12 @@
     "item_description": "Wily Sneak Slayers always led infiltrations – both as scouts and squad leaders.",
     "item_id": 2514,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 52,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+67 Health +31% Elemental Damage Over Time +4% Fire Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3502,
@@ -44762,11 +45032,16 @@
     "flag2": 1,
     "name": "Eliminator Gauntlets",
     "category": "Rogue Armor",
-    "description": "Defence 75 +94 Health   Class - None",
+    "description": "Defence 75 +94 Health   Class - None +37% Elemental Damage over time",
     "item_description": "Eliminators were paid handsomely to fight on for a given side – sometimes even more handsomely to stay home.",
     "item_id": 3103,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 75,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+94 Health +37% Elemental Damage over time",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3503,
@@ -44777,11 +45052,16 @@
     "flag2": 1,
     "name": "Elite Eliminator Gauntlets",
     "category": "Rogue Armor",
-    "description": "Defence 81 +100 Health   Class - None",
+    "description": "Defence 81 +100 Health   Class - None +38% Elemental Damage over time",
     "item_description": "Elite Eliminators could slip through the chaos of giant battles like a ghost.",
     "item_id": 373,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 81,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+100 Health +38% Elemental Damage over time",
+    "wiki_station": "Rogue Station IV"
   },
   {
     "table_index": 3504,
@@ -44792,11 +45072,16 @@
     "flag2": 1,
     "name": "King Slayer Gauntlets",
     "category": "Rogue Armor",
-    "description": "Defence 89 +110 Health   Class - None",
+    "description": "Defence 89 +110 Health   Class - None +40% Elemental Damage over time",
     "item_description": "There was only one way an Assassin came by the title of “King Slayer”, and it wasn't beating them at cards.",
     "item_id": 3072,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 89,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+110 Health +40% Elemental Damage over time",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3505,
@@ -44807,13 +45092,18 @@
     "flag2": 1,
     "name": "Gloves of the Unknown Assassin",
     "category": "Rogue Armor",
-    "description": "Defence 95 +41% Damage over Time Duration +117 Health   Class - None",
+    "description": "Defence 95 +41% Damage over Time Duration +117 Health   Class - None +5% Electro Damage Resistance 1Energy Crystal",
     "item_description": "The Unknown Assassin had a LONG career as the most feared Assassin in all of history.",
     "item_id": 2460,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Mummified Maggot (Tomb of C'Thiris)",
-    "recipe_id": "0x64A5D744"
+    "recipe_id": "0x64A5D744",
+    "armor": 95,
+    "min_level": 30,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+117 Health +41% Damage over Time Duration +5% Electro Damage Resistance 1Energy Crystal",
+    "wiki_station": "Rogue Station IV"
   },
   {
     "table_index": 3506,
@@ -44824,11 +45114,16 @@
     "flag2": 1,
     "name": "Miscreant's Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 17 +2% Spell Damage Resistance   Class - None",
+    "description": "Defence 17 +2% Spell Damage Resistance   Class - None +28 Health",
     "item_description": "It is rare, but not unheard of, for a true Scoundrel to become a Portal Knight.",
     "item_id": 663,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 17,
+    "min_level": 4,
+    "class_restriction": null,
+    "wiki_stats": "+2% Spell Damage Resistance +28 Health",
+    "wiki_station": "Bought from Planis"
   },
   {
     "table_index": 3507,
@@ -44839,11 +45134,16 @@
     "flag2": 1,
     "name": "Brigand's Bracers",
     "category": "Rogue Armor",
-    "description": "Defence 31 +34 Health   Class - None",
+    "description": "Defence 31 +34 Health   Class - None +3% Spell Damage Resistance",
     "item_description": "Before the Fracture swallowed Elysia's seas, many Scoundrels banded with pirates.",
     "item_id": 1517,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 31,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+34 Health +3% Spell Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3508,
@@ -44868,11 +45168,16 @@
     "flag2": 1,
     "name": "Varlet Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 93 +16 Health Regeneration +87 Health   Class - None",
+    "description": "Defence 93 +16 Health Regeneration +87 Health   Class - None +4% Spell Damage Resistance",
     "item_description": "The term “Blackguard” was given to the nastiest, toughest kind of Scoundrel.",
     "item_id": 172,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 93,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+87 Health +16 Health Regeneration +4% Spell Damage Resistance",
+    "wiki_station": "Rogue Station III"
   },
   {
     "table_index": 3510,
@@ -44883,11 +45188,16 @@
     "flag2": 1,
     "name": "Brutal Varlet Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 101 +17 Health Regeneration +94 Health   Class - None",
+    "description": "Defence 101 +17 Health Regeneration +94 Health   Class - None +4% Spell Damage Resistance",
     "item_description": "Brutal Blackguards traveled alone – one of them was usually enough to get the job done.",
     "item_id": 1230,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 101,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+94 Health +17 Health Regeneration +4% Spell Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3511,
@@ -44898,11 +45208,16 @@
     "flag2": 1,
     "name": "Gloves of the Wanted Varlet",
     "category": "Rogue Armor",
-    "description": "Defence 121 +20 Health Regeneration +110 Health   Class - None",
+    "description": "Defence 121 +20 Health Regeneration +110 Health   Class - None +5% Spell Damage Resistance",
     "item_description": "The Wanted Blackguard turned against his King for the love of a woman.",
     "item_id": 1575,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 121,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+110 Health +20 Health Regeneration +5% Spell Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3512,
@@ -45017,7 +45332,7 @@
     "flag2": 1,
     "name": "Primal Chief Leather",
     "category": "Druid Armor",
-    "description": "Defence 92 +2% Multi-Strike Chance +3% Earth Damage Resistance Class - None",
+    "description": "Defence 92 +2% Multi Strike Chance +3% Earth Damage Resistance Class - None",
     "item_description": "Primal Chief Acondis warned King Dumar of Aristicos' treachery. Aristicos never forgave the Druids and hunted them mercilessly afterwards.",
     "item_id": 740,
     "max_stack": 1,
@@ -45032,7 +45347,7 @@
     "flag2": 1,
     "name": "Primal Brute Chest Piece",
     "category": "Druid Armor",
-    "description": "Defence 161 +3% Multi-Strike Chance Druid Station II 4x Linen Cloth Class - None",
+    "description": "Defence 161 +3% Multi Strike Chance Druid Station II 4x Linen Cloth Class - None",
     "item_description": "Many Primal Brutes chose to live within packs of animals inside caves or dens, living as the animals did.",
     "item_id": 1356,
     "max_stack": 1,
@@ -45070,7 +45385,7 @@
     "flag2": 1,
     "name": "Bone-Eater Chest Piece",
     "category": "Druid Armor",
-    "description": "Defence 300 +4% Multi-Strike Chance   Class - None",
+    "description": "Defence 300 +4% Multi Strike Chance   Class - None",
     "item_description": "While looked upon as mad by others, Druids revered Bone-Eaters and considered them blessed.",
     "item_id": 1601,
     "max_stack": 1,
@@ -45085,7 +45400,7 @@
     "flag2": 1,
     "name": "Primal Unleashed Chest Piece",
     "category": "Druid Armor",
-    "description": "Defence 323 +5% Multi-Strike Chance   Class - None",
+    "description": "Defence 323 +5% Multi Strike Chance   Class - None",
     "item_description": "Primal Unleashed often changed into animal form, never looking back and never again changing back to their original selves.",
     "item_id": 423,
     "max_stack": 1,
@@ -45115,13 +45430,18 @@
     "flag2": 1,
     "name": "Primal Outcast Cloak",
     "category": "Druid Armor",
-    "description": "Defence 380 +1 Additional Strikes +5% Multi-Strike Chance   Class - None",
+    "description": "Defence 380 +1 Additional Strikes +5% Multi Strike Chance   Class - None +5% Electro Damage Resistance Recipe found in Epic Chest in Tomb of C'Thiris",
     "item_description": "The Champion Ascendant Antripheu was made an outcast, and roamed Elysia, freeing livestock from their owners.",
     "item_id": 1040,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Pyr-Utan (Tomb of C'Thiris; Sand Storm)",
-    "recipe_id": "0x9BF7EF08"
+    "recipe_id": "0x9BF7EF08",
+    "armor": 380,
+    "min_level": 30,
+    "class_restriction": "Druid",
+    "wiki_stats": "+5% Multi Strike Chance +1 Additional Strikes +5% Electro Damage Resistance Recipe found in Epic Chest in Tomb of C'Thiris",
+    "wiki_station": "Druid Station IV"
   },
   {
     "table_index": 3524,
@@ -45132,11 +45452,16 @@
     "flag2": 1,
     "name": "Warbeast Handler Jerkin",
     "category": "Druid Armor",
-    "description": "Defence 35 12% Leech +10% Leech Chance   Class - None",
+    "description": "Defence 35 12% Leech +10% Leech Chance   Class - None +10% Leech Chance 12% Leech +2% Spell Damage Resistance",
     "item_description": "Warbeast Handlers taught their beasts to save themselves first, their riders second.",
     "item_id": 2776,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 35,
+    "min_level": 4,
+    "class_restriction": "Druid",
+    "wiki_stats": "+10% Leech Chance 12% Leech +2% Spell Damage Resistance",
+    "wiki_station": "Buy at Planis in Isle of Toblis"
   },
   {
     "table_index": 3525,
@@ -45162,11 +45487,16 @@
     "flag2": 1,
     "name": "Warden Protector Tunic",
     "category": "Druid Armor",
-    "description": "Defence 280 +18% Leech +15% Leech Chance   Class - None",
+    "description": "Defence 280 +18% Leech +15% Leech Chance   Class - None +4% Spell Damage Resistance",
     "item_description": "Warden Protectors were there when good King Ranaldus fell. They refused to interfere. They were there to protect the forest only.",
     "item_id": 357,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 280,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+15% Leech Chance +18% Leech +4% Spell Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3527,
@@ -45177,11 +45507,16 @@
     "flag2": 1,
     "name": "Warden Shepherd Tunic",
     "category": "Druid Armor",
-    "description": "Defence 373 +21% Leech +17% Leech Chance   Class - None",
+    "description": "Defence 373 +21% Leech +17% Leech Chance   Class - None +4% Spell Damage Resistance",
     "item_description": "Most Warden Shepherds did not seek or want to be leaders, but were looked up to by Warden Scouts and Protectors for their wisdom.",
     "item_id": 143,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 373,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+17% Leech Chance +21% Leech +4% Spell Damage Resistance",
+    "wiki_station": "Druid Station III"
   },
   {
     "table_index": 3528,
@@ -45265,11 +45600,16 @@
     "flag2": 1,
     "name": "Shaman Peacekeeper Tunic",
     "category": "Druid Armor",
-    "description": "Defence 161 +4% Critical Strike Damage +5% Critical Strike Chance   Class - None",
+    "description": "Defence 161 +4% Critical Strike Damage +5% Critical Strike Chance   Class - None +3% Earth Damage Resistance",
     "item_description": "Baronetess Rosefia's army mocked the Shaman Peacekeepers – they learned too late what a mistake this was.",
     "item_id": 1395,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 161,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+5% Critical Strike Chance +4% Critical Strike Damage +3% Earth Damage Resistance",
+    "wiki_station": "Druid Station II"
   },
   {
     "table_index": 3535,
@@ -45309,11 +45649,16 @@
     "flag2": 1,
     "name": "Shaman Vigilant Tunic",
     "category": "Druid Armor",
-    "description": "Defence 276 +4% Critical Strike Damage +6% Critical Strike Chance   Class - None",
+    "description": "Defence 276 +4% Critical Strike Damage +6% Critical Strike Chance   Class - None +4% Fire Damage Resistance",
     "item_description": "Shaman Vigilants learned nearly all of Elysia's history from ancient Emerald Trees that still stand, but that knowledge was lost after the Fracture.",
     "item_id": 751,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 276,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+6% Critical Strike Chance +4% Critical Strike Damage +4% Fire Damage Resistance",
+    "wiki_station": "Druid Station III"
   },
   {
     "table_index": 3538,
@@ -45475,7 +45820,7 @@
     "flag2": 1,
     "name": "Adept Trickster Jacket",
     "category": "Rogue Armor",
-    "description": "Defence 92 +2% Multi-Strike Chance Found in Small Chest  Class - None Level - 6",
+    "description": "Defence 92 +2% Multi Strike Chance Found in Small Chest  Class - None Level - 6",
     "item_description": "Has LOTS of pockets. Even some of the pockets have pockets.",
     "item_id": 527,
     "max_stack": 1,
@@ -45494,7 +45839,12 @@
     "item_description": "A group of ten Renowned Tricksters once held a stronghold against 50 Hollow Knights.",
     "item_id": 1241,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 161,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+5% Critical Strike Chance +4% Critical Strike Damage +3% Earth Damage Resistance",
+    "wiki_station": "Rogue Station II"
   },
   {
     "table_index": 3549,
@@ -45539,7 +45889,12 @@
     "item_description": "The Flashy Deceivers of old originally got their name from the cool outfits they wore.",
     "item_id": 194,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 276,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+6% Critical Strike Chance +4% Critical Strike Damage +4% Fire Damage Resistance",
+    "wiki_station": "Rogue Station III"
   },
   {
     "table_index": 3552,
@@ -45565,11 +45920,16 @@
     "flag2": 1,
     "name": "Adept Ghost Bandit Gambeson",
     "category": "Rogue Armor",
-    "description": "Defence 323 +5% Critical Strike Damage +7% Critical strike Chance   Class - None",
+    "description": "Defence 323 +5% Critical Strike Damage +7% Critical strike Chance   Class - None +5% Dark Damage Resistance",
     "item_description": "Ornate Deceivers sometimes disguised themselves as normal soldiers to fool the enemy.",
     "item_id": 2556,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 323,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+7% Critical strike Chance +5% Critical Strike Damage +5% Dark Damage Resistance",
+    "wiki_station": "Rogue Station III"
   },
   {
     "table_index": 3554,
@@ -45580,11 +45940,16 @@
     "flag2": 1,
     "name": "Chestplate of the Trickster God",
     "category": "Rogue Armor",
-    "description": "Defence 357 +5% Critical Strike Damage +8% Critical Strike Chance   Class - None",
+    "description": "Defence 357 +5% Critical Strike Damage +8% Critical Strike Chance   Class - None +5% Dark Damage Resistance",
     "item_description": "Tricksters lit hundreds of candles before a battle, in hopes the Trickster Goddess would see them from up above.",
     "item_id": 2243,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 357,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+8% Critical Strike Chance +5% Critical Strike Damage +5% Dark Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3555,
@@ -45678,11 +46043,16 @@
     "flag2": 1,
     "name": "Sneak Slayer Jerkin",
     "category": "Rogue Armor",
-    "description": "Defence 92 +2% Multi-Strike Chance +3% Earth Damage Resistance Class - None",
+    "description": "Defence 92 +2% Multi Strike Chance +3% Earth Damage Resistance Class - None",
     "item_description": "Sneak Slayers struck en masse. If an enemy stopped one, three others would strike.",
     "item_id": 2349,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 92,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+2% Multi Strike Chance +3% Earth Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3561,
@@ -45693,7 +46063,7 @@
     "flag2": 1,
     "name": "Expert Assassin Tunic",
     "category": "Rogue Armor",
-    "description": "Defence 161 +3% Multi-Strike Chance Rogue Station II 4xLinen Cloth Class - None",
+    "description": "Defence 161 +3% Multi Strike Chance Rogue Station II 4xLinen Cloth Class - None",
     "item_description": "A true Expert Assassin keeps no badges or trophies to commemorate their er… “successes”.",
     "item_id": 1751,
     "max_stack": 1,
@@ -45708,11 +46078,16 @@
     "flag2": 1,
     "name": "Wily Sneak Slayer Jerkin",
     "category": "Rogue Armor",
-    "description": "Defence 207 +1 Additional Strikes +3% Multi-Strike Chance +4% Fire Damage Resistance Class - None",
+    "description": "Defence 207 +1 Additional Strikes +3% Multi Strike Chance +4% Fire Damage Resistance Class - None",
     "item_description": "Wily Sneak Slayers came within inches of stopping Xalvador before he transformed into  the Hollow King.",
     "item_id": 528,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 207,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+3% Multi Strike Chance +1 Additional Strikes +4% Fire Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3563,
@@ -45723,7 +46098,7 @@
     "flag2": 1,
     "name": "Eliminator Jerkin",
     "category": "Rogue Armor",
-    "description": "Defence 300 +4% Multi-Strike Chance   Class - None",
+    "description": "Defence 300 +4% Multi Strike Chance   Class - None",
     "item_description": "An Eliminator's specialty was finding and engaging a single target amongst the chaos of war.",
     "item_id": 2355,
     "max_stack": 1,
@@ -45738,7 +46113,7 @@
     "flag2": 1,
     "name": "Elite Eliminator Jerkin",
     "category": "Rogue Armor",
-    "description": "Defence 323 +5% Multi-Strike Chance   Class - None",
+    "description": "Defence 323 +5% Multi Strike Chance +1 Additional Strikes Class - None",
     "item_description": "Elite Eliminators often disrupted the course of entire battles by being able to slip past a  general's guards.",
     "item_id": 2002,
     "max_stack": 1,
@@ -45753,7 +46128,7 @@
     "flag2": 1,
     "name": "King Slayer Mail",
     "category": "Rogue Armor",
-    "description": "Defence 357 +5% Multi-Strike Chance   Class - None",
+    "description": "Defence 357 +5% Multi Strike Chance +1 Additional Strikes Class - None",
     "item_description": "The Ballad of Tavia the King Slayer was popular everywhere – except with people who liked kings.",
     "item_id": 622,
     "max_stack": 1,
@@ -45768,13 +46143,18 @@
     "flag2": 1,
     "name": "Mail of the Unknown Assassin",
     "category": "Rogue Armor",
-    "description": "Defence 380 +1 Additional Strikes +5% Multi-Strike Chance   Class - None",
+    "description": "Defence 380 +1 Additional Strikes +5% Multi Strike Chance   Class - None +5% Electro Damage Resistance",
     "item_description": "The wildest rumor about the Unknown Assassin was that it was secretly Archmage Xalvador himself.",
     "item_id": 1442,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Pyr-Utan (Tomb of C'Thiris; Sand Storm)",
-    "recipe_id": "0x0BBD49B8"
+    "recipe_id": "0x0BBD49B8",
+    "armor": 380,
+    "min_level": 30,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+5% Multi Strike Chance +1 Additional Strikes +5% Electro Damage Resistance",
+    "wiki_station": "Rogue Station IV"
   },
   {
     "table_index": 3567,
@@ -45785,11 +46165,16 @@
     "flag2": 1,
     "name": "Shadow Scout Leggings",
     "category": "Archer Armor",
-    "description": "Defence 75 +3% Melee Damage Resistance   Class - None",
+    "description": "Defence 75 +3% Melee Damage Resistance   Class - None +1 Double Jump",
     "item_description": "In days of old, a Shadow Scout’s loyalty was easily bought.",
     "item_id": 3143,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 75,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+3% Melee Damage Resistance +1 Double Jump",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3568,
@@ -45856,11 +46241,16 @@
     "flag2": 1,
     "name": "Brutal Varlet Chestplate",
     "category": "Rogue Armor",
-    "description": "Defence 404 +22% Leech +18% Leech Chance   Class - None",
+    "description": "Defence 404 +22% Leech +18% Leech Chance   Class - None +4% Spell Damage Resistance",
     "item_description": "A handful of Brutal Blackguards once broke into the Library of the Gods to steal books on pillow-making.",
     "item_id": 33,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 404,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+18% Leech Chance +22% Leech +4% Spell Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3572,
@@ -45871,11 +46261,16 @@
     "flag2": 1,
     "name": "Chestplate of the Wanted Varlet",
     "category": "Rogue Armor",
-    "description": "Defence 482 +25% Leech +20% Leech Chance   Class - None",
+    "description": "Defence 482 +25% Leech +20% Leech Chance   Class - None +5% Spell Damage Resistance",
     "item_description": "After betraying his King for true love, the Wanted Blackguard discovered his sweetheart was an Assassin!",
     "item_id": 2354,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 482,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+20% Leech Chance +25% Leech +5% Spell Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3573,
@@ -45886,7 +46281,7 @@
     "flag2": 1,
     "name": "Rift Warrior Tunic",
     "category": "Warrior Armor",
-    "description": "Defence 91 +2% Multi-Strike Chance   Class - None",
+    "description": "Defence 91 +2% Multi Strike Chance   Class - None",
     "item_description": "The first to be sent into the Rifts that appeared on Elysia before the Fracture became known as Rift Warriors.",
     "item_id": 1121,
     "max_stack": 1,
@@ -46227,11 +46622,16 @@
     "flag2": 1,
     "name": "Primal Chief Fang Cap",
     "category": "Druid Armor",
-    "description": "Defence 46 +3% Earth Damage Resistance +13% Backstab Class - None",
+    "description": "Defence 46 +3% Earth Damage Resistance +13% Backstab Class - None +3% Earth Damage Resistance Many Faced",
     "item_description": "Edothoss is regarded as the greatest Primal Chief in Druid history, thanks to his uniting of the many quarreling Druid Clans of Elysia.",
     "item_id": 632,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 46,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+13% Backstab +3% Earth Damage Resistance Many Faced",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3596,
@@ -46257,11 +46657,16 @@
     "flag2": 1,
     "name": "Primal Fury Headdress",
     "category": "Druid Armor",
-    "description": "Defence 104 +4% Fire Damage Resistance +18% Backstab   Class - None",
+    "description": "Defence 104 +4% Fire Damage Resistance +18% Backstab   Class - None +4% Fire Damage Resistance Knockback",
     "item_description": "“The freedom to roam, to fight, to howl, to hunt, to feed, to play – this is all that I need. This is life.” – Unknown Primal Fury",
     "item_id": 1980,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 104,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+18% Backstab +4% Fire Damage Resistance Knockback",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3598,
@@ -46374,11 +46779,16 @@
     "flag2": 1,
     "name": "Elite Rift Mage Gauntlets",
     "category": "Mage Armor",
-    "description": "Defence 41 +14% Leech Chance +58 Health   Class - None",
+    "description": "Defence 41 +14% Leech Chance +58 Health   Class - None +18% Leech",
     "item_description": "There were four Elite Rift Mages, but after the Fracture only one remained –  Gweedle Garrons.",
     "item_id": 3130,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 41,
+    "min_level": 13,
+    "class_restriction": "Mage",
+    "wiki_stats": "+58 Health +14% Leech Chance +18% Leech",
+    "wiki_station": "Middle Rift Forge"
   },
   {
     "table_index": 3606,
@@ -46389,11 +46799,16 @@
     "flag2": 1,
     "name": "High Warden Hood",
     "category": "Druid Armor",
-    "description": "Defence 202 +4% Spell Damage Resistance   Class - None",
+    "description": "Defence 202 +4% Spell Damage Resistance   Class - None +4% Spell Damage Resistance Brewery",
     "item_description": "It is rumored that the first Swaying Blossoms were Druids of high standing whose experiments with dark magic went awry.\n",
     "item_id": 214,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 202,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+4% Spell Damage Resistance Brewery",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3607,
@@ -46496,11 +46911,16 @@
     "flag2": 1,
     "name": "Shaman Peacekeeper Headpiece",
     "category": "Druid Armor",
-    "description": "Defence 81 +3% Earth Damage Resistance +5% Movement Speed   Class - None",
+    "description": "Defence 81 +3% Earth Damage Resistance +5% Movement Speed   Class - None +3% Earth Damage Resistance Entangle",
     "item_description": "A mere trio of Shaman Peacekeepers tore apart Paul the Plunderer's fleet of pirate ships, having shapeshifted into bears.",
     "item_id": 248,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 81,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+5% Movement Speed +3% Earth Damage Resistance Entangle",
+    "wiki_station": "Druid Station II"
   },
   {
     "table_index": 3613,
@@ -46570,11 +46990,16 @@
     "flag2": 1,
     "name": "Shaman Dragon Soul Headpiece",
     "category": "Druid Armor",
-    "description": "Defence 161 +5% Dark Damage Resistance +9% Movement Speed   Class - None",
+    "description": "Defence 161 +5% Dark Damage Resistance +9% Movement Speed   Class - None +5% Dark Damage Resistance Entangle",
     "item_description": "The Dragon Soul Druids of ancient times were counted on to act as diplomats between Dragons and encroaching civilizations.",
     "item_id": 2072,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 161,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+9% Movement Speed +5% Dark Damage Resistance Entangle",
+    "wiki_station": "Druid Station IV"
   },
   {
     "table_index": 3618,
@@ -46585,11 +47010,16 @@
     "flag2": 1,
     "name": "Helm of the Shapeshifter Ascendant",
     "category": "Druid Armor",
-    "description": "Defence 179 +5% Dark Damage Resistance +10% Movement Speed   Class - None",
+    "description": "Defence 179 +5% Dark Damage Resistance +10% Movement Speed   Class - None +5% Dark Damage Resistance Entangle",
     "item_description": "Shapeshifter Ascendants competed for the honor in elaborate Shapeshifting contests, judged by hundreds of other Druids.",
     "item_id": 1376,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 179,
+    "min_level": 29,
+    "class_restriction": "Druid",
+    "wiki_stats": "+10% Movement Speed +5% Dark Damage Resistance Entangle",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3619,
@@ -46749,7 +47179,7 @@
     "flag2": 1,
     "name": "Ghost Bandit Cowl",
     "category": "Rogue Armor",
-    "description": "Defence 138 +4% Fire Damage resistance +8% Movement Speed [Cold Hearted: 21% Chance to reset Pounce Cooldown after defeating an enemy.] Class - None",
+    "description": "Defence 138 +4% Fire Damage resistance +8% Movement Speed [Cold Hearted: 21% Chance to reset Pounce Cooldown after defeating an enemy.] Class - None +4% Fire Damage resistance Cold Hearted",
     "item_description": "A typical Flashy Deceiver had ten or eleven outfits to choose from when going raiding.",
     "item_id": 117,
     "max_stack": 1,
@@ -46759,7 +47189,12 @@
       "effect": "21% Chance to reset Pounce Cooldown after defeating an enemy.",
       "chance_percent": 21,
       "game_text": "% Chance to reset Pounce Cooldown after defeating an enemy."
-    }
+    },
+    "armor": 138,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+8% Movement Speed +4% Fire Damage resistance Cold Hearted",
+    "wiki_station": "Rogue Station III"
   },
   {
     "table_index": 3630,
@@ -46847,7 +47282,12 @@
     "item_description": "“First to march! First to fight! Last to die!” – the Ceaseless Fighters",
     "item_id": 2521,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 58,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+10% Dodge Chance +4% Fire Damage Resistance",
+    "wiki_station": "Archer Station III"
   },
   {
     "table_index": 3635,
@@ -46912,11 +47352,16 @@
     "flag2": 1,
     "name": "Sneak Slayer Mask",
     "category": "Rogue Armor",
-    "description": "Defence 46 +3% Earth Damage Resistance +13% Backstab   Class - None",
+    "description": "Defence 46 +3% Earth Damage Resistance +13% Backstab   Class - None +3% Earth Damage Resistance Everfade",
     "item_description": "Sneak Slayers had secret identities, often pretending to be a baker or a farmer.",
     "item_id": 292,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 46,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+13% Backstab +3% Earth Damage Resistance Everfade",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3639,
@@ -46941,11 +47386,16 @@
     "flag2": 1,
     "name": "Ceaseless Fighter Leggings",
     "category": "Archer Armor",
-    "description": "Defence 173 +1 Double Jump +8% Movement Speed +4% Fire Damage Resistance Class - None",
+    "description": "Defence 173 +1 Double Jump +8% Movement Speed +4% Fire Damage Resistance Class - None +4% Fire Damage resistance",
     "item_description": "Ceaseless Fighters often slept for days on end after a fierce battle.",
     "item_id": 839,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 173,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+8% Movement Speed +1 Double Jump +4% Fire Damage resistance",
+    "wiki_station": "Archer Station III"
   },
   {
     "table_index": 3641,
@@ -47000,13 +47450,18 @@
     "flag2": 1,
     "name": "Helm of the Unknown Assassin",
     "category": "Rogue Armor",
-    "description": "Defence 190 +5% Electro Damage Resistance +26% Backstab Class - None",
+    "description": "Defence 190 +5% Electro Damage Resistance +26% Backstab Class - None +5% Electro Damage Resistance Evasionist",
     "item_description": "Who was the Unknown Assassin? Some think there were many – the helm handed down to each in turn.",
     "item_id": 1626,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Ancient Mummy; Mummy (Tomb of C'Thiris)",
-    "recipe_id": "0x390AC645"
+    "recipe_id": "0x390AC645",
+    "armor": 190,
+    "min_level": 30,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+26% Backstab +5% Electro Damage Resistance Evasionist",
+    "wiki_station": "Rogue Station IV"
   },
   {
     "table_index": 3645,
@@ -47017,11 +47472,16 @@
     "flag2": 1,
     "name": "Miscreant's Helm",
     "category": "Rogue Armor",
-    "description": "Defence 35 +2% Spell Damage Resistance Class - None",
+    "description": "Defence 35 +2% Spell Damage Resistance Class - None +2% Spell Damage Resistance Boiling Blood",
     "item_description": "A busy Miscreant's helm has more than a few dents from maces.",
     "item_id": 702,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 35,
+    "min_level": 4,
+    "class_restriction": null,
+    "wiki_stats": "+2% Spell Damage Resistance Boiling Blood",
+    "wiki_station": "Bought from Planis"
   },
   {
     "table_index": 3646,
@@ -47047,11 +47507,16 @@
     "flag2": 1,
     "name": "Blackguard Mask",
     "category": "Rogue Armor",
-    "description": "Defence 140 +4% Spell Damage Resistance Class - None",
+    "description": "Defence 140 +4% Spell Damage Resistance Class - None +4% Spell Damage Resistance Gold Rush",
     "item_description": "Savvy Brigands were often masters of disguise, which made for fun All Hallow's Eves. ",
     "item_id": 522,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 140,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+4% Spell Damage Resistance Gold Rush",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3648,
@@ -47062,11 +47527,16 @@
     "flag2": 1,
     "name": "Varlet Helm",
     "category": "Rogue Armor",
-    "description": "Defence 187 +4% Spell Damage Resistance Class - None",
+    "description": "Defence 187 +4% Spell Damage Resistance Class - None +4% Spell Damage Resistance Manaddict",
     "item_description": "In days past, Blackguards acted as sort of “internal investigators” within Rogue's Guilds.",
     "item_id": 2103,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 187,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+4% Spell Damage Resistance Manaddict",
+    "wiki_station": "Rogue Station III"
   },
   {
     "table_index": 1817,
@@ -47077,11 +47547,16 @@
     "flag2": 1,
     "name": "Varlet Chestplate",
     "category": "Rogue Armor",
-    "description": "Defence 373 +21% Lech +17% leech Chance Class - None",
+    "description": "Defence 373 +21% Lech +17% leech Chance Class - None +17% Leech Chance +21% Leech +4% Spell Damage Resistance",
     "item_description": "The Blackguards of old traveled to different Rogue's Guilds where protection was needed.",
     "item_id": 2898,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 373,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+17% Leech Chance +21% Leech +4% Spell Damage Resistance",
+    "wiki_station": "Rogue Station III"
   },
   {
     "table_index": 3649,
@@ -47092,7 +47567,7 @@
     "flag2": 1,
     "name": "Brutal Varlet Helm",
     "category": "Rogue Armor",
-    "description": "Defence 202 +4% Spell Damage Resistance [Cold Hearted: 22% Chance to reset Pounce Cooldown after defeating an enemy.] Class - None",
+    "description": "Defence 202 +4% Spell Damage Resistance [Cold Hearted: 22% Chance to reset Pounce Cooldown after defeating an enemy.] Class - None +4% Spell Damage Resistance Cold Hearted",
     "item_description": "Brutal Blackguards fought well at the Battle of Brackenburg but it was not enough to save poor King Dumar.",
     "item_id": 59,
     "max_stack": 1,
@@ -47102,7 +47577,12 @@
       "effect": "22% Chance to reset Pounce Cooldown after defeating an enemy.",
       "chance_percent": 22,
       "game_text": "% Chance to reset Pounce Cooldown after defeating an enemy."
-    }
+    },
+    "armor": 202,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+4% Spell Damage Resistance Cold Hearted",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3650,
@@ -47113,11 +47593,16 @@
     "flag2": 1,
     "name": "Helm of the Wanted Varlet",
     "category": "Rogue Armor",
-    "description": "Defence 241 +5% Spell Damage Resistance Class - None",
+    "description": "Defence 241 +5% Spell Damage Resistance Class - None +5% Spell Damage Resistance Rush",
     "item_description": "The Wanted Blackguard fled with his betrothed and was never seen again. They left a downed King in their wake.",
     "item_id": 10,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 241,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+5% Spell Damage Resistance Rush",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3651,
@@ -47379,13 +47864,18 @@
     "flag2": 1,
     "name": "Primal Outcast Hood",
     "category": "Druid Armor",
-    "description": "Defence 190 +5% Electro Damage Resistance +26% Backstab   Class - None",
+    "description": "Defence 190 +5% Electro Damage Resistance +26% Backstab   Class - None +5% Electro Damage Resistance Spiritualist Recipe found in Epic Chest in Tomb of C'Thiris",
     "item_description": "Dubbed a “criminal” by royalty and landowners, former Champion Ascendant Antripheu destroyed dams and wood mills.",
     "item_id": 900,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Ancient Mummy; Mummy (Tomb of C'Thiris)",
-    "recipe_id": "0xCE714BDA"
+    "recipe_id": "0xCE714BDA",
+    "armor": 190,
+    "min_level": 3,
+    "class_restriction": "Druid",
+    "wiki_stats": "+26% Backstab +5% Electro Damage Resistance Spiritualist Recipe found in Epic Chest in Tomb of C'Thiris",
+    "wiki_station": "Druid Station IV"
   },
   {
     "table_index": 3666,
@@ -47564,11 +48054,16 @@
     "flag2": 1,
     "name": "Gauntlets of the Trickster God",
     "category": "Rogue Armor",
-    "description": "Defence 89 +30% Pounce Cooldown +110 Health   Class - None",
+    "description": "Defence 89 +30% Pounce Cooldown +110 Health   Class - None +5% Dark Damage Resistance",
     "item_description": "Legend has it the Trickster Goddess, Mad Mollie, stole magic from other deities and sold it to the Builders.",
     "item_id": 2875,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 89,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+110 Health +30% Pounce Cooldown +5% Dark Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3679,
@@ -47594,11 +48089,16 @@
     "flag2": 1,
     "name": "Rift Mage Greaves",
     "category": "Mage Armor",
-    "description": "Defence 50 -25% Gravity +34 Health   Class - None",
+    "description": "Defence 50 -25% Gravity +34 Health   Class - None +34 Health -25% Gravity -25% Falling Damage",
     "item_description": "Rift Mages were the first to discover how Rift Crystals and Rift Souls could be used to craft powerful armor and weapons.",
     "item_id": 552,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 50,
+    "min_level": 3,
+    "class_restriction": "Mage",
+    "wiki_stats": "+34 Health -25% Gravity -25% Falling Damage",
+    "wiki_station": "Low Rift Forge"
   },
   {
     "table_index": 3681,
@@ -47609,11 +48109,16 @@
     "flag2": 1,
     "name": "Elite Rift Mage Greaves",
     "category": "Mage Armor",
-    "description": "Defence 122 -25% Gravity +70 Health   Class - None",
+    "description": "Defence 122 -25% Gravity +70 Health   Class - None +70 Health -25% Gravity -25% Falling Damage",
     "item_description": "“We learned much from the Rifts… but who – or what – learned from watching us?” – Archmage Meera",
     "item_id": 1832,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 122,
+    "min_level": 13,
+    "class_restriction": "Mage",
+    "wiki_stats": "+70 Health -25% Gravity -25% Falling Damage",
+    "wiki_station": "Middle Rift Forge"
   },
   {
     "table_index": 3682,
@@ -47624,11 +48129,16 @@
     "flag2": 1,
     "name": "Grand Rift Magi Greaves",
     "category": "Mage Armor",
-    "description": "Defence 194 -25% Gravity +106 Health   Class - None",
+    "description": "Defence 194 -25% Gravity +106 Health   Class - None +106 Health -25% Gravity -25% Falling Damage",
     "item_description": "The Asmodai first chose Grand Rift Magi Aristicos to be their Hollow King, but he was captured before he could be transformed.",
     "item_id": 298,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 194,
+    "min_level": 23,
+    "class_restriction": "Mage",
+    "wiki_stats": "+106 Health -25% Gravity -25% Falling Damage",
+    "wiki_station": "High Rift Forge"
   },
   {
     "table_index": 3683,
@@ -47639,11 +48149,16 @@
     "flag2": 1,
     "name": "Rift Ranger Boots",
     "category": "Archer Armor",
-    "description": "Defence 50 +3% Dodge Chance +34 Health   Class - None",
+    "description": "Defence 50 +3% Dodge Chance +34 Health   Class - None +1 Jump Height Bonus",
     "item_description": "Rift Rangers would lead the charge against the forces of the Hollow King after the Fracture, so battle-hardened were they.",
     "item_id": 1284,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 50,
+    "min_level": 3,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+34 Health +3% Dodge Chance +1 Jump Height Bonus",
+    "wiki_station": "Low Rift Forge"
   },
   {
     "table_index": 3684,
@@ -47668,11 +48183,16 @@
     "flag2": 1,
     "name": "Legendary Rift Ranger Boots",
     "category": "Archer Armor",
-    "description": "Defence 253 +7% Dodge Chance +106 Health   Class - None",
+    "description": "Defence 253 +7% Dodge Chance +106 Health   Class - None +1 Jump Height Bonus",
     "item_description": " Rifts appeared on Elysia before the Fracture – it's how the Asmodai were able to communicate with the Hollow King",
     "item_id": 2959,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 253,
+    "min_level": 23,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+106 Health +7% Dodge Chance +1 Jump Height Bonus",
+    "wiki_station": "High Rift Forge"
   },
   {
     "table_index": 3686,
@@ -47687,7 +48207,12 @@
     "item_description": "It was a Trickster who talked the Witches Three into letting him out of their soup cauldron.",
     "item_id": 1140,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 69,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+34% Ambush Damage",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3687,
@@ -47698,11 +48223,16 @@
     "flag2": 1,
     "name": "Renown Trickster Jodhpurs",
     "category": "Rogue Armor",
-    "description": "Defence 121 +3% Earth Damage Resistance +9% Weaken Enemy Chance   Class - None",
+    "description": "Defence 121 +3% Earth Damage Resistance +9% Weaken Enemy Chance   Class - None +3% Earth Damage Resistance Golden Fist",
     "item_description": "Renowned Trickster pantaloons are comfortable, stretchy, and flatter their quads. ",
     "item_id": 2545,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 121,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+9% Weaken Enemy Chance +3% Earth Damage Resistance Golden Fist",
+    "wiki_station": "Rogue Station II"
   },
   {
     "table_index": 3688,
@@ -47713,7 +48243,7 @@
     "flag2": 1,
     "name": "Beguiler Leg Braces",
     "category": "Rogue Armor",
-    "description": "Defence 138 +10% Weaken Enemy Chance [Cold Hearted: 17% Chance to reset Pounce Cooldown after defeating an enemy.] Class - None",
+    "description": "Defence 138 +10% Weaken Enemy Chance [Cold Hearted: 17% Chance to reset Pounce Cooldown after defeating an enemy.] Class - None +10% Weaken Enemy Chance Cold Hearted",
     "item_description": "Bran the Beguiler once won an election by convincing people to let ducks vote.",
     "item_id": 2783,
     "max_stack": 1,
@@ -47723,7 +48253,12 @@
       "effect": "17% Chance to reset Pounce Cooldown after defeating an enemy.",
       "chance_percent": 17,
       "game_text": "% Chance to reset Pounce Cooldown after defeating an enemy."
-    }
+    },
+    "armor": 138,
+    "min_level": 14,
+    "class_restriction": null,
+    "wiki_stats": "+10% Weaken Enemy Chance Cold Hearted",
+    "wiki_station": "Bought from Sakidis"
   },
   {
     "table_index": 3689,
@@ -47734,7 +48269,7 @@
     "flag2": 1,
     "name": "Illustrious Trickster Jodhpurs",
     "category": "Rogue Armor",
-    "description": "Defence 156 +11% Weaken Enemy Chance [Cold Hearted: 18% Chance to reset Pounce Cooldown after defeating an enemy.] Class - None",
+    "description": "Defence 156 +11% Weaken Enemy Chance [Cold Hearted: 18% Chance to reset Pounce Cooldown after defeating an enemy.] Class - None +11% Weaken Enemy Chance Cold Hearted",
     "item_description": "Illustrious Tricksters liked to look the part. They wore some wild outfits back in the day.",
     "item_id": 1371,
     "max_stack": 1,
@@ -47744,7 +48279,12 @@
       "effect": "18% Chance to reset Pounce Cooldown after defeating an enemy.",
       "chance_percent": 18,
       "game_text": "% Chance to reset Pounce Cooldown after defeating an enemy."
-    }
+    },
+    "armor": 156,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+11% Weaken Enemy Chance Cold Hearted",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3690,
@@ -47755,11 +48295,16 @@
     "flag2": 1,
     "name": "Ghost Bandit Leg Braces",
     "category": "Rogue Armor",
-    "description": "Defence 207 +4% Fire damage Resistance +13% Weaken Enemy Chance   Class - None",
+    "description": "Defence 207 +4% Fire damage Resistance +13% Weaken Enemy Chance   Class - None +4% Fire damage Resistance Dark Signal",
     "item_description": "For the Tricksters of old, it was all in the footwork. That's why they did so many leg exercises.",
     "item_id": 725,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 207,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+13% Weaken Enemy Chance +4% Fire damage Resistance Dark Signal",
+    "wiki_station": "Rogue Station III"
   },
   {
     "table_index": 3691,
@@ -47770,11 +48315,16 @@
     "flag2": 1,
     "name": "Master Beguiler Leg Braces",
     "category": "Rogue Armor",
-    "description": "Defence 225 +13% Weaken Enemy Chance   Class - None",
+    "description": "Defence 225 +13% Weaken Enemy Chance   Class - None +13% Weaken Enemy Chance Dark Signal",
     "item_description": "With help from Rogues on Faynore, Bran the Beguiler once made the moon “disappear” until paid to “return it”.",
     "item_id": 2376,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 225,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+13% Weaken Enemy Chance Dark Signal",
+    "wiki_station": "Bought from Panodis"
   },
   {
     "table_index": 3692,
@@ -47785,11 +48335,16 @@
     "flag2": 1,
     "name": "Adept Ghost Bandit Leg Braces",
     "category": "Rogue Armor",
-    "description": "Defence 242 +1 Jump Height Bonus +14% Weaken Enemy Chance   Class - None",
+    "description": "Defence 242 +1 Jump Height Bonus +14% Weaken Enemy Chance   Class - None +5% Dark Damage Resistance",
     "item_description": "It was said that to fight an Ornate Deceiver was like fighting your shadow at night.",
     "item_id": 2360,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 242,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+14% Weaken Enemy Chance +1 Jump Height Bonus +5% Dark Damage Resistance",
+    "wiki_station": "Rogue Station IV"
   },
   {
     "table_index": 3693,
@@ -47800,11 +48355,16 @@
     "flag2": 1,
     "name": "Leg Braces of the Trickster God",
     "category": "Rogue Armor",
-    "description": "Defence 268 +1 Jump Height Bonus +15% Weaken enemy Chance   Class - None",
+    "description": "Defence 268 +1 Jump Height Bonus +15% Weaken enemy Chance   Class - None +5% Dark Damage Resistance",
     "item_description": "Mad Mollie the Trickster Goddess is fickle, often ignoring prayers or intervening without being asked.",
     "item_id": 103,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 268,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+15% Weaken enemy Chance +1 Jump Height Bonus +5% Dark Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3695,
@@ -47815,11 +48375,16 @@
     "flag2": 1,
     "name": "Rift Master Breeches",
     "category": "Rogue Armor",
-    "description": "Defence 147 +64 Health   Class - None",
+    "description": "Defence 147 +64 Health   Class - None +1 Double Jump",
     "item_description": "Who created the forges found in the Rifts? Some say it was the Builders.",
     "item_id": 1851,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 147,
+    "min_level": 13,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+64 Health +1 Double Jump",
+    "wiki_station": "Middle Rift Forge"
   },
   {
     "table_index": 3696,
@@ -47830,11 +48395,16 @@
     "flag2": 1,
     "name": "Rift Lord Breeches",
     "category": "Rogue Armor",
-    "description": "Defence 233 +97 Health   Class - None",
+    "description": "Defence 233 +97 Health   Class - None +1 double jump",
     "item_description": "Similar Rifts preceded the Fracture on Elysia. Very few from that time were able to explore them and make it out alive.",
     "item_id": 1747,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 233,
+    "min_level": 23,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+97 Health +1 double jump",
+    "wiki_station": "High Rift Forge"
   },
   {
     "table_index": 3697,
@@ -47863,7 +48433,12 @@
     "item_description": "Most Assassins stretch during their morning routines. Flexible pantaloons are a must.",
     "item_id": 2029,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 35,
+    "min_level": 2,
+    "class_restriction": null,
+    "wiki_stats": "+3% Critical Strike Chance",
+    "wiki_station": "Rogue Station"
   },
   {
     "table_index": 3699,
@@ -47878,7 +48453,12 @@
     "item_description": "A Sneak Slayer could hide a half dozen weapons in their pants – all impossible to find.",
     "item_id": 1007,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 69,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+34% Ambush Damage +3% Earth Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3700,
@@ -47893,7 +48473,12 @@
     "item_description": "These pantaloons are completely silent – none of that whoosh-whoosh sound when walking.",
     "item_id": 1763,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 121,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+38% Ambush Damage",
+    "wiki_station": "Rogue Station II"
   },
   {
     "table_index": 3701,
@@ -47908,7 +48493,12 @@
     "item_description": "Wily Sneak Slayers could boss regular Sneak Slayers around anytime they wanted.",
     "item_id": 2175,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 156,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+6% Movement Speed +41% Ambush Damage +4% Fire Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3702,
@@ -47919,11 +48509,16 @@
     "flag2": 1,
     "name": "Eliminator Greaves",
     "category": "Rogue Armor",
-    "description": "Defence 225 +9% Movement Speed   Class - None",
+    "description": "Defence 225 +9% Movement Speed   Class - None +47% Ambush Damage",
     "item_description": "Should an Eliminator fall in combat, no Eliminator would rest until they were avenged.",
     "item_id": 1532,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 225,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+9% Movement Speed +47% Ambush Damage",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3703,
@@ -47934,11 +48529,16 @@
     "flag2": 1,
     "name": "Elite Eliminator Greaves",
     "category": "Rogue Armor",
-    "description": "Defence 242 +9% Movement Speed   Class - None",
+    "description": "Defence 242 +9% Movement Speed   Class - None +48% Ambush Damage",
     "item_description": "Elite Eliminators where among the first Rogues to discover a way to travel to Faynore.",
     "item_id": 1723,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 242,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+9% Movement Speed +48% Ambush Damage",
+    "wiki_station": "Rogue Station IV"
   },
   {
     "table_index": 3704,
@@ -47949,11 +48549,16 @@
     "flag2": 1,
     "name": "King Slayer Greaves",
     "category": "Rogue Armor",
-    "description": "Defence 268 +10% Movement Speed   Class - None",
+    "description": "Defence 268 +10% Movement Speed   Class - None +50% Ambush Damage",
     "item_description": "King Slayers played a pivotal role in Elysia's history – whether people knew it or not.",
     "item_id": 1802,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 268,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+10% Movement Speed +50% Ambush Damage",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3705,
@@ -47964,13 +48569,18 @@
     "flag2": 1,
     "name": "Greaves of the Unknown Assassin",
     "category": "Rogue Armor",
-    "description": "Defence 285 +51% Ambush Damage +11% Movement Speed   Class - None",
+    "description": "Defence 285 +51% Ambush Damage +11% Movement Speed   Class - None +5% Electro Damage Resistance 1Energy Crystal",
     "item_description": "It is said that the Unknown Assassin has a cave somewhere filled with riches, but no one has ever found it.",
     "item_id": 1467,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Anub'Kraken (Tomb of C'Thiris)",
-    "recipe_id": "0x03AECC92"
+    "recipe_id": "0x03AECC92",
+    "armor": 285,
+    "min_level": 30,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+11% Movement Speed +51% Ambush Damage +5% Electro Damage Resistance 1Energy Crystal",
+    "wiki_station": "Rogue Station IV"
   },
   {
     "table_index": 3706,
@@ -47995,11 +48605,16 @@
     "flag2": 1,
     "name": "Brigand's Jodhpurs",
     "category": "Rogue Armor",
-    "description": "Defence 93 +3% Spell Damage Resistance   Class - None",
+    "description": "Defence 93 +3% Spell Damage Resistance   Class - None +3% Spell Damage Resistance Rush",
     "item_description": "A Brigand was once a specialized type of Scoundrel – a strongarm robber on land or at sea.",
     "item_id": 770,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 93,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+3% Spell Damage Resistance Rush",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3708,
@@ -48024,11 +48639,16 @@
     "flag2": 1,
     "name": "Varlet Leg Braces",
     "category": "Rogue Armor",
-    "description": "Defence 280 +4% Spell Damage Resistance   Class - None",
+    "description": "Defence 280 +4% Spell Damage Resistance   Class - None +4% Spell Damage Resistance Everfade",
     "item_description": "Blackguards occasionally did bodyguard work for famous actors like \"Captain\" Rattlepike.",
     "item_id": 504,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 280,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+4% Spell Damage Resistance Everfade",
+    "wiki_station": "Rogue Station III"
   },
   {
     "table_index": 3710,
@@ -48039,11 +48659,16 @@
     "flag2": 1,
     "name": "Brutal Varlet Leg Braces",
     "category": "Rogue Armor",
-    "description": "Defence 303 +4% Spell Damage Resistance   Class - None",
+    "description": "Defence 303 +4% Spell Damage Resistance   Class - None +4% Spell Damage Resistance Everfade",
     "item_description": "“A hundred Brutal Blackguards are better than any ocean or mountain range for keeping enemies at bay.” – King Dumar",
     "item_id": 2700,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 303,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+4% Spell Damage Resistance Everfade",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3711,
@@ -48054,11 +48679,16 @@
     "flag2": 1,
     "name": "Leg Braces of the Wanted Varlet",
     "category": "Rogue Armor",
-    "description": "Defence 362 +5% Spell Damage Resistance   Class - None",
+    "description": "Defence 362 +5% Spell Damage Resistance   Class - None +5% Spell Damage Resistance Brewery",
     "item_description": "The Wanted Blackguard's fugitive posters hung on every village, castle, tavern and tree – but he was never found.",
     "item_id": 2786,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 362,
+    "min_level": 29,
+    "class_restriction": "Rogue",
+    "wiki_stats": "+5% Spell Damage Resistance Brewery",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3712,
@@ -48069,11 +48699,16 @@
     "flag2": 1,
     "name": "Rift Warrior Greaves",
     "category": "Warrior Armor",
-    "description": "Defence 68 +3% Dodge Chance +31 Health   Class - None",
+    "description": "Defence 68 +3% Dodge Chance +31 Health   Class - None +7% Movement Speed",
     "item_description": "Many Rift Warriors ventured into the Rifts when they first appeared. Many did not return. Are their souls still trapped inside?",
     "item_id": 1425,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 68,
+    "min_level": 3,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+31 Health +3% Dodge Chance +7% Movement Speed",
+    "wiki_station": "Low Rift Forge"
   },
   {
     "table_index": 3713,
@@ -48084,11 +48719,16 @@
     "flag2": 1,
     "name": "Elite Rift Warrior Greaves",
     "category": "Warrior Armor",
-    "description": "Defence 198 +5% Dodge Chance +70 Health   Class - None",
+    "description": "Defence 198 +5% Dodge Chance +70 Health   Class - None +5% Dodge Chance 12% Movement Speed",
     "item_description": "It was said that Elite Rift Warriors emerged from the Rifts with strange abilities – but most dismiss this rumor.",
     "item_id": 2930,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 198,
+    "min_level": 13,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+70 Health +5% Dodge Chance 12% Movement Speed",
+    "wiki_station": "Middle Rift Forge"
   },
   {
     "table_index": 3714,
@@ -48099,11 +48739,16 @@
     "flag2": 1,
     "name": "Hero Rift Warrior Greaves",
     "category": "Warrior Armor",
-    "description": "Defence 315 +7% Dodge Chance +106 Health   Class - None",
+    "description": "Defence 315 +7% Dodge Chance +106 Health   Class - None +18% Movement Speed",
     "item_description": "It is rumored that Grongor the Battle-Starved paid a Mage to make him forget all that he had seen in the Rifts before the Fracture.",
     "item_id": 747,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 315,
+    "min_level": 23,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+106 Health +7% Dodge Chance +18% Movement Speed",
+    "wiki_station": "High Rift Forge"
   },
   {
     "table_index": 3715,
@@ -48345,13 +48990,18 @@
     "flag2": 1,
     "name": "Grand Magus Gloves",
     "category": "Mage Armor",
-    "description": "Defence 79 +127 Mana   Class - None",
+    "description": "Defence 79 +127 Mana   Class - None +5% Electro Damage Resistance",
     "item_description": "The Grand Magus were a mysterious sort said to have a special relationship with the Portals.",
     "item_id": 1498,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Mummified Maggot (Tomb of C'Thiris)",
-    "recipe_id": "0x9ACFF9BF"
+    "recipe_id": "0x9ACFF9BF",
+    "armor": 79,
+    "min_level": 30,
+    "class_restriction": "Mage",
+    "wiki_stats": "+127 Mana +5% Electro Damage Resistance",
+    "wiki_station": "Altar IV"
   },
   {
     "table_index": 3730,
@@ -48376,11 +49026,16 @@
     "flag2": 1,
     "name": "Warcaster Gloves",
     "category": "Mage Armor",
-    "description": "Defence 43 +73 Mana   Class - None",
+    "description": "Defence 43 +73 Mana   Class - None +5% Critical Strike Chance",
     "item_description": "A Warcaster’s focus was rarely broken, even in the worst battles.",
     "item_id": 366,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 43,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+73 Mana +5% Critical Strike Chance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3732,
@@ -48435,7 +49090,12 @@
           "qty": 3
         }
       ]
-    }
+    },
+    "armor": 10,
+    "min_level": 2,
+    "class_restriction": null,
+    "wiki_stats": "+23 Mana",
+    "wiki_station": "Altar I"
   },
   {
     "table_index": 3736,
@@ -48446,11 +49106,16 @@
     "flag2": 1,
     "name": "High Conjurer Gloves",
     "category": "Mage Armor",
-    "description": "Defence 43 +73 Mana   Class - None",
+    "description": "Defence 43 +73 Mana   Class - None +4% Fire Damage Resistance",
     "item_description": "High Conjurers served on many a king’s council – for good and for bad.",
     "item_id": 1196,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 43,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+73 Mana +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3738,
@@ -48510,7 +49175,12 @@
     "item_description": "The Jam-Utans hate all mages, and Warlocks in particular.",
     "item_id": 96,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 56,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+73 Mana",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3744,
@@ -48540,7 +49210,12 @@
     "item_description": "Are they admiring your spellwork...or the threadwork on those gloves?",
     "item_id": 1169,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 62,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+102 Mana",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3748,
@@ -48565,11 +49240,16 @@
     "flag2": 1,
     "name": "Arcane Spell Stormer Gloves",
     "category": "Mage Armor",
-    "description": "Defence 58 +95 Mana   Class - None",
+    "description": "Defence 58 +95 Mana +6% Critical Strike Chance Class - None",
     "item_description": "Arcane Spell Stormers could turn the tide of a battle in an instant.",
     "item_id": 2929,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 58,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+95 Mana +6% Critical Strike Chance",
+    "wiki_station": "Altar III"
   },
   {
     "table_index": 3750,
@@ -48580,7 +49260,7 @@
     "flag2": 1,
     "name": "High Reaper Gloves",
     "category": "Mage Armor",
-    "description": "Defence 67 +109 Mana   Class - None",
+    "description": "Defence 67 +109 Mana +7% Critical Strike Chance Class - None Level 26",
     "item_description": "Never shake hands with a High Reaper, unless they're wearing gloves like these.",
     "item_id": 674,
     "max_stack": 1,
@@ -48610,11 +49290,16 @@
     "flag2": 1,
     "name": "High Warlock Gloves",
     "category": "Mage Armor",
-    "description": "Defence 62 +102 Mana  Found in a Small Chest Class - None Level - 24",
+    "description": "Defence 62 +102 Mana  Found in a Small Chest Class - None Level - 24 +102 Mana HighReaperGloves +7% Critical Strike Chance",
     "item_description": "High Warlocks were a darkly charismatic sort. Some were outright mad.",
     "item_id": 2135,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 62,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+102 Mana HighReaperGloves +7% Critical Strike Chance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3754,
@@ -48625,11 +49310,16 @@
     "flag2": 1,
     "name": "Battlemage Gloves",
     "category": "Mage Armor",
-    "description": "Defence 14 +3% Critical Strike Chance  Bought at Planis Class - Mage Level - 4",
+    "description": "Defence 14 +3% Critical Strike Chance  Bought at Planis Class - Mage Level - 4 +3% Critical Strike Chance SorcererGloves +3% Earth Damage Resistance",
     "item_description": "“The enemy cannot think well when they are on fire.” – Old Battlemage saying.",
     "item_id": 209,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 14,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+3% Critical Strike Chance SorcererGloves +3% Earth Damage Resistance",
+    "wiki_station": "Bought at Planis"
   },
   {
     "table_index": 3755,
@@ -48667,11 +49357,16 @@
     "flag2": 1,
     "name": "War Mage Gloves",
     "category": "Mage Armor",
-    "description": "Defence 62 +102 Mana   Class - None",
+    "description": "Defence 62 +102 Mana   Class - None +7% Critical Strike Chance",
     "item_description": "In the old days, adventurers studied for years to earn the title of War Mage.",
     "item_id": 425,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 62,
+    "min_level": 24,
+    "class_restriction": "Mage",
+    "wiki_stats": "+102 Mana +7% Critical Strike Chance",
+    "wiki_station": "Bought at Panodis"
   },
   {
     "table_index": 3757,
@@ -48717,7 +49412,7 @@
     "flag2": 1,
     "name": "King's Archer Gloves",
     "category": "Archer Armor",
-    "description": "Defence 79 [Spiritualist: Restores 32 Mana after defeating an enemy] Class - None",
+    "description": "Defence 79 [Spiritualist: Restores 32 Mana after defeating an enemy] Class - None +5% Electro Damage Resistance",
     "item_id": 185,
     "max_stack": 1,
     "stackable": false,
@@ -48728,7 +49423,12 @@
       "game_text": "Restores  Mana after defeating an enemy."
     },
     "recipe_source": "Mummified Maggot (Tomb of C'Thiris)",
-    "recipe_id": "0x36517029"
+    "recipe_id": "0x36517029",
+    "armor": 79,
+    "min_level": 30,
+    "class_restriction": "Ranger",
+    "wiki_stats": "Spiritualist +5% Electro Damage Resistance",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 3761,
@@ -48763,7 +49463,7 @@
     "flag2": 1,
     "name": "Sharpshooter Gloves",
     "category": "Archer Armor",
-    "description": "Defence 10 Archer Station Level I 1x Cotton Cloth 1x Copper Bar 1x Amber",
+    "description": "Defence 10 Archer Station Level I 1x Cotton Cloth 1x Copper Bar 1x Amber +20 Health",
     "item_description": "For competitive Sharpshooters, bad aim and a light purse went hand in hand.",
     "item_id": 2703,
     "max_stack": 1,
@@ -48784,7 +49484,12 @@
           "qty": 1
         }
       ]
-    }
+    },
+    "armor": 10,
+    "min_level": 2,
+    "class_restriction": null,
+    "wiki_stats": "+20 Health",
+    "wiki_station": "Archer Station I"
   },
   {
     "table_index": 3764,
@@ -48815,7 +49520,12 @@
     "item_description": "One Unfallen Scout ran for miles to warn their captain – with arrows in their back.",
     "item_id": 1853,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 19,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+4% Dodge Chance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3766,
@@ -48830,7 +49540,12 @@
     "item_description": "Peerless Sharpshooters had to prove themselves constantly to keep the title.\n",
     "item_id": 1844,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 19,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+31 Health +3% Earth Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3767,
@@ -48879,7 +49594,12 @@
       "effect": "10% chance to reset potion cooldown when inflicting damage",
       "chance_percent": 10,
       "game_text": "% Chance to reset Potion Cooldown when inflicting damage."
-    }
+    },
+    "armor": 62,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "Alchemist",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3771,
@@ -48911,7 +49631,12 @@
           "qty": 2
         }
       ]
-    }
+    },
+    "armor": 34,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "Alchemist",
+    "wiki_station": "Archer Station II"
   },
   {
     "table_index": 3772,
@@ -48926,7 +49651,12 @@
     "item_description": "The league of Shadow Assassins kept their membership private – even from the Portal Knights.",
     "item_id": 1294,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 56,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+50 Melee Damage",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3773,
@@ -48964,7 +49694,12 @@
           "qty": 1
         }
       ]
-    }
+    },
+    "armor": 67,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "Spiritualist",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 3774,
@@ -48979,7 +49714,12 @@
     "item_description": "Unfallen Elites thought themselves invincible – so did their enemies.",
     "item_id": 3104,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 34,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+6% Dodge Chance +3% Earth Damage Resistance",
+    "wiki_station": "Archer Station II"
   },
   {
     "table_index": 3775,
@@ -48990,11 +49730,16 @@
     "flag2": 1,
     "name": "Ceaseless Champion Gloves",
     "category": "Archer Armor",
-    "description": "Defence 67 +11% Dodge Chance   Class - None",
+    "description": "Defence 67 +11% Dodge Chance   Class - None +5% Dark Damage Resistance",
     "item_description": "The legend of the Ceaseless Champion who fought to victory long after death is oft-told.",
     "item_id": 1964,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 67,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+11% Dodge Chance +5% Dark Damage Resistance",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 3776,
@@ -49022,7 +49767,12 @@
           "qty": 4
         }
       ]
-    }
+    },
+    "armor": 75,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+60 Melee Damage",
+    "wiki_station": "Archer Station III"
   },
   {
     "table_index": 3777,
@@ -49037,7 +49787,12 @@
     "item_description": "Outlaws came from all walks of life – from peasant to highborn.",
     "item_id": 642,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 81,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+90 Melee Damage",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3778,
@@ -49052,7 +49807,12 @@
     "item_description": "The Imperishables never allowed themselves to be seen eating or sleeping by outsiders.",
     "item_id": 1719,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 43,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+8% Dodge Chance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3779,
@@ -49081,7 +49841,12 @@
     "item_description": "Hooligans were barred from many a town, but when war came, they were always honored guests.",
     "item_id": 300,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 14,
+    "min_level": 4,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+30 Health",
+    "wiki_station": "Bought at Planis"
   },
   {
     "table_index": 3781,
@@ -49096,7 +49861,12 @@
     "item_description": "The Deathless earned their name after being the last to stand after many a great battle.",
     "item_id": 232,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 38,
+    "min_level": 14,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+7% Dodge Chance",
+    "wiki_station": "Bought at Sakidis"
   },
   {
     "table_index": 3782,
@@ -49111,7 +49881,12 @@
     "item_description": "The Deathless Elite. Their presence alone inspired fear in friend and foe alike.",
     "item_id": 460,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 62,
+    "min_level": 24,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+10% Dodge Chance",
+    "wiki_station": "Bought at Panodis"
   },
   {
     "table_index": 3783,
@@ -49215,11 +49990,16 @@
     "flag2": 1,
     "name": "Defender Gauntlets",
     "category": "Warrior Armor",
-    "description": "Defence 54 +59 Health Class - None",
+    "description": "Defence 54 +59 Health Class - None +3% Earth Damage Resistance",
     "item_description": "Defenders were costly, but each were worth at least three average guards.",
     "item_id": 109,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 54,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+59 Health +3% Earth Damage Resistance",
+    "wiki_station": "Anvil II"
   },
   {
     "table_index": 3791,
@@ -49234,7 +50014,12 @@
     "item_description": "All beware the Berserkers, for their rage knows no bounds, whether at peace or at war.",
     "item_id": 1996,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 26,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+37 Health +3% Earth Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3792,
@@ -49293,7 +50078,7 @@
     "flag2": 1,
     "name": "Copper Knight's Gauntlets",
     "category": "Warrior Armor",
-    "description": "Defence 26 [Brewery: 6% chance to reset potion cooldown when receiving damage] Class - None",
+    "description": "Defence 26 [Brewery: 6% chance to reset potion cooldown when receiving damage] Class - None +3% Spell Damage Resistance",
     "item_description": "Copper Knights served faithfully in the war against the Hollow King.",
     "item_id": 297,
     "max_stack": 1,
@@ -49303,7 +50088,12 @@
       "effect": "6% chance to reset potion cooldown when receiving damage",
       "chance_percent": 6,
       "game_text": "% Chance to reset Potion Cooldown when receiving damage."
-    }
+    },
+    "armor": 26,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "Brewery +3% Spell Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3795,
@@ -49314,11 +50104,16 @@
     "flag2": 1,
     "name": "Iron Knight's Gauntlets",
     "category": "Warrior Armor",
-    "description": "Defence 58 +73 Health Class - None",
+    "description": "Defence 58 +73 Health Class - None +4% Spell Damage Resistance",
     "item_description": "A full brigade of Iron Knights was an intimidating sight to behold.",
     "item_id": 167,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 58,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+73 Health +4% Spell Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3796,
@@ -49347,7 +50142,12 @@
     "item_description": "Initiation into the Guardians was highly secretive.",
     "item_id": 2081,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 93,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+95 Health +4% Fire Damage Resistance",
+    "wiki_station": "Anvil III"
   },
   {
     "table_index": 9996,
@@ -49358,11 +50158,16 @@
     "flag2": 1,
     "name": "Guardian Spiked Greaves",
     "category": "Warrior Armor",
-    "description": "Defence 280 +4% Melee Damage Resistance   Class - None",
+    "description": "Defence 280 +4% Melee Damage Resistance   Class - None +4% Fire Damage Resistance",
     "item_description": "A Guardian’s Spiked Greaves made sure even bystanders kept their distance from their wards.",
     "item_id": 1171,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 280,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+4% Melee Damage Resistance +4% Fire Damage Resistance",
+    "wiki_station": "Anvil III"
   },
   {
     "table_index": 3798,
@@ -49387,11 +50192,16 @@
     "flag2": 1,
     "name": "Gold Knight's Gauntlets",
     "category": "Warrior Armor",
-    "description": "Defence 84 +102 Health   Class - None",
+    "description": "Defence 84 +102 Health   Class - None +4% Spell Damage Resistance",
     "item_description": "A sea of Gold Knights was once a common sight on Mount Meridian.",
     "item_id": 2660,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 84,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+102 Health +4% Spell Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3801,
@@ -49456,11 +50266,16 @@
     "flag2": 1,
     "name": "Crusader Gauntlets",
     "category": "Warrior Armor",
-    "description": "Defence 100 +120 Health   Class - None",
+    "description": "Defence 100 +120 Health   Class - None +5% Spell Damage Resistance",
     "item_description": "The Crusaders were unstoppable forces of retribution.",
     "item_id": 207,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 100,
+    "min_level": 29,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+120 Health +5% Spell Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3805,
@@ -49530,13 +50345,18 @@
     "flag2": 1,
     "name": "Gauntlets of the Crystal Storm",
     "category": "Warrior Armor",
-    "description": "Defence 128 +21 Health Regeneration +127 Health   Class - None",
+    "description": "Defence 128 +21 Health Regeneration +127 Health   Class - None +5% Electro Damage Resistance",
     "item_description": "This famed armor was last worn by Arden the Audacious. ",
     "item_id": 1330,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Mummified Maggot (Tomb of C'Thiris)",
-    "recipe_id": "0x369D11C0"
+    "recipe_id": "0x369D11C0",
+    "armor": 128,
+    "min_level": 30,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+127 Health +21 Health Regeneration +5% Electro Damage Resistance",
+    "wiki_station": "Anvil IV"
   },
   {
     "table_index": 3810,
@@ -49579,11 +50399,16 @@
     "flag2": 1,
     "name": "Legendary Archmage Habiliment",
     "category": "Mage Armor",
-    "description": "Defence 298 +100 Health +120 Mana   Class - None",
+    "description": "Defence 298 +100 Health +120 Mana   Class - None +5% Dark Damage Resistance",
     "item_description": "Legendary Archmages were very rare – most were Portal Knights.",
     "item_id": 2178,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 298,
+    "min_level": 29,
+    "class_restriction": "Mage",
+    "wiki_stats": "+120 Mana +100 Health +5% Dark Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3812,
@@ -49594,13 +50419,18 @@
     "flag2": 1,
     "name": "Grand Magus Robes",
     "category": "Mage Armor",
-    "description": "Defence 317 +127 Mana +106 Health   Class - None",
+    "description": "Defence 317 +127 Mana +106 Health   Class - None +5% Electro Damage Resistance",
     "item_description": "In days of old, there could be only one Grand Magus at a time.",
     "item_id": 1022,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Pyr-Utan (Tomb of C'Thiris; Sand Storm)",
-    "recipe_id": "0x9BA17641"
+    "recipe_id": "0x9BA17641",
+    "armor": 317,
+    "min_level": 30,
+    "class_restriction": "Mage",
+    "wiki_stats": "+106 Health +127 Mana +5% Electro Damage Resistance",
+    "wiki_station": "Altar IV"
   },
   {
     "table_index": 3813,
@@ -49611,7 +50441,7 @@
     "flag2": 1,
     "name": "Magi General Habiliment",
     "category": "Mage Armor",
-    "description": "Defence 298 +5% Multi-Strike Chance   Class - None",
+    "description": "Defence 298 +5% Multi Strike Chance   Class - None",
     "item_description": "The Hollow King went after the Magi Generals first.",
     "item_id": 553,
     "max_stack": 1,
@@ -49708,7 +50538,12 @@
     "item_description": "Only an Exalted Conjurer could elevate one to the status of High Conjurer.",
     "item_id": 2582,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 173,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+73 Mana +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3821,
@@ -49736,7 +50571,12 @@
           "qty": 4
         }
       ]
-    }
+    },
+    "armor": 134,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "Spiritualist +3% Earth Damage Resistance",
+    "wiki_station": "Altar II"
   },
   {
     "table_index": 3823,
@@ -49796,7 +50636,12 @@
     "item_description": "One must keep a close watch on Sorcerers – their thirst for knowledge can prove disastrous.",
     "item_id": 1003,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 100,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+31 Health +3% Earth Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3829,
@@ -49987,12 +50832,17 @@
     "flag2": 1,
     "name": "King's Archer Tunic",
     "category": "Archer Armor",
-    "description": "Defence 317 +122 Mana +105 Health   Class - None",
+    "description": "Defence 317 +122 Mana +105 Health   Class - None +5% Electro Damage Resistance",
     "item_id": 2942,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Pyr-Utan (Tomb of C'Thiris; Sand Storm)",
-    "recipe_id": "0xDBBE20EB"
+    "recipe_id": "0xDBBE20EB",
+    "armor": 317,
+    "min_level": 30,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+105 Health +122 Mana +5% Electro Damage Resistance",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 3844,
@@ -50063,7 +50913,12 @@
     "item_description": "It was a brigade of Sureshots who snuck into Ghostlight Mire to rescue Ol' Gregg.",
     "item_id": 2583,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 173,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+60 Health +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3848,
@@ -50093,7 +50948,12 @@
     "item_description": "Peerless Sharpshooters hired by royalty wore these fine jackets.",
     "item_id": 1051,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 77,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+31 Health +3% Earth Damage Resistance",
+    "wiki_station": "found in a Small Chest"
   },
   {
     "table_index": 3850,
@@ -50108,7 +50968,12 @@
     "item_description": "Ceaseless Fighters trained tirelessly, sleeping rarely.",
     "item_id": 676,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 230,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+80 Health +15 Health Regeneration +4% Fire Damage Resistance",
+    "wiki_station": "Archer Station III"
   },
   {
     "table_index": 3851,
@@ -50223,7 +51088,12 @@
     "item_description": "“We are the Unfallen Elite! Strangers to pain, unknown to defeat!”",
     "item_id": 299,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 134,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+50 Health +3% Earth Damage Resistance",
+    "wiki_station": "Archer Station II"
   },
   {
     "table_index": 3858,
@@ -50304,11 +51174,16 @@
     "flag2": 1,
     "name": "Adept Ghost Bandit Cowl",
     "category": "Rogue Armor",
-    "description": "Defence 161 +5% Dark Damage Resistance +9% Movement Speed   Class - None",
+    "description": "Defence 161 +5% Dark Damage Resistance +9% Movement Speed   Class - None +5% Dark Damage Resistance Entangle",
     "item_description": "“What wrathful visage lurks within a Deceiver’s cowl? I pray I never find out.” – Archmage Garrons",
     "item_id": 885,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 161,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+9% Movement Speed +5% Dark Damage Resistance Entangle",
+    "wiki_station": "Rogue Station IV"
   },
   {
     "table_index": 3862,
@@ -50575,7 +51450,7 @@
     "flag2": 1,
     "name": "Iron Knight's Breastplate",
     "category": "Warrior Armor",
-    "description": "Defence 233 [Encore: Restores 55 Health after defeating any enemy] Class - None",
+    "description": "Defence 233 [Encore: Restores 55 Health after defeating any enemy] Class - None +4% Spell Damage Resistance",
     "item_description": "Iron Knights spent most of their lives chasing the Gold for a suit of gold.",
     "item_id": 169,
     "max_stack": 1,
@@ -50585,7 +51460,12 @@
       "effect": "Restores 55 Health after defeating any enemy",
       "value": 55,
       "game_text": "Restores  Health after defeating an enemy."
-    }
+    },
+    "armor": 233,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "Encore +4% Spell Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3879,
@@ -50607,7 +51487,12 @@
       "chance_percent": 34,
       "value": 175,
       "game_text": "% Chance to restore  Health after defeating an enemy."
-    }
+    },
+    "armor": 280,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "Life Force +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3880,
@@ -50618,7 +51503,7 @@
     "flag2": 1,
     "name": "Guardian Breastplate",
     "category": "Warrior Armor",
-    "description": "Defence 373 [Encore: Restores 73 Health after defeating any enemy] Class - None",
+    "description": "Defence 373 [Encore: Restores 73 Health after defeating any enemy] Class - None +4% Fire Damage Resistance",
     "item_description": "Few throughout history dared to challenge the Guardians whilst on duty.",
     "item_id": 567,
     "max_stack": 1,
@@ -50628,7 +51513,12 @@
       "effect": "Restores 73 Health after defeating any enemy",
       "value": 73,
       "game_text": "Restores  Health after defeating an enemy."
-    }
+    },
+    "armor": 373,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "Encore +4% Fire Damage Resistance",
+    "wiki_station": "Anvil III"
   },
   {
     "table_index": 3881,
@@ -50639,7 +51529,7 @@
     "flag2": 1,
     "name": "King's Guard Breastplate",
     "category": "Warrior Armor",
-    "description": "Defence 435 [Encore: Restores 85 Health after defeating any enemy] Class - None",
+    "description": "Defence 435 [Encore: Restores 85 Health after defeating any enemy] Class - None +5% Dark Damage Resistance",
     "item_description": "“The King’s Guard sees all. Hears all.”",
     "item_id": 1639,
     "max_stack": 1,
@@ -50649,7 +51539,12 @@
       "effect": "Restores 85 Health after defeating any enemy",
       "value": 85,
       "game_text": "Restores  Health after defeating an enemy."
-    }
+    },
+    "armor": 435,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "Encore +5% Dark Damage Resistance",
+    "wiki_station": "Anvil IV"
   },
   {
     "table_index": 3883,
@@ -50660,7 +51555,7 @@
     "flag2": 1,
     "name": "Gold Knight's Breastplate",
     "category": "Warrior Armor",
-    "description": "Defence 337 [Encore: Restores 79 Health after defeating any enemy] Class - None",
+    "description": "Defence 337 [Encore: Restores 79 Health after defeating any enemy] Class - None +4% Spell Damage Resistance",
     "item_description": "A breastplate of gold takes uncommon skill to forge – few smiths were trusted with the task.",
     "item_id": 1696,
     "max_stack": 1,
@@ -50670,7 +51565,12 @@
       "effect": "Restores 79 Health after defeating any enemy",
       "value": 79,
       "game_text": "Restores  Health after defeating an enemy."
-    }
+    },
+    "armor": 337,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "Encore +4% Spell Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3884,
@@ -50747,7 +51647,7 @@
     "flag2": 1,
     "name": "Crusader Breastplate",
     "category": "Warrior Armor",
-    "description": "Defence 402 [Encore: Restores 94 Health after defeating any enemy] Class - None",
+    "description": "Defence 402 [Encore: Restores 94 Health after defeating any enemy] Class - None +5% Spell Damage Resistance",
     "item_description": "Crusaders were pure of heart – wholly convinced of the righteousness of their quests.",
     "item_id": 2393,
     "max_stack": 1,
@@ -50757,7 +51657,12 @@
       "effect": "Restores 94 Health after defeating any enemy",
       "value": 94,
       "game_text": "Restores  Health after defeating an enemy."
-    }
+    },
+    "armor": 402,
+    "min_level": 29,
+    "class_restriction": "Warrior",
+    "wiki_stats": "Encore +5% Spell Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3888,
@@ -50838,7 +51743,7 @@
     "flag2": 1,
     "name": "Breastplate of the Crystal Storm",
     "category": "Warrior Armor",
-    "description": "Defence 513 [Encore: Restores 100 Health after defeating any enemy] Class - None",
+    "description": "Defence 513 [Encore: Restores 100 Health after defeating any enemy] Class - None +5% Electro Damage Resistance",
     "item_description": "The Builders wrote of a multi-colored crystal storm which lasted for three days.",
     "item_id": 1765,
     "max_stack": 1,
@@ -50850,7 +51755,12 @@
       "game_text": "Restores  Health after defeating an enemy."
     },
     "recipe_source": "Pyr-Utan (Tomb of C'Thiris; Sand Storm)",
-    "recipe_id": "0x03965AFC"
+    "recipe_id": "0x03965AFC",
+    "armor": 513,
+    "min_level": 30,
+    "class_restriction": "Warrior",
+    "wiki_stats": "Encore +5% Electro Damage Resistance",
+    "wiki_station": "Anvil IV"
   },
   {
     "table_index": 3893,
@@ -51022,11 +51932,15 @@
     "flag2": 1,
     "name": "Cape of the Ranger Prince",
     "category": "Capes",
-    "description": "Defence 53 +5% Critical Strike Damage +8% Critical Strike Chance   Class - None",
+    "description": "Defence 53 +5% Critical Strike Damage +8% Critical Strike Chance Class - None",
     "item_description": "This cape was given to Prince Halbert by a Jam-Utan king as a peace offering and subsequently lost in battle.",
     "item_id": 1724,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "talent": {
+      "name": "Golden Fist",
+      "game_text": "a chance to plunder some gold when inflicting a critical strike on an enemy. "
+    }
   },
   {
     "table_index": 3912,
@@ -51112,7 +52026,7 @@
     "flag2": 1,
     "name": "Cloak of the Eternal Watcher",
     "category": "Capes",
-    "description": "Defence 48 +8% Critical Strike Chance   Class - None",
+    "description": "Defence 48 +8% Critical Strike Chance +5% Critical Strike Damage Class - None Level 29",
     "item_description": "Some say the Eternal Watcher is still in their tower – spying on the Hollow King from afar.",
     "item_id": 2257,
     "max_stack": 1,
@@ -51324,7 +52238,7 @@
     "flag2": 1,
     "name": "Grand Magus Coronet",
     "category": "Mage Armor",
-    "description": "Defence 158 [Spiritualist: Restores 32 Mana after defeating an enemy.] Class - None",
+    "description": "Defence 158 [Spiritualist: Restores 32 Mana after defeating an enemy.] Class - None +5% Electro Damage Resistance",
     "item_description": "Once, the Grand Magus had the final say on the laws and tenets of the Mage's Guild.",
     "item_id": 192,
     "max_stack": 1,
@@ -51334,7 +52248,12 @@
       "game_text": "Restores  Mana after defeating an enemy."
     },
     "recipe_source": "Ancient Mummy; Mummy (Tomb of C'Thiris)",
-    "recipe_id": "0x079208A1"
+    "recipe_id": "0x079208A1",
+    "armor": 158,
+    "min_level": 30,
+    "class_restriction": "Mage",
+    "wiki_stats": "Spiritualist +5% Electro Damage Resistance",
+    "wiki_station": "Altar IV"
   },
   {
     "table_index": 3930,
@@ -51471,7 +52390,12 @@
     "talent": {
       "name": "Spiritualist",
       "game_text": "Restores  Mana after defeating an enemy."
-    }
+    },
+    "armor": 86,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "Spiritualist +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3937,
@@ -51486,7 +52410,12 @@
     "item_description": "Magus Conjurers reminded High Conjurers of their lower status often.",
     "item_id": 1202,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 67,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+59 Mana +3% Earth Damage Resistance",
+    "wiki_station": "Altar II"
   },
   {
     "table_index": 3939,
@@ -51549,7 +52478,7 @@
     "flag2": 1,
     "name": "Sorcerer Turban",
     "category": "Mage Armor",
-    "description": "Defence 50 [Schadenfreude: 10% Chance to restore 8 Mana when inflicting Melee Damage.] Class - None",
+    "description": "Defence 50 [Schadenfreude: 10% Chance to restore 8 Mana when inflicting Melee Damage.] Class - None +3% Earth Damage Resistance",
     "item_description": "Friend or foe, a Sorcerer’s curiosity often causes trouble.",
     "item_id": 1603,
     "max_stack": 1,
@@ -51557,7 +52486,12 @@
     "talent": {
       "name": "Schadenfreude",
       "game_text": "% Chance to restore  Mana when inflicting Melee Damage."
-    }
+    },
+    "armor": 50,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "Schadenfreude +3% Earth Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3945,
@@ -51583,7 +52517,7 @@
     "flag2": 1,
     "name": "Exalted Conjurer Hat",
     "category": "Mage Armor",
-    "description": "Defence 134 [Spiritualist: Restores 23 Mana after defeating an enemy.] Class - None",
+    "description": "Defence 134 [Spiritualist: Restores 23 Mana after defeating an enemy.] Class - None +5% Dark Damage Resistance",
     "item_description": "Exalted Conjurers considered it an honor to serve the Grand Magus.",
     "item_id": 2227,
     "max_stack": 1,
@@ -51591,7 +52525,12 @@
     "talent": {
       "name": "Spiritualist",
       "game_text": "Restores  Mana after defeating an enemy."
-    }
+    },
+    "armor": 134,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "Spiritualist +5% Dark Damage Resistance",
+    "wiki_station": "Altar IV"
   },
   {
     "table_index": 3948,
@@ -51662,7 +52601,12 @@
     "item_description": "High Reapers prided themselves on the number of foes they could fell with a single spell. The record is 97.",
     "item_id": 1446,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 150,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+6% Critical Strike Chance +4% Fire Damage Resistance",
+    "wiki_station": "Altar III"
   },
   {
     "table_index": 3952,
@@ -51816,7 +52760,7 @@
     "flag2": 1,
     "name": "King's Archer Cap",
     "category": "Archer Armor",
-    "description": "Defence 149 [Mana Strike: 16% chance to restore 42 Mana when inflicting a critical strike] +8% Critical Strike Chance Class - None",
+    "description": "Defence 149 [Mana Strike: 16% chance to restore 42 Mana when inflicting a critical strike] +8% Critical Strike Chance Class - None +8% Critical Strike Chance Mana Strike +5% Electro Damage Resistance",
     "item_id": 391,
     "max_stack": 1,
     "stackable": false,
@@ -51827,7 +52771,12 @@
       "value": 42,
       "game_text": "% Chance to restore  Mana when inflicting a Critical Strike."
     },
-    "recipe_source": "Ancient Mummy; Mummy (Tomb of C'Thiris)"
+    "recipe_source": "Ancient Mummy; Mummy (Tomb of C'Thiris)",
+    "armor": 149,
+    "min_level": 30,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+8% Critical Strike Chance Mana Strike +5% Electro Damage Resistance",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 3960,
@@ -51898,7 +52847,12 @@
     "item_description": "Sureshots could be an arrogant bunch, yet for good reasons.",
     "item_id": 2824,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 86,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+5% Critical Strike Chance +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3964,
@@ -51945,7 +52899,12 @@
     "talent": {
       "name": "Boiling Blood",
       "game_text": "% Chance to restore  Health when inflicting a Critical Strike."
-    }
+    },
+    "armor": 115,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "Boiling Blood +4% Fire Damage Resistance",
+    "wiki_station": "Archer Station III"
   },
   {
     "table_index": 3967,
@@ -52139,7 +53098,7 @@
     "flag2": 1,
     "name": "Ceaseless Champion Cap",
     "category": "Archer Armor",
-    "description": "Defence 134 [Encore: Restores 85 Health after defeating any enemy] Class - None",
+    "description": "Defence 134 [Encore: Restores 85 Health after defeating any enemy] Class - None +5% Dark Damage Resistance",
     "item_description": "Ceaseless Champions mourn the end of battle, even in victory.",
     "item_id": 1130,
     "max_stack": 1,
@@ -52149,7 +53108,12 @@
       "effect": "Restores 85 Health after defeating any enemy",
       "value": 85,
       "game_text": "Restores  Health after defeating an enemy."
-    }
+    },
+    "armor": 134,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "Encore +5% Dark Damage Resistance",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 9995,
@@ -52200,7 +53164,7 @@
     "flag2": 1,
     "name": "Outlaw Hood",
     "category": "Archer Armor",
-    "description": "Defence 162 +4% Multi Strike Chance   Class - None",
+    "description": "Defence 162 +4% Multi Strike Chance +1 Additional Strikes Found in a Small Chest Class - None Level - 24",
     "item_description": "Part of the Outlaw code was to never unwittingly lead the authorities to another’s hideout.",
     "item_id": 1600,
     "max_stack": 1,
@@ -52234,7 +53198,7 @@
     "flag2": 1,
     "name": "Plunderer's Helm",
     "category": "Archer Armor",
-    "description": "Defence 193 +5% Multi-Strike Chance   Class - None",
+    "description": "Defence 193 +5% Multi Strike Chance +2 Additional Strikes Class - None",
     "item_description": "Plunderers were feared by royal navies and pirates alike.",
     "item_id": 2305,
     "max_stack": 1,
@@ -52249,7 +53213,7 @@
     "flag2": 1,
     "name": "Hooligan's Helm",
     "category": "Archer Armor",
-    "description": "Defence 30 +2% Multi Strike Chance  Bought at Planis Class - Ranger Level - 4",
+    "description": "Defence 30 +2% Multi Strike Chance Bought at Planis Class - Ranger Level - 4",
     "item_description": "It was a Hooligan who came between Prince Raddus and his betrothed – resulting in the banishment of their order.",
     "item_id": 1124,
     "max_stack": 1,
@@ -52271,7 +53235,7 @@
     "stackable": false,
     "talent": {
       "name": "Life Force",
-      "game_text": "% Chance to restore  Health after defeating an enemy."
+      "game_text": "% Chance to restore Health after defeating an enemy."
     }
   },
   {
@@ -52297,7 +53261,7 @@
     "flag2": 1,
     "name": "Helm of the Unbreakable",
     "category": "Archer Armor",
-    "description": "Defence 149 [Encore: Restores 94 Health after defeating any enemy] Class - None",
+    "description": "Defence 149 [Encore: Restores 94 Health after defeating any enemy] Class - None +5% Dark Damage Resistance",
     "item_description": "Of the Four Unbreakables, three perished in the wars after the Fracture. The last of them disappeared.",
     "item_id": 2501,
     "max_stack": 1,
@@ -52306,8 +53270,13 @@
       "name": "Encore",
       "effect": "Restores 94 Health after defeating any enemy",
       "value": 94,
-      "game_text": "Restores  Health after defeating an enemy."
-    }
+      "game_text": "Restores Health after defeating an enemy."
+    },
+    "armor": 149,
+    "min_level": 29,
+    "class_restriction": "Ranger",
+    "wiki_stats": "Encore +5% Dark Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 3984,
@@ -52318,7 +53287,7 @@
     "flag2": 1,
     "name": "Vindicator Helm",
     "category": "Warrior Armor",
-    "description": "Defence 117 +5% Critical Strike Chance  Found in a Small Chest Class - None Level - 16",
+    "description": "Defence 117 +5% Critical Strike Chance Found in a Small Chest Class - None Level - 16",
     "item_description": "Vindicators often went into a trance for a full day before a battle.",
     "item_id": 1411,
     "max_stack": 1,
@@ -52462,7 +53431,12 @@
     "item_description": "When a Copper Knight upgraded to iron, their suit was melted down and sold to a Squire.",
     "item_id": 532,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 52,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+3% Spell Damage Resistance",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 3993,
@@ -52513,11 +53487,16 @@
     "flag2": 1,
     "name": "Beastlord Horned Helm",
     "category": "Warrior Armor",
-    "description": "Defence 140 +73 Health   Class - None",
+    "description": "Defence 140 +73 Health   Class - None +4% Fire Damage Resistance",
     "item_description": "Beastlords once rode the backs of giant owls known as Norazi.",
     "item_id": 2303,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 140,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+73 Health +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 3995,
@@ -52528,11 +53507,16 @@
     "flag2": 1,
     "name": "Guardian Spiked Helm",
     "category": "Warrior Armor",
-    "description": "Defence 187 +95 Health   Class - None",
+    "description": "Defence 187 +95 Health   Class - None +4% Fire Damage Resistance",
     "item_description": "Guardians did not leave their king’s side – even if their king fell in battle.",
     "item_id": 1728,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 187,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+95 Health +4% Fire Damage Resistance",
+    "wiki_station": "Anvil III"
   },
   {
     "table_index": 3996,
@@ -52560,7 +53544,12 @@
           "qty": 4
         }
       ]
-    }
+    },
+    "armor": 218,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+109 Health +5% Dark Damage Resistance",
+    "wiki_station": "Anvil IV"
   },
   {
     "table_index": 3998,
@@ -52703,11 +53692,16 @@
     "flag2": 1,
     "name": "King's Helm",
     "category": "Warrior Armor",
-    "description": "Defence 241 +20 Health Regeneration +120 Health   Class - None",
+    "description": "Defence 241 +20 Health Regeneration +120 Health   Class - None +5% Dark Damage Resistance",
     "item_description": "A helm worthy of a king. Few will ever possess such a thing.",
     "item_id": 68,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 241,
+    "min_level": 29,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+120 Health +20 Health Regeneration +5% Dark Damage Resistance",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 4007,
@@ -52718,12 +53712,17 @@
     "flag2": 1,
     "name": "Helm of the Crystal Storm",
     "category": "Warrior Armor",
-    "description": "Defence 257 +21 Health Regeneration +127 Health   Class - None",
+    "description": "Defence 257 +21 Health Regeneration +127 Health   Class - None +5% Electro Damage Resistance",
     "item_description": "The Crystal Storm took place during the Builders’ Time, when most of these suits were made.",
     "item_id": 2018,
     "max_stack": 1,
     "stackable": false,
-    "recipe_source": "Ancient Mummy; Mummy (Tomb of C'Thiris)"
+    "recipe_source": "Ancient Mummy; Mummy (Tomb of C'Thiris)",
+    "armor": 257,
+    "min_level": 30,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+127 Health +21 Health Regeneration +5% Electro Damage Resistance",
+    "wiki_station": "Anvil IV"
   },
   {
     "table_index": 4009,
@@ -52825,7 +53824,12 @@
     "item_description": "A Warcaster’s boots trod much ground in the time after the Fracture.",
     "item_id": 263,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 130,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+73 Mana",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4014,
@@ -52907,7 +53911,12 @@
     "item_description": "High Conjurer Udow claimed to know of a Portal that led to an island made of delicious chocolate.",
     "item_id": 1607,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 130,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+4% Melee Damage Resistance +4% Fire Damage Resistance",
+    "wiki_station": "found in a Small Chest"
   },
   {
     "table_index": 4020,
@@ -53010,7 +54019,12 @@
     "talent": {
       "name": "Spiritualist",
       "game_text": "Restores  Mana after defeating an enemy."
-    }
+    },
+    "armor": 187,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "Spiritualist",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4030,
@@ -53021,11 +54035,16 @@
     "flag2": 1,
     "name": "Exalted Conjurer Leggings",
     "category": "Mage Armor",
-    "description": "Defence 202 +109 Mana   Class - None",
+    "description": "Defence 202 +109 Mana   Class - None +5% Dark Damage Resistance",
     "item_description": "Nothing bristled an Exalted Conjurer more than hollow praise from an enthusiastic apprentice.",
     "item_id": 1693,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 202,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+109 Mana +5% Dark Damage Resistance",
+    "wiki_station": "Altar IV"
   },
   {
     "table_index": 4031,
@@ -53036,11 +54055,16 @@
     "flag2": 1,
     "name": "Wily Sneak Slayer Mask",
     "category": "Rogue Armor",
-    "description": "Defence 104 +4% Fire Damage Resistance +18% Backstab   Class - None",
+    "description": "Defence 104 +4% Fire Damage Resistance +18% Backstab   Class - None +4% Fire Damage Resistance Gold Rush",
     "item_description": "Wily Sneak Slayer's were often much older than they appeared. One retired at 82.",
     "item_id": 838,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 104,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+18% Backstab +4% Fire Damage Resistance Gold Rush",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 4032,
@@ -53094,11 +54118,16 @@
     "flag2": 1,
     "name": "High Warlock Leggings",
     "category": "Mage Armor",
-    "description": "Defence 187 +102 Mana  Found in a Small Chest Class - None Level - 24",
+    "description": "Defence 187 +102 Mana  Found in a Small Chest Class - None Level - 24 +102 Mana HighReaperLeggings",
     "item_description": "The rites of passage for a High Warlock were highly secretive and often dangerous.",
     "item_id": 173,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 187,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+102 Mana HighReaperLeggings",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4036,
@@ -53109,11 +54138,16 @@
     "flag2": 1,
     "name": "Battlemage Leggings",
     "category": "Mage Armor",
-    "description": "Defence 43 +3% Critical Strike Damage  Bought at Planis Class - Mage Level - 4",
+    "description": "Defence 43 +3% Critical Strike Damage  Bought at Planis Class - Mage Level - 4 +3% Critical Strike Damage SorcererLeggings +3% Earth Damage Resistance",
     "item_description": "Battlemages went where the heat of battle turned most away.",
     "item_id": 1158,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 43,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+3% Critical Strike Damage SorcererLeggings +3% Earth Damage Resistance",
+    "wiki_station": "Bought at Planis"
   },
   {
     "table_index": 4037,
@@ -53128,7 +54162,12 @@
     "item_description": "Master Battlemages were treated skeptically by soldiers... until the fighting began in earnest.",
     "item_id": 1117,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 115,
+    "min_level": 14,
+    "class_restriction": "Mage",
+    "wiki_stats": "+4% Critical Strike Chance",
+    "wiki_station": "Bought at Sakidis"
   },
   {
     "table_index": 4038,
@@ -53143,7 +54182,12 @@
     "item_description": "War Mage Aristicos famously switched sides at the Battle of Brackenburg, sealing King Dumar's fate.",
     "item_id": 745,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 187,
+    "min_level": 24,
+    "class_restriction": "Mage",
+    "wiki_stats": "+102 Mana",
+    "wiki_station": "Bought at Panodis"
   },
   {
     "table_index": 4039,
@@ -53178,11 +54222,16 @@
     "flag2": 1,
     "name": "Renowned Marksmith Greaves",
     "category": "Archer Armor",
-    "description": "Defence 223 +5% Critical Strike Damage   Class - None",
+    "description": "Defence 223 +5% Critical Strike Damage   Class - None +5% Critical Strike Damage -15% Falling Damage",
     "item_description": "\"It is an honor to be in my sights – it meant you were someone. Someone WORTHY.\" – Renowned Marksmith",
     "item_id": 2709,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 223,
+    "min_level": 29,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+5% Critical Strike Damage -15% Falling Damage",
+    "wiki_station": "Enhancement Altar"
   },
   {
     "table_index": 4041,
@@ -53193,12 +54242,17 @@
     "flag2": 1,
     "name": "King's Archer Leggings",
     "category": "Archer Armor",
-    "description": "Defence 238 -15% Falling Damage +5% Critical Strike Damage   Class - None",
+    "description": "Defence 238 -15% Falling Damage +5% Critical Strike Damage   Class - None +5% Critical Strike Damage -15% Falling Damage +5% Electro Damage Resistance",
     "item_id": 2239,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Anub'Kraken (Tomb of C'Thiris)",
-    "recipe_id": "0xE1B6DEDF"
+    "recipe_id": "0xE1B6DEDF",
+    "armor": 238,
+    "min_level": 30,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+5% Critical Strike Damage -15% Falling Damage +5% Electro Damage Resistance",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 4043,
@@ -53233,7 +54287,7 @@
     "flag2": 1,
     "name": "Sharpshooter Track Boots",
     "category": "Archer Armor",
-    "description": "Defence 30 \tArcher Station Level I Resources\t2x Cotton Cloth 1x Copper Bar 1x Amber",
+    "description": "Defence 30 \tArcher Station Level I Resources\t2x Cotton Cloth 1x Copper Bar 1x Amber +3% Critical Strike Damage +1 Double Jump",
     "item_description": "“Give me enough Sharpshooters and I can end most wars before they even start.” – Knight Guskin",
     "item_id": 1979,
     "max_stack": 1,
@@ -53254,7 +54308,12 @@
           "qty": 1
         }
       ]
-    }
+    },
+    "armor": 30,
+    "min_level": 2,
+    "class_restriction": null,
+    "wiki_stats": "+3% Critical Strike Damage +1 Double Jump",
+    "wiki_station": "Archer Station I"
   },
   {
     "table_index": "Unknown",
@@ -53286,11 +54345,16 @@
     "flag2": 1,
     "name": "Sureshot Leggings",
     "category": "Archer Armor",
-    "description": "Defence 130 -15% Falling Damage +4% Critical Strike Damage   Class - None",
+    "description": "Defence 130 -15% Falling Damage +4% Critical Strike Damage   Class - None +4% Critical Strike Damage -15% Falling Damage +4% Fire Damage resistance",
     "item_description": "Sureshots were typically proficient with almost any ranged weapon, even improvised ones.",
     "item_id": 1137,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 130,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+4% Critical Strike Damage -15% Falling Damage +4% Fire Damage resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4047,
@@ -53301,11 +54365,16 @@
     "flag2": 1,
     "name": "Unfallen Scout Leggings",
     "category": "Archer Armor",
-    "description": "Defence 58 +6 Health Regeneration   Class - None",
+    "description": "Defence 58 +6 Health Regeneration   Class - None +6 Health Regeneration -10% Falling Damage",
     "item_description": "An Unfallen Scout’s knowledge of secret passes and hidden trails was vast.",
     "item_id": 701,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 58,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+6 Health Regeneration -10% Falling Damage",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4048,
@@ -53355,11 +54424,16 @@
     "flag2": 1,
     "name": "Illustrious Trickster Gloves",
     "category": "Rogue Armor",
-    "description": "Defence 52 +67 Health   Class - None",
+    "description": "Defence 52 +67 Health   Class - None +23% Pounce Cooldown",
     "item_description": "An Illustrious Trickster is ALWAYS behind you. Turn around – ha! They're behind you again.",
     "item_id": 3139,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 52,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+67 Health +23% Pounce Cooldown",
+    "wiki_station": "Found in Small Chest"
   },
   {
     "table_index": 4052,
@@ -53374,7 +54448,12 @@
     "item_description": "A true Crackshot could fell four flying beasts with two arrows, blindfolded.",
     "item_id": 1558,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 187,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+5% Critical Strike Damage",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4053,
@@ -53402,7 +54481,12 @@
           "qty": 4
         }
       ]
-    }
+    },
+    "armor": 101,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+4% Critical Strike Damage",
+    "wiki_station": "Archer Station II"
   },
   {
     "table_index": 4054,
@@ -53413,11 +54497,16 @@
     "flag2": 1,
     "name": "Shadow Assassin Leggings",
     "category": "Archer Armor",
-    "description": "Defence 168 +4% Melee Damage Resistance   Class - None",
+    "description": "Defence 168 +4% Melee Damage Resistance   Class - None +4% Melee Damage Resistance -20% Falling Damage",
     "item_description": "Shadow Assassins had many ways of getting in and out of towns, castles – even islands without being seen.",
     "item_id": 691,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 168,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+4% Melee Damage Resistance -20% Falling Damage",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4055,
@@ -53449,7 +54538,12 @@
           "qty": 1
         }
       ]
-    }
+    },
+    "armor": 202,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+5% Critical Strike Damage",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 4056,
@@ -53464,7 +54558,12 @@
     "item_description": "An Unfallen Elite’s pre-battle ritual involved sleeping outside in near freezing temperatures.",
     "item_id": 2225,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 100,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+5% Movement Speed +1 Double Jump +3% Earth Damage Resistance",
+    "wiki_station": "Archer Station II"
   },
   {
     "table_index": 4057,
@@ -53475,11 +54574,16 @@
     "flag2": 1,
     "name": "Ceaseless Champion Leggings",
     "category": "Archer Armor",
-    "description": "Defence 202 +23% Leech +19% Leech Chance +1 Double Jump   Class - None",
+    "description": "Defence 202 +23% Leech +19% Leech Chance +1 Double Jump   Class - None +5% Dark Damage Resistance",
     "item_description": "Ceaseless Champions were outmatched in stoutness only by Unbreakables.",
     "item_id": 2307,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 202,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+1 Double Jump +23% Leech +19% Leech Chance +5% Dark Damage Resistance",
+    "wiki_station": "Archer Station IV"
   },
   {
     "table_index": 4058,
@@ -53505,11 +54609,16 @@
     "flag2": 1,
     "name": "Outlaw Leggings",
     "category": "Archer Armor",
-    "description": "Defence 243 +4% Melee Damage Resistance   Class - None",
+    "description": "Defence 243 +4% Melee Damage Resistance   Class - None +4% Melee Damage Resistance -30% Falling Damage",
     "item_description": "These muffled shoes make for quiet footfalls in the dead of night.",
     "item_id": 1075,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 243,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+4% Melee Damage Resistance -30% Falling Damage",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4060,
@@ -53520,11 +54629,16 @@
     "flag2": 1,
     "name": "Imperishable Greaves",
     "category": "Archer Armor",
-    "description": "Defence 130 +6% Movement Speed   Class - None",
+    "description": "Defence 130 +6% Movement Speed   Class - None +1 Double Jump",
     "item_description": "“The battlefield is home and hearth! We march to home! We march to home!”",
     "item_id": 446,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 130,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+6% Movement Speed +1 Double Jump",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4061,
@@ -53535,11 +54649,16 @@
     "flag2": 1,
     "name": "Champion Rift Ranger Boots",
     "category": "Archer Armor",
-    "description": "Defence 122 +5% Dodge Chance +70 Health   Class - None",
+    "description": "Defence 122 +5% Dodge Chance +70 Health   Class - None +1 Jump Height Bonus",
     "item_description": "If the Fracture does not come to Faynore as it did Elysia, will the Rifts remain? Or will they disappear?",
     "item_id": 979,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 122,
+    "min_level": 13,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+70 Health +5% Dodge Chance +1 Jump Height Bonus",
+    "wiki_station": "Middle Rift Forge"
   },
   {
     "table_index": 4062,
@@ -53550,11 +54669,16 @@
     "flag2": 1,
     "name": "Hooligan's Sandals",
     "category": "Archer Armor",
-    "description": "Defence 43 +2% Melee Damage Resistance   Class - None",
+    "description": "Defence 43 +2% Melee Damage Resistance   Class - None +1 Double Jump",
     "item_description": "\"Smells like a Hooligan's sandals\" was a common expression on Elysia.",
     "item_id": 773,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 43,
+    "min_level": 4,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+2% Melee Damage Resistance +1 Double Jump",
+    "wiki_station": "Bought at Planis"
   },
   {
     "table_index": 4063,
@@ -53565,11 +54689,16 @@
     "flag2": 1,
     "name": "Sandals of the Deathless",
     "category": "Archer Armor",
-    "description": "Defence 115 +6% Movement Speed   Class - None",
+    "description": "Defence 115 +6% Movement Speed   Class - None +1 Double Jump",
     "item_description": "The marching songs of the Deathless were beautiful, haunting chants that foretold their coming.",
     "item_id": 2770,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 115,
+    "min_level": 14,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+6% Movement Speed +1 Double Jump",
+    "wiki_station": "Bought at Sakidis"
   },
   {
     "table_index": 4064,
@@ -53580,11 +54709,16 @@
     "flag2": 1,
     "name": "Sandals of the Deathless Elite",
     "category": "Archer Armor",
-    "description": "Defence 187 +22% Leech +1 Double Jump   Class - None",
+    "description": "Defence 187 +22% Leech +1 Double Jump   Class - None +18% Leech Chance",
     "item_description": "Even Father Time is wary of the Deathless Elite – it is said that some were over two hundred years old.",
     "item_id": 383,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 187,
+    "min_level": 24,
+    "class_restriction": "Ranger",
+    "wiki_stats": "+1 Double Jump +22% Leech +18% Leech Chance",
+    "wiki_station": "Bought at Panodis"
   },
   {
     "table_index": 4065,
@@ -53614,7 +54748,12 @@
     "item_description": "If one Vindicator fell before their mission was fulfilled, another would carry it out.",
     "item_id": 2192,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 175,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+3% Critical Strike Chance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4068,
@@ -53677,7 +54816,12 @@
           "qty": 2
         }
       ]
-    }
+    },
+    "armor": 47,
+    "min_level": 2,
+    "class_restriction": null,
+    "wiki_stats": "+2% Melee Damage Resistance",
+    "wiki_station": "Anvil I"
   },
   {
     "table_index": 4072,
@@ -53698,7 +54842,12 @@
       "effect": "5% chance to reset potion cooldown when receiving damage",
       "chance_percent": 5,
       "game_text": "% Chance to reset Potion Cooldown when receiving damage."
-    }
+    },
+    "armor": 163,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "Brewery +3% Earth Damage Resistance",
+    "wiki_station": "Anvil II"
   },
   {
     "table_index": 9993,
@@ -53713,7 +54862,12 @@
     "item_description": "To be the first Defender to flee a losing battle was a great dishonor.",
     "item_id": 2807,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 109,
+    "min_level": 12,
+    "class_restriction": null,
+    "wiki_stats": "+10 Health Regeneration +3% Earth Damage Resistance",
+    "wiki_station": "Anvil II"
   },
   {
     "table_index": 4073,
@@ -53728,7 +54882,12 @@
     "item_description": "Berserker leg braces were purposely tight – the anger and frustration it caused gave them the edge in battle.",
     "item_id": 763,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 78,
+    "min_level": 6,
+    "class_restriction": null,
+    "wiki_stats": "+1% Critical Strike Damage +3% Earth Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4074,
@@ -53754,11 +54913,16 @@
     "flag2": 1,
     "name": "Feared Berserker Legbraces",
     "category": "Warrior Armor",
-    "description": "Defence 233 +6% Critical Strike Chance   Class - None",
+    "description": "Defence 233 +6% Critical Strike Chance   Class - None +4% Critical Strike Damage",
     "item_description": "Feared Berserkers took nearly as many blows from their fellows as they did from foes.",
     "item_id": 138,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 233,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+6% Critical Strike Chance +4% Critical Strike Damage",
+    "wiki_station": "Anvil III"
   },
   {
     "table_index": 4076,
@@ -53790,11 +54954,16 @@
     "flag2": 1,
     "name": "Scoundrel Leggings",
     "category": "Archer Armor",
-    "description": "Defence 225 +4% Melee Damage Resistance   Class - None",
+    "description": "Defence 225 +4% Melee Damage Resistance   Class - None +4% Melee Damage Resistance -25% Falling Damage",
     "item_description": "Scoundrels slept during the day and prowled at night.",
     "item_id": 865,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 225,
+    "min_level": 22,
+    "class_restriction": null,
+    "wiki_stats": "+4% Melee Damage Resistance -25% Falling Damage",
+    "wiki_station": "Archer Station III"
   },
   {
     "table_index": 4078,
@@ -53846,11 +55015,16 @@
     "flag2": 1,
     "name": "King's Guard Spiked Greaves",
     "category": "Warrior Armor",
-    "description": "Defence 327 +5% Melee Damage Resistance   Class - None",
+    "description": "Defence 327 +5% Melee Damage Resistance   Class - None +5% Dark Damage Resistance",
     "item_description": "Most King’s Guards quit after the wars of the post-Fracture, so disheartened were they at their perceived failures.",
     "item_id": 208,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 327,
+    "min_level": 26,
+    "class_restriction": null,
+    "wiki_stats": "+5% Melee Damage Resistance +5% Dark Damage Resistance",
+    "wiki_station": "Anvil IV"
   },
   {
     "table_index": 4082,
@@ -53876,11 +55050,16 @@
     "flag2": 1,
     "name": "Gladiator Champion Legbraces",
     "category": "Warrior Armor",
-    "description": "Defence 253 +4% Multi Strike Chance   Class - None",
+    "description": "Defence 253 +4% Multi Strike Chance   Class - None +1 Additional Strikes",
     "item_description": "Fergus the Fierce was a Gladiator Champion turned Portal Knight post-Fracture.",
     "item_id": 176,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 253,
+    "min_level": 24,
+    "class_restriction": null,
+    "wiki_stats": "+4% Multi Strike Chance +1 Additional Strikes",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 4084,
@@ -53948,7 +55127,12 @@
     "item_description": "“A Centurion's Sorrow” is a famous poem one not dared recite within earshot of Legionnaires.",
     "item_id": 2684,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 70,
+    "min_level": 4,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+2% Melee Damage Resistance",
+    "wiki_station": "Bought at Planis"
   },
   {
     "table_index": 4088,
@@ -53969,7 +55153,12 @@
       "effect": "6% chance to reset potion cooldown when receiving damage",
       "chance_percent": 6,
       "game_text": "% Chance to reset Potion Cooldown when receiving damage."
-    }
+    },
+    "armor": 187,
+    "min_level": 14,
+    "class_restriction": "Warrior",
+    "wiki_stats": "Brewery",
+    "wiki_station": "Bought at Sakidis"
   },
   {
     "table_index": 4089,
@@ -53984,7 +55173,12 @@
     "item_description": "Imperators were always at the vanguard, leading the fight. If they couldn't fight, they gave up their post.",
     "item_id": 2176,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 303,
+    "min_level": 24,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+4% Melee Damage Resistance",
+    "wiki_station": "Bought at Panodis"
   },
   {
     "table_index": 4090,
@@ -54010,13 +55204,18 @@
     "flag2": 1,
     "name": "Greaves of the Crystal Storm",
     "category": "Warrior Armor",
-    "description": "Defence 385 +127 Health   Class - None",
+    "description": "Defence 385 +127 Health   Class - None +5% Electro Damage Resistance",
     "item_description": "The Builders believed the Crystal Storm was of divine origins.",
     "item_id": 3112,
     "max_stack": 1,
     "stackable": false,
     "recipe_source": "Anub'Kraken (Tomb of C'Thiris)",
-    "recipe_id": "0xE8BC4428"
+    "recipe_id": "0xE8BC4428",
+    "armor": 385,
+    "min_level": 30,
+    "class_restriction": "Warrior",
+    "wiki_stats": "+127 Health +5% Electro Damage Resistance",
+    "wiki_station": "Anvil IV"
   },
   {
     "table_index": 4093,
@@ -54031,7 +55230,12 @@
     "item_description": "Forged by mages for those first to explore places like Mosakola, before there was a harbor built. ",
     "item_id": 98,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 40,
+    "min_level": 4,
+    "class_restriction": null,
+    "wiki_stats": "+10% Earth Damage Resistance",
+    "wiki_station": "Found in a Epic Chest, Dropped by Slime Queen"
   },
   {
     "table_index": 4094,
@@ -54102,7 +55306,7 @@
     "flag2": 1,
     "name": "Ring of Divine Protection",
     "category": "Ring",
-    "description": "Defence 100 +1 Additional Strikes +4% Multi-Strike Chance +10% Light Damage Resistance   Class - None",
+    "description": "Defence 100 +1 Additional Strikes +4% Multi Strike Chance +10% Light Damage Resistance   Class - None",
     "item_description": "Even the mightiest of the undead feel uneasy with one of these in their presence.",
     "item_id": 1432,
     "max_stack": 1,
@@ -54150,7 +55354,12 @@
     "item_description": "While Sir Harrold may have fallen against the Hollow King, his spirit lives on in this ring.",
     "item_id": 1547,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 100,
+    "min_level": 29,
+    "class_restriction": null,
+    "wiki_stats": "Rush",
+    "wiki_station": "Dropped by Hollow King"
   },
   {
     "table_index": 4102,
@@ -54350,11 +55559,16 @@
     "flag2": 1,
     "name": "Beastlord Legbraces",
     "category": "Warrior Armor",
-    "description": "Defence 210 +4% Melee Damage Resistance Class - None",
+    "description": "Defence 210 +4% Melee Damage Resistance Class - None +4% Fire Damage Resistance",
     "item_description": "It is said that there was a village of Beastlords high up in the trees, so they could commune with animals of flight.",
     "item_id": 2990,
     "max_stack": 1,
-    "stackable": false
+    "stackable": false,
+    "armor": 210,
+    "min_level": 16,
+    "class_restriction": null,
+    "wiki_stats": "+4% Melee Damage Resistance +4% Fire Damage Resistance",
+    "wiki_station": "Found in a Small Chest"
   },
   {
     "table_index": 163,
@@ -54407,7 +55621,7 @@
     "flag2": 1,
     "name": "Golden Huntsman Crossbow",
     "category": "Archer Weapons",
-    "description": "Damage 133 Type Light +1 Additional Strikes +16% Multi-Strike Chance",
+    "description": "Damage 133 Type Light +1 Additional Strikes +16% Multi Strike Chance",
     "item_description": "These were sometimes buried by their owners to avoid theft. The gold kept them safe from rust and ruin.",
     "item_id": 2919,
     "max_stack": 1,
